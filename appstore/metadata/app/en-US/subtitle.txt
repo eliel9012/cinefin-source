@@ -1,0 +1,1 @@
+Plays your own Jellyfin server

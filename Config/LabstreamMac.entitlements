@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<!-- The media compatibility proxy accepts connections only on loopback. -->
+	<key>com.apple.security.network.server</key>
+	<true/>
+	<!-- The canonical Mac build stores the synchronized Plex token in the same default
+	     application keychain group as the iOS/visionOS app. Xcode expands the prefix from
+	     the selected signing team and injects application/team identifiers from the profile. -->
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	</array>
+</dict>
+</plist>

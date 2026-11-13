@@ -1,0 +1,15 @@
+Cinefin brings your Jellyfin server to Apple Vision Pro, with a private movie theater to watch in.
+
+• Cinema: an immersive theater with a big screen, seats and dimmed lights
+• Home with Continue Watching, Next Up and recently added
+• Libraries, search, seasons and episodes
+• Player with subtitles, audio tracks, chapters, speed and quality
+• Music with queue, shuffle, repeat, crossfade and synced lyrics
+• Downloads to watch and listen offline
+• Sign in with user name and password or Quick Connect
+
+No account with the developer, no ads, no tracking. The app talks only to your server.
+
+Cinefin is an unofficial, independent app. It is not affiliated with, endorsed by, or sponsored by the Jellyfin project. “Jellyfin” is a trademark of its owner and is used only to indicate compatibility. Cinefin does not include, sell or host any media: you need a Jellyfin server you run or are allowed to use.
+
+Cinefin is free software (GPL-3.0), based on Labstream. Source code: github.com/eliel9012/cinefin-source

@@ -1,0 +1,82 @@
+site_name: Labstream
+site_description: Native Apple-platform client for your own Plex, Jellyfin, or Emby server.
+site_url: https://jlipworth.github.io/Labstream/
+repo_url: https://github.com/jlipworth/Labstream
+repo_name: jlipworth/Labstream
+docs_dir: docs
+copyright: Copyright (C) 2026 Jonathan Lipworth — GPL-3.0 with §7 exception
+
+theme:
+  name: material
+  features: [navigation.sections, navigation.top, content.code.copy, toc.follow, search.suggest]
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: { icon: material/weather-night, name: Switch to light }
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: { icon: material/weather-sunny, name: Switch to dark }
+
+plugins:
+  - search
+  - include-markdown
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: { permalink: true }
+  - pymdownx.highlight: { anchor_linenums: true }
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed: { alternate_style: true }
+
+exclude_docs: |
+  plans/
+  research/
+  evidence/
+  archive/
+
+nav:
+  - Home: index.md
+  - User guide:
+      - Support & troubleshooting: support.md
+      - Settings reference: SETTINGS.md
+      - Report a bug: REPORTING-BUGS.md
+      - Privacy policy: privacy.md
+      - Release and App Store status: RELEASES.md
+      - License exception: app-store-exception.md
+  - Project policies:
+      - Security policy: https://github.com/jlipworth/Labstream/blob/main/SECURITY.md
+      - Code of conduct: https://github.com/jlipworth/Labstream/blob/main/CODE_OF_CONDUCT.md
+      - GPLv3 license: https://github.com/jlipworth/Labstream/blob/main/LICENSE
+  - Developer guide:
+      - Contributing: CONTRIBUTING.md
+      - Development setup: DEVELOPMENT.md
+      - Platform targets:
+          - iOS and iPadOS: MOBILE-IOS.md
+          - tvOS: TVOS.md
+          - macOS: MACOS.md
+      - Testing and release:
+          - Testing strategy: TESTING-STRATEGY.md
+          - Agent playback troubleshooting: AGENT-PLAYBACK-TROUBLESHOOTING.md
+          - Private media corpus: MEDIA-CORPUS-TESTING.md
+          - App Store screenshots: APP-STORE-SCREENSHOTS.md
+          - Compile performance: COMPILE-PERFORMANCE.md
+          - Native macOS CI: MACOS-CI.md
+      - Scripts catalog: SCRIPTS.md
+  - Architecture:
+      - Overview: ARCHITECTURE.md
+      - Code map: CODE-MAP.md
+      - Backends: BACKENDS.md
+      - Playback: PLAYBACK-ARCHITECTURE.md
+      - Downloads & offline: DOWNLOADS-OFFLINE.md
+      - Music: MUSIC-DESIGN.md
+      - Persistence: PERSISTENCE.md
+      - System integration: SYSTEM-INTEGRATION.md
+      - Diagnostics & privacy: DIAGNOSTICS-PRIVACY.md

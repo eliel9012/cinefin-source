@@ -1,0 +1,122 @@
+import Foundation
+
+/// Marker embedded in a background `URLSessionTask.taskDescription` for closed-range segment
+/// tasks that the range-segments queueing lane (Task A1/A2) deliberately created.
+///
+/// Reattach uses this to identify our exact-attempt pre-queued closed-range segments.
+///
+/// Current v3 markers carry the row's download-attempt token
+/// (`lbs-segment:v3:<offset>:<attemptID>`). Task identity used to be ratingKey-only, which let a
+/// finished segment from a PRIOR attempt (cancelled/deleted/failed, or a prior app life at a
+/// different quality) be adopted into a re-download of the same item and splice old-rendition
+/// bytes. Old formats are neither built nor parsed; startup reset owns their cancellation.
+public enum StaticRangeSegmentMarker {
+    public enum Version: Sendable, Equatable {
+        case currentV3
+    }
+
+    /// The only supported segment marker.
+    public static let prefixV3 = "lbs-segment:v3:"
+
+    /// Separator between the row key and the segment marker inside `taskDescription`.
+    /// A byte the ratingKeys never contain (ASCII Unit Separator).
+    private static let separator = "\u{1F}"
+
+    /// Parse the segment's start offset out of a current task description.
+    ///
+    /// Returns `nil` when the description is absent, does not carry a marker prefix, or the
+    /// offset is not a non-negative integer — any malformed marker is treated as unmarked.
+    public static func parse(_ taskDescription: String?) -> Int? {
+        parseTokened(taskDescription)?.offset
+    }
+
+    /// Parse a current marker's exact attempt token.
+    public static func attemptIdentity(_ taskDescription: String?) -> DownloadAttemptID? {
+        parseTokened(taskDescription)?.attemptID
+    }
+
+    public static func version(_ taskDescription: String?) -> Version? {
+        guard let taskDescription else { return nil }
+        guard taskDescription.range(of: prefixV3) != nil else { return nil }
+        return parseTokened(taskDescription) == nil ? nil : .currentV3
+    }
+
+    private static func parseTokened(
+        _ taskDescription: String?
+    ) -> (offset: Int, attemptID: DownloadAttemptID)? {
+        guard let taskDescription,
+              let r = taskDescription.range(of: prefixV3) else { return nil }
+        let payload = taskDescription[r.upperBound...]
+        guard let colon = payload.firstIndex(of: ":") else { return nil }
+        guard let offset = Int(payload[..<colon]), offset >= 0 else { return nil }
+        guard let attemptID = DownloadAttemptID(
+            rawValue: String(payload[payload.index(after: colon)...])
+        ) else { return nil }
+        return (offset, attemptID)
+    }
+
+    public static func value(offset: Int, attemptID: DownloadAttemptID) -> String {
+        "\(prefixV3)\(offset):\(attemptID.rawValue)"
+    }
+
+    /// `taskDescription` for a marked segment: the row key (needed to reverse-map Plex
+    /// `/library/parts/...` tasks on relaunch) followed by the current segment marker.
+    public static func taskDescription(
+        ratingKey: String,
+        offset: Int,
+        attemptID: DownloadAttemptID
+    ) -> String {
+        "\(ratingKey)\(separator)\(value(offset: offset, attemptID: attemptID))"
+    }
+
+    /// Recover the row key from a current combined segment `taskDescription`. Returns the
+    /// whole string unchanged when no current marker is present.
+    public static func ratingKey(fromTaskDescription description: String) -> String {
+        let markerRange = description.range(of: prefixV3)
+        guard let r = markerRange else { return description }
+        var head = String(description[..<r.lowerBound])
+        if head.hasSuffix(separator) { head.removeLast(separator.count) }
+        return head
+    }
+}
+
+/// Attempt-token stamp for NON-segment background tasks (the opaque forward-only lane and
+/// open-ended range remainders), each stamped with exact current-attempt ownership.
+///
+/// Format: `<ratingKey>\u{1F}lbs-attempt:v2:<attemptID>`.
+public enum DownloadAttemptMarker {
+    public enum Version: Sendable, Equatable {
+        case currentV2
+    }
+
+    public static let prefixV2 = "lbs-attempt:v2:"
+    private static let separator = "\u{1F}"
+
+    public static func taskDescription(ratingKey: String, attemptID: DownloadAttemptID) -> String {
+        "\(ratingKey)\(separator)\(prefixV2)\(attemptID.rawValue)"
+    }
+
+    public static func attemptIdentity(
+        fromTaskDescription description: String?
+    ) -> DownloadAttemptID? {
+        guard let description,
+              let r = description.range(of: prefixV2) else { return nil }
+        return DownloadAttemptID(rawValue: String(description[r.upperBound...]))
+    }
+
+    public static func version(fromTaskDescription description: String?) -> Version? {
+        guard let description else { return nil }
+        guard attemptIdentity(fromTaskDescription: description) != nil else { return nil }
+        return description.range(of: prefixV2) != nil ? .currentV2 : nil
+    }
+
+    /// Recover the row key from a stamped description. Returns the whole string unchanged when
+    /// no attempt stamp is present.
+    public static func ratingKey(fromTaskDescription description: String) -> String {
+        guard let r = description.range(of: prefixV2)
+        else { return description }
+        var head = String(description[..<r.lowerBound])
+        if head.hasSuffix(separator) { head.removeLast(separator.count) }
+        return head
+    }
+}

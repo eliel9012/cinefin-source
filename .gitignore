@@ -1,0 +1,88 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+
+# Xcode
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+DerivedData/
+.build-dd/
+build/
+*.moved-aside
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/
+Package.resolved
+!PMSKit/Package.resolved
+
+# Secrets — never commit PMS tokens / client identifiers
+scripts/ci-hygiene.local
+*.token
+secrets.plist
+Secrets.swift
+.env
+*.env
+# Live PMS integration-probe creds (real token + hostname) — see *.example
+scripts/*-live.env
+# Local-only extra forbidden-string list for ci-hygiene.sh (holds the real host/IP) — never commit
+scripts/ci-hygiene.local
+# cloc scratch output
+cloc-ignored.txt
+
+# Per-developer signing (Apple Developer Team ID) — never commit
+Signing.local.xcconfig
+*.local.xcconfig
+
+# CocoaPods / Carthage (unlikely, but just in case)
+Pods/
+Carthage/Build/
+
+# Claude Code session data + agent worktrees (never commit) — but DO version skills
+.claude/*
+!.claude/skills/
+
+# Superpowers visual brainstorming scratch data (never commit)
+.superpowers/
+
+# Python tooling
+.venv/
+__pycache__/
+*.py[cod]
+scripts/emby-live.env
+
+# MkDocs local build output (deployed via CI; never commit)
+site/
+
+# Per-worktree simulator UDID (worktree-sim.sh)
+.simid
+.simid-ipad
+.simid-iphone
+.simid-tvos
+.simplatform
+
+# Local agent simulator run artifacts
+artifacts/agent-sim-runs/
+artifacts/agent-platform-runs/
+artifacts/app-store-screenshots/
+artifacts/app-store-artwork/
+
+# Local performance-audit evidence (raw traces and manifests may be sensitive)
+artifacts/performance-audit/
+artifacts/publication-audit/
+
+# Private App Store Connect digest (customer reviews, tester feedback, crash logs)
+artifacts/asc-digest/

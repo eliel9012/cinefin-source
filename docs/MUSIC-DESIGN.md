@@ -1,0 +1,108 @@
+# Music architecture
+
+Labstream implements a music surface for browsing and playing tracks from the active backend across
+the visionOS, iOS/iPadOS, macOS, and tvOS targets. Shared source coverage is not proof that every
+backend and platform has passed its hardware, TestFlight, or release-acceptance gates. Platform-wide
+system-entry and media-publishing ownership remains in [System integration](SYSTEM-INTEGRATION.md);
+this page records the music-specific behavior.
+
+```mermaid
+flowchart TD
+  accTitle: Music browse, playback, and system-media boundaries
+  accDescr: The music UI selects a provider for the current browse session. Plex has its own provider, while Jellyfin and Emby share a bounded MediaBrowser provider. The selected tracks enter an app-lifetime queue and player, which resolves backend-authenticated streams and temporarily owns system Now Playing through a revocable lease.
+  UI[Music UI for current browse session] --> Provider{MusicProvider selection}
+  Provider --> Plex[PlexMusicProvider]
+  Provider --> MediaBrowser[MediaBrowserMusicProvider]
+  MediaBrowser --> Jellyfin[Jellyfin browse facade]
+  MediaBrowser --> Emby[Emby browse facade]
+  Plex --> Items[Canonical music MediaItems]
+  Jellyfin --> Items
+  Emby --> Items
+  Items --> Queue[Browse-session-bound queue]
+  Queue --> Player[App-lifetime MusicPlayerController]
+  Player --> Resolver[MusicStreamResolver]
+  Resolver --> AV[Authenticated AVPlayer item]
+  Player --> Lease[SystemMediaSessionCoordinator music lease]
+  Lease --> System[Now Playing and remote commands]
+```
+
+## Surface
+
+The music UI is organized around familiar library pivots:
+
+- home/discovery rails;
+- artists;
+- albums;
+- playlists;
+- artist, album, and playlist detail views, with per-track queue menus;
+- queue and playback controls.
+
+## Provider boundary
+
+The app uses backend-specific providers behind a shared UI shape. Providers adapt each server's artist, album, playlist, and track APIs into the music screens without forcing the servers into a single wire protocol.
+
+`MusicProvider` returns the same canonical `MediaItem` shape for every backend. Plex fills
+that shape from its native library/hub APIs. Jellyfin and Emby share
+`MediaBrowserMusicProvider`, whose small `MediaBrowserMusicBrowsing` seam adapts their
+browse services; the generic MediaBrowser DTO maps `MusicArtist`/`AlbumArtist`,
+`MusicAlbum`, `Audio`, and `Playlist` into the historical Plex-shaped kinds
+`artist`/`album`/`track`/`playlist`.
+
+The shared screen does not imply feature parity. Plex supplies richer artist shelves such
+as popular tracks, categorized releases, appears-on, and similar artists. MediaBrowser
+providers leave unsupported sections empty and use their `/Items`, album-artist, latest,
+and playlist endpoints for the common artist/album/track/playlist surface.
+
+Music library and playlist-section discovery consumes the app-lifetime
+`LibraryCatalogRepository` rather than enumerating backend sections/views independently. The
+repository shares only the exact authenticated catalog; each provider still owns which descriptors
+are music-capable and how its artist, album, playlist, sort, and presentation policies work.
+
+Playlist contents use `PlaylistPagingModel`, not the deduplicating rail model. Plex container
+ranges and Jellyfin/Emby `StartIndex`/`Limit` ranges append positional rows in native server order,
+including duplicate tracks across page boundaries. The first page renders progressively; Play,
+Shuffle, per-row playback, and queue menus remain disabled until all reported positions have loaded,
+and a failed next page can be retried without discarding the prefix.
+
+## Playback and queue
+
+`MusicPlayerController` owns one long-lived `AVPlayer`, audio-session state, queue mutation,
+shuffle/repeat traversal, failure auto-advance, and per-track observer cleanup. It receives
+backend-resolved track URLs from `MusicStreamResolver`, then drives playback independently
+from the video `PlaybackController`.
+
+Track replacement advances `MusicPlaybackLifecycle` and rebinds player, item, and audio
+session observers to that generation. Queued callbacks and artwork completions must still
+match the current generation/request before they mutate state; observer removal alone does
+not grant that authority.
+
+Plex streams a direct part URL with its token in the URL. Jellyfin and Emby resolve their
+audio endpoints and attach the required authorization headers to `AVURLAsset`; credentials
+must not be copied into logs. The queue records the browse-session identity that created it
+and refuses or clears stale actions after a backend/auth session change.
+
+Video and music progress support are not currently symmetric. Video has a shared
+MediaBrowser progress context that sends Jellyfin/Emby Playing/Progress/Stopped requests.
+Music's per-track `TimelineReporter` is currently created only for Plex, using Plex timeline
+and scrobble endpoints. Jellyfin/Emby music plays normally but does not yet report server
+progress or scrobble; do not claim otherwise in backend or playback documentation.
+
+## System integration
+
+The controller acquires a music lease from the shared `SystemMediaSessionCoordinator`,
+which publishes track metadata, artwork, duration, playhead, and rate to
+`MPNowPlayingInfoCenter` and installs play/pause/next/previous/scrub handlers on
+`MPRemoteCommandCenter`. On iOS/iPadOS and macOS, video temporarily takes that process-wide
+lease; when video releases it, the coordinator restores the surviving music owner and
+republishes its current state. visionOS video must not take this lease: it uses a
+playback-scoped `MPNowPlayingSession` instead. Music still holds the process-wide lease on
+visionOS; `pauseForVideo()` only parks music commands. tvOS does not publish video Now
+Playing through either path. Artwork decode values cross the same immutable CGImage-backed
+`DecodedImage` boundary as video; AppKit/UIKit conversion is confined to `MPMediaItemArtwork`
+and other native framework bridges. In-app Now Playing artist/album navigation returns to
+the Music tab. The current Spotlight and App Intent index deliberately excludes music items;
+those surfaces remain video-only. On visionOS, Now Playing uses an app-owned player panel
+and inert dimmed backdrop: its top-leading close control and a tap in the surround both
+dismiss without stopping playback or activating the obscured browse UI; Stop remains a
+distinct trailing playback action. For the complete platform ownership split, see [System
+integration](SYSTEM-INTEGRATION.md#system-media-publishing).

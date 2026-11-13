@@ -1,0 +1,90 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSLocalNetworkUsageDescription": {
+      "comment": "Local network permission prompt",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinefin verbindet sich mit dem Jellyfin-Server deiner Wahl in deinem lokalen Netzwerk, um deine persönliche Mediathek zu durchsuchen, abzuspielen und zu laden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinefin connects to the Jellyfin server you choose on your local network to browse, play, and download your personal media library."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinefin se conecta al servidor Jellyfin que elijas en tu red local para explorar, reproducir y descargar tu biblioteca multimedia personal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinefin se connecte au serveur Jellyfin que vous choisissez sur votre réseau local pour parcourir, lire et télécharger votre médiathèque personnelle."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinefin si connette al server Jellyfin che scegli nella tua rete locale per sfogliare, riprodurre e scaricare la tua libreria multimediale personale."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Cinefin se conecta ao servidor Jellyfin que você escolher na sua rede local para navegar, reproduzir e baixar sua biblioteca de mídia pessoal."
+          }
+        }
+      }
+    },
+    "CFBundleDisplayName": {
+      "comment": "App name on the Home Screen",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinefin"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinefin"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinefin"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinefin"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinefin"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinefin"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,17 @@
+Cinefin is a client for Jellyfin media servers that the user runs or is allowed to use. It does not include, sell or subscribe to any media.
+
+For review, use the dedicated Jellyfin review server and non-admin account in the Sign-In Information fields. No personal server or account is needed. Every item on it is either an open film by the Blender Foundation (CC BY 4.0) or a generated technical sample.
+
+Sign in:
+1. Launch Cinefin.
+2. Enter the server address from the Sign-In Information fields, tap Username / Password, enter the username and password, and tap Sign in with Jellyfin.
+
+Try the main journey:
+1. Open the Libraries tab, then Movies (if a Choose Libraries sheet appears, tap Done). Open Spring or Wing It! and play it from the title's details.
+2. Pause, resume and seek. Leave playback and reopen the same title: its details now offer Resume.
+3. Browse Libraries > Shows (Reviewer Fixtures > Season 1) and the Music tab (Cinefin > Test Tones).
+4. For tracks and chapters, play Playback Diagnostics, a 30-second sample in Movies. Pause it first, then use Subs to turn on English subtitles, Audio to switch between Primary Tone and Alternate Tone, and Chapters to jump between Opening, Passage and Return.
+
+Cinefin sends nothing to its developer. It connects only to the server the user enters; when that server is on the local network, the app asks for Local Network access. When the server has no lyrics for a song, the app can look them up on LRCLIB (track and artist names only), which can be turned off in Settings > Playback.
+
+One binary serves iPhone and iPad; iPad uses a sidebar layout. Downloads for offline playback are available from a title's details.

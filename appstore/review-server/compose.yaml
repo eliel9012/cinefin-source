@@ -1,0 +1,17 @@
+# Jellyfin review server for App Review and store screenshots.
+# Same pinned image the upstream review catalog was verified with (see
+# scripts/app-review-media-provenance.json). Serve it over HTTPS through your own reverse proxy or
+# tunnel; never put its address in this repository.
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:10.11.11@sha256:aefb67e6a7ff1debdd154a78a7bbb780fd0c873d8639210a7f6a2016ad2b35db
+    container_name: cinefin-review
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8097:8096"
+    volumes:
+      - ./data/config:/config
+      - ./data/cache:/cache
+      - ./media:/media:ro
+    environment:
+      - TZ=UTC

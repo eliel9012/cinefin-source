@@ -1,0 +1,1 @@
+jellyfin,cinema,sala de cinema,imersivo,servidor de mídia,filmes,séries,música,player,offline
