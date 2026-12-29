@@ -8,6 +8,10 @@ public enum DownloadTerminalAuthMessagePolicy {
     /// The exact terminal messages the background session emits for an auth-rejected transfer.
     /// Deliberately exact-match: broader parsing would risk remapping unrelated failure text.
     public static func isAuthDeadTransferMessage(_ message: String) -> Bool {
+        // The engine localizes this text, so match the localized form as well as the
+        // English one that older persisted records and non-localized paths still carry.
         message == "Server returned HTTP 401." || message == "Server returned HTTP 403."
+            || message == String(localized: "Server returned HTTP \(401).")
+            || message == String(localized: "Server returned HTTP \(403).")
     }
 }

@@ -1,12 +1,13 @@
-# Cinefin
+# Cinelume
 
-Client Jellyfin para Apple Vision Pro com sala de cinema imersiva. É um derivado do
+Client Jellyfin para iPhone, iPad, Mac e Apple Vision Pro, com sala de cinema imersiva no Vision
+Pro. "Cinefin" é o nome interno do projeto e do repositório. É um derivado do
 [Labstream](https://github.com/jlipworth/Labstream) (GPL-3.0 com exceção para App Store).
 
 - Créditos de assets: [Assets/CREDITOS.md](Assets/CREDITOS.md)
 
 O `README.md` original do Labstream fica intacto para simplificar a sincronização com o upstream.
-O Cinefin não é afiliado ao Labstream nem ao projeto Jellyfin.
+O Cinelume não é afiliado ao Labstream nem ao projeto Jellyfin.
 
 ## Remotes
 
@@ -17,9 +18,9 @@ O Cinefin não é afiliado ao Labstream nem ao projeto Jellyfin.
 
 ## Licença
 
-O código continua sob GPL-3.0 (`LICENSE` e `APP-STORE-EXCEPTION.md`). Enquanto o app for de uso
-pessoal, nada precisa ser publicado. Se um build for distribuído a outras pessoas, o código-fonte
-correspondente precisa acompanhar sob a mesma licença.
+O código continua sob GPL-3.0 (`LICENSE` e `APP-STORE-EXCEPTION.md`). O código-fonte de cada versão
+distribuída fica em [cinefin-source](https://github.com/eliel9012/cinefin-source), sob a mesma
+licença.
 
 ## Testes contra servidor real (2026-11-01)
 

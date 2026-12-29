@@ -6,7 +6,7 @@ import PMSKit
 typealias MediaBackendKind = MediaBackendID
 
 extension MediaBackendID {
-    /// Backends this build offers. Cinefin is a Jellyfin client: the Plex and Emby code stays
+    /// Backends this build offers. Cinelume is a Jellyfin client: the Plex and Emby code stays
     /// for upstream sync, but no screen offers them and a saved choice outside this list falls
     /// back to the first entry.
     static let enabledInApp: [MediaBackendID] = [.jellyfin]
@@ -234,11 +234,11 @@ final class AppModel {
     var activeStreamingQualityScopeLabel: String {
         switch activeBackend {
         case .plex:
-            return selectedServerConnectionIsLocal ? "Home/Local" : "Internet/Remote"
+            return selectedServerConnectionIsLocal ? String(localized: "Home/Local") : String(localized: "Internet/Remote")
         case .jellyfin:
-            return "Internet/Remote"
+            return String(localized: "Internet/Remote")
         case .emby:
-            return "Internet/Remote"
+            return String(localized: "Internet/Remote")
         }
     }
 

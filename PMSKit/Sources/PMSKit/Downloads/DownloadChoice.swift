@@ -51,13 +51,13 @@ public enum DownloadChoicePolicy {
     public static func requestedProfileLabel(for choice: DownloadIntentChoice) -> String {
         switch choice {
         case .original:
-            return "Original file"
+            return String(localized: "Original file")
         case .existingVersion:
-            return "Existing server version"
+            return String(localized: "Existing server version")
         case .optimize(let targetName):
             return targetName
         case .optimizeCompatible:
-            return "Original quality (compatible)"
+            return String(localized: "Original quality (compatible)")
         }
     }
 

@@ -235,6 +235,10 @@ final class SystemEntryRouter {
                 return false
             }
         }
-        return appModel?.isBrowseReady ?? false
+        let ready = appModel?.isBrowseReady ?? false
+        // A kicked restore that did not reach browse-ready (offline launch) must not consume
+        // the fallback for the life of the process; let the next intent try again.
+        if !ready { didKickRestore = false }
+        return ready
     }
 }

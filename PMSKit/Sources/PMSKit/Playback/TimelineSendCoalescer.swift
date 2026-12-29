@@ -66,6 +66,12 @@ public struct TimelineSendCoalescer<Event: Sendable>: Sendable {
         }
     }
 
+    /// Accept timeline states again after a final `.stopped`: the same reporter is reused
+    /// when a failed attempt is retried or restarted, and that new attempt must report.
+    public mutating func reopen() {
+        hasFinalStoppedTimeline = false
+    }
+
     /// Pop the next serialized send, if any.
     public mutating func popFirst() -> Queued? {
         guard !queued.isEmpty else { return nil }

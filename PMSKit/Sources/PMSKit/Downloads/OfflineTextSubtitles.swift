@@ -52,7 +52,9 @@ public enum OfflineTextSubtitleParser {
         text.components(separatedBy: "\n\n").compactMap { block in
             let lines = block.split(separator: "\n", omittingEmptySubsequences: false)
                 .map { String($0).trimmingCharacters(in: .whitespaces) }
-                .filter { !$0.isEmpty && !$0.hasPrefix("WEBVTT") && !$0.hasPrefix("NOTE") }
+                // Header and NOTE blocks carry no timing line and are dropped below; filtering
+                // by prefix here also removed dialogue lines that start with "NOTE".
+                .filter { !$0.isEmpty }
             guard !lines.isEmpty else { return nil }
             let timingIndex = lines.firstIndex { $0.contains("-->") }
             guard let timingIndex,
@@ -119,14 +121,14 @@ public enum OfflineTextSubtitleCachePlanner {
             ?? stream.extendedDisplayTitle
             ?? stream.language
             ?? stream.languageCode
-            ?? "Subtitle \(fallbackIndex + 1)"
+            ?? String(localized: "Subtitle \(fallbackIndex + 1)")
         var label = base
         if stream.subtitleRole != .full, let role = stream.roleLabel,
            !label.lowercased().contains(role.lowercased()) {
             label += " (\(role))"
         }
         if stream.external == true, !label.lowercased().contains("external") {
-            label += " (External)"
+            label += " (\(String(localized: "External")))"
         }
         return label
     }

@@ -100,7 +100,7 @@ cleanup() {
     kill -9 "$app_pid" 2>/dev/null || true
   fi
   /usr/bin/log show --start "$log_start" --style compact \
-    --predicate 'process == "Labstream" OR subsystem == "org.labstream.Labstream"' \
+    --predicate 'process == "Cinelume" OR subsystem == "org.labstream.Labstream"' \
     >"$outdir/app.log" 2>&1 || true
   if ((ec != 0)) && ((result_code == 0)); then result_code=$ec; status=failed; fi
   write_result
@@ -115,7 +115,7 @@ scripts/deploy-macos-to-host.sh "${deploy_args[@]}" >"$outdir/deploy.log" 2>&1 |
 }
 app_path=$(awk -F'app:[[:space:]]+' '/^app:/ {print $2}' "$outdir/deploy.log" | tail -1)
 [[ -d $app_path ]] || { printf 'Could not resolve staged app.\n' >&2; result_code=2; exit 2; }
-executable="$app_path/Contents/MacOS/Labstream"
+executable="$app_path/Contents/MacOS/Cinelume"
 [[ -x $executable ]] || { printf 'Staged executable is missing.\n' >&2; result_code=2; exit 2; }
 
 xcrun swiftc scripts/agent-macos-ax-driver.swift -o "$repo_root/build/agent-macos-ax-driver"

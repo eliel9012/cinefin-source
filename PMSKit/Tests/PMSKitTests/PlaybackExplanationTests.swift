@@ -37,7 +37,7 @@ struct PlaybackExplanationTests {
         #expect(explanation.conciseReasons.map(\.reason) == [.dolbyVisionGuard, .subtitleBurnIn])
         #expect(explanation.evidence.contains(.init(reason: .qualityCap(kbps: 8_000),
                                                     provenance: .labstreamRequested)))
-        #expect(rendered(explanation).contains("Labstream"))
+        #expect(rendered(explanation).contains("Cinelume"))
         #expect(!rendered(explanation).contains("VisionPlay"))
     }
 

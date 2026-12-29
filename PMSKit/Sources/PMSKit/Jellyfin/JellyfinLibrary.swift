@@ -312,7 +312,8 @@ public enum JellyfinLibrary {
                                        itemId: String,
                                        mediaSourceId: String?,
                                        container: String?) throws -> URLRequest {
-        let cleanContainer = (container ?? "mp4")
+        // The server may report a comma list ("mov,mp4,m4a"); the first entry names the stream.
+        let cleanContainer = ((container ?? "mp4").split(separator: ",").first.map(String.init) ?? "mp4")
             .trimmingCharacters(in: .whitespacesAndNewlines)
             .lowercased()
             .filter { $0.isLetter || $0.isNumber }

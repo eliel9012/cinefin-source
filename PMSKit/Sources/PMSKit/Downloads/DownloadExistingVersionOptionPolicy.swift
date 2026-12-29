@@ -125,7 +125,7 @@ public enum DownloadExistingVersionOptionPolicy {
         if let bitrate = media.bitrate, bitrate > 0 {
             parts.append(String(format: "%.1f Mbps", Double(bitrate) / 1000))
         }
-        return parts.isEmpty ? "Server version" : parts.joined(separator: " · ")
+        return parts.isEmpty ? String(localized: "Server version") : parts.joined(separator: " · ")
     }
 
     /// Secondary Plex caption: container + file size where available.
@@ -153,7 +153,7 @@ public enum DownloadExistingVersionOptionPolicy {
             parts.append(String(format: "%.1f Mbps avg", Double(averageBitrateKbps) / 1_000))
         }
         if parts.isEmpty, let name = version.name, !name.isEmpty { return name }
-        return parts.isEmpty ? "Server version" : parts.joined(separator: " · ")
+        return parts.isEmpty ? String(localized: "Server version") : parts.joined(separator: " · ")
     }
 
     /// Secondary Emby caption: container + file size where available.

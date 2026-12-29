@@ -47,7 +47,7 @@ enum SubtitleBurnMode: String, CaseIterable, Identifiable {
         case .automatic:
             return "Let Plex decide whether subtitles should stay selectable or be burned in."
         case .imageFormatsOnly:
-            return String(localized: "Burn image-based subtitles such as PGS or VobSub when Cinefin can identify them.")
+            return String(localized: "Burn image-based subtitles such as PGS or VobSub when Cinelume can identify them.")
         case .always:
             return String(localized: "Burn the selected subtitle stream into the video when a matching stream is known.")
         }

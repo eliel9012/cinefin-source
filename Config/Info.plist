@@ -57,7 +57,7 @@
 	     triggers the system Local Network prompt even over HTTPS. Plex's
 	     *.plex.direct hostnames can also resolve to LAN/WAN IPs. -->
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Labstream connects to the Plex, Jellyfin, or Emby server you choose on your local network to browse, play, and download your personal media library.</string>
+	<string>Cinefin connects to the Jellyfin server you choose on your local network to browse, play, and download your personal media library.</string>
 
 	<!-- App Transport Security (#33): the media-session proxy fronts media servers behind an
 	     app-owned loopback origin, so AVFoundation loads the stream from

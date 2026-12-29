@@ -1,0 +1,19 @@
+Cinelume is a client for Jellyfin media servers that the user runs or is allowed to use. It does not include, sell or subscribe to any media.
+
+For review, use the Jellyfin server and non-admin review account in the Sign-In Information fields. No personal server or account is needed. Every item this account can see is either an open film by the Blender Foundation (CC BY 4.0) or a generated technical sample.
+
+Sign in:
+1. Launch Cinelume.
+2. Enter the server address from the Sign-In Information fields, click Username / Password, enter the username and password, and click Sign in with Jellyfin.
+
+Try the main journey:
+1. In the sidebar, choose Movies (if a Choose Libraries sheet appears, click Done). Open Spring or Wing It! and play it from the title's details.
+2. Pause, resume and seek. Leave playback and reopen the same title: its details now offer Resume.
+3. In the sidebar, browse Shows (Reviewer Fixtures, which has one season with one episode) and the Music section (Cinelume > Test Tones).
+4. For tracks and chapters, play Playback Diagnostics, a 30-second sample in Movies. Pause it first, then use Subs to turn on English subtitles, Audio to switch between Primary Tone and Alternate Tone, and Chapters to jump between Opening, Passage and Return.
+
+Cinelume sends nothing to its developer. It connects only to the server the user enters; when that server is on the local network, the app asks for Local Network access. When the server has no lyrics for a song, the app can look them up on LRCLIB (track and artist names only), which is off by default and can be turned on in Settings > Playback.
+
+This is a native, sandboxed Mac app. Downloads for offline playback start from a title's details and appear under Offline in the sidebar.
+
+Network server entitlement: Cinelume includes com.apple.security.network.server only for an in-process HTTP proxy that listens on the loopback interface and accepts no connections from other devices. During video playback the player loads the stream from this proxy, which forwards it from the user's media server and adjusts the playlist so certain HDR/Dolby Vision titles and resumed streams play. Without the entitlement the sandbox blocks the listener and those titles fail to play. To see it in use, play any title from the review server.

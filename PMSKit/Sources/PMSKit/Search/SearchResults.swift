@@ -222,12 +222,12 @@ private enum MediaTypeBucket: String, Hashable {
 
     var title: String {
         switch self {
-        case .movies: "Movies"; case .shows: "Shows"; case .seasons: "Seasons"
-        case .episodes: "Episodes"; case .videos: "Videos"
-        case .videoPlaylists: "Playlists"; case .collections: "Collections"
-        case .trailersAndExtras: "Trailers & Extras"; case .artists: "Artists"
-        case .albums: "Albums"; case .songs: "Songs"; case .playlists: "Playlists"
-        case .other: "Other Results"
+        case .movies: String(localized: "Movies"); case .shows: String(localized: "Shows"); case .seasons: String(localized: "Seasons")
+        case .episodes: String(localized: "Episodes"); case .videos: String(localized: "Videos")
+        case .videoPlaylists: String(localized: "Playlists"); case .collections: String(localized: "Collections")
+        case .trailersAndExtras: String(localized: "Trailers & Extras"); case .artists: String(localized: "Artists")
+        case .albums: String(localized: "Albums"); case .songs: String(localized: "Songs"); case .playlists: String(localized: "Playlists")
+        case .other: String(localized: "Other Results")
         }
     }
 

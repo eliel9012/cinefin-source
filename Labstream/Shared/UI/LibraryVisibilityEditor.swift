@@ -94,7 +94,7 @@ struct LibraryVisibilityPickerSheet: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Choose Libraries")
                     .font(.title2.weight(.semibold))
-                Text("Select the libraries that should appear in Cinefin. You can change this later in Settings.")
+                Text("Select the libraries that should appear in Cinelume. You can change this later in Settings.")
                     .font(.body)
                     .foregroundStyle(.secondary)
             }
@@ -167,7 +167,7 @@ struct LibraryVisibilityPickerSheet: View {
             VStack(alignment: .leading, spacing: DS.Space.xs) {
                 Text("Choose Libraries")
                     .font(.title2.weight(.semibold))
-                Text("Pick which libraries should appear in Cinefin. You can change this later in Settings.")
+                Text("Pick which libraries should appear in Cinelume. You can change this later in Settings.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

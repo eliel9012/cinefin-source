@@ -58,7 +58,7 @@ struct PlaybackStatsSummaryTests {
         d.stalls = 1
         let summary = PlaybackStatsSummary.make(d)
         #expect(summary.path == .encode)
-        #expect(summary.reason == "Labstream requested a 20 Mbps quality cap")
+        #expect(summary.reason == "Cinefin requested a 20 Mbps quality cap")
         #expect(summary.device.video == .init(value: "1080p H.264", converted: true))
         #expect(summary.device.hdr == .init(value: "SDR", converted: true))
         // Plex says audio is copied: the device receives the source audio, uncolored.

@@ -137,9 +137,9 @@ class RedactionTests(unittest.TestCase):
         self.assertIn(FAKE_KEY_ID, redactor(FAKE_KEY_ID))
 
     def test_export_options_upload_without_credentials(self):
-        profile = tf.Profile("P", "UUID-1", "TEAM123456", frozenset({"tvOS"}),
+        profile = tf.Profile("P", "UUID-1", "TEAM123456", frozenset({"iOS"}),
                              dt.datetime(2030, 1, 1, tzinfo=dt.timezone.utc), ["AB" * 20], pathlib.Path("p"))
-        plan = tf.Plan(tf.PLATFORMS["tvos"], "1.0", "3", profile, "AB" * 20)
+        plan = tf.Plan(tf.PLATFORMS["ios"], "1.0", "3", profile, "AB" * 20)
         options = tf.export_options(plan)
         self.assertEqual(options["method"], "app-store-connect")
         self.assertEqual(options["destination"], "upload")
@@ -194,12 +194,11 @@ class ProfileSelectionTests(unittest.TestCase):
             self.profile("named", {"iOS", "xrOS", "visionOS"}, 300),
             self.profile("expired", {"iOS"}, -1),
             self.profile("other-cert", {"iOS"}, 500, cert="BB"),
-            self.profile("tv", {"tvOS"}, 300),
         ]
         identities = {"AA" * 20}
         chosen, identity = tf.choose_profile(profiles, tf.PLATFORMS["visionos"], identities, self.NOW)
         self.assertEqual((chosen.name, identity), ("named", "AA" * 20))
-        self.assertEqual(tf.choose_profile(profiles, tf.PLATFORMS["tvos"], identities, self.NOW)[0].name, "tv")
+        self.assertEqual(tf.choose_profile(profiles, tf.PLATFORMS["ios"], identities, self.NOW)[0].name, "named")
         with self.assertRaisesRegex(tf.ReleaseError, "macos"):
             tf.choose_profile(profiles, tf.PLATFORMS["macos"], identities, self.NOW)
 
@@ -245,7 +244,7 @@ class CommandGuardTests(unittest.TestCase):
         self.assertIn("--yes", err)
 
     def test_select_build_dry_run_does_not_patch(self):
-        client = FakeClient({"ios": "build-ios", "tvos": "old-build"})
+        client = FakeClient({"ios": "build-ios", "macos": "old-build"})
 
         @contextlib.contextmanager
         def fake_client(_creds):
@@ -257,10 +256,10 @@ class CommandGuardTests(unittest.TestCase):
             code, out, _ = self.run_main(["select-build", "--version", "1.0", "--build-number", "2"])
             self.assertEqual(code, 0)
             self.assertEqual(client.patched, [])
-            self.assertIn("would attach the build for: visionos, tvos, macos", out)
+            self.assertIn("would attach the build for: visionos, macos", out)
             code, out, _ = self.run_main(["select-build", "--version", "1.0", "--build-number", "2", "--yes"])
             self.assertEqual(code, 0)
-            self.assertEqual([v for v, _ in client.patched], ["asv-visionos", "asv-tvos", "asv-macos"])
+            self.assertEqual([v for v, _ in client.patched], ["asv-visionos", "asv-macos"])
             self.assertIn("nothing was submitted for review", out)
 
     def fake_asc(self, client):
@@ -278,11 +277,11 @@ class CommandGuardTests(unittest.TestCase):
             argv = ["distribute", "--version", "1.0", "--build-number", "5", "--group", "Other"]
             code, out, _ = self.run_main(argv)
             self.assertEqual((code, client.patched), (0, []))
-            self.assertIn("would add to 'Other': visionos, ios, tvos, macos", out)
+            self.assertIn("would add to 'Other': visionos, ios, macos", out)
             code, out, _ = self.run_main(argv + ["--yes"])
             self.assertEqual(code, 0)
             self.assertEqual({g for g, _ in client.patched}, {"group-Other"})
-            self.assertEqual(len(client.patched), 4)
+            self.assertEqual(len(client.patched), 3)
             client.patched.clear()
             code, out, _ = self.run_main(["distribute", "--version", "1.0", "--build-number", "5", "--group", "Internal", "--yes"])
             self.assertEqual((code, client.patched), (0, []))
@@ -367,7 +366,7 @@ class ArchivePruneTests(unittest.TestCase):
                                               "CFBundleIdentifier": bundle},
                 }))
             make("2026-10-04", "a", "Labstream", "1")
-            make("2026-10-04", "b", "LabstreamTV", "1", hour=3)
+            make("2026-10-04", "b", "LabstreamMobile", "1", hour=3)
             make("2026-10-13", "c", "LabstreamMac", "2")
             make("2026-10-13", "d", "OtherApp", "2")
             make("2026-10-13", "e", "Labstream", "2", bundle="org.example.other")

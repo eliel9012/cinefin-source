@@ -35,6 +35,8 @@ struct LoginView: View {
     @State private var jellyfinUsername = ""
     @State private var jellyfinPassword = ""
     @State private var jellyfinSignInMethod: JellyfinSignInMethod?
+    /// Set once the user chooses to sign in again instead of retrying a saved session.
+    @State private var skipsSavedJellyfinSessionRetry = false
     @State private var embyServer = ""
     @State private var embyUsername = ""
     @State private var embyPassword = ""
@@ -335,6 +337,24 @@ struct LoginView: View {
 
     @ViewBuilder
     private var jellyfinLoginForm: some View {
+        if offersSavedJellyfinSessionRetry {
+            SavedSessionRestoreFailureView(
+                isWorking: working,
+                onRetry: { launchAuthTask { await retrySavedSessionRestore() } },
+                onSignInAgain: { skipsSavedJellyfinSessionRetry = true })
+        } else {
+            jellyfinSignInFlow
+        }
+    }
+
+    /// The saved Jellyfin sign-in survived a launch restore that could not reach the server
+    /// (network, timeout, 5xx). Offer a retry before asking for the password again.
+    private var offersSavedJellyfinSessionRetry: Bool {
+        guard !skipsSavedJellyfinSessionRetry, jellyfinSignInMethod == nil else { return false }
+        return authManager.sessionRestoreOutcome == .temporarilyUnavailable
+    }
+
+    private var jellyfinSignInFlow: some View {
         JellyfinSignInFlow(
             state: authManager.state,
             server: $jellyfinServer,
@@ -486,6 +506,14 @@ struct LoginView: View {
         }
     }
 
+    private func retrySavedSessionRestore() async {
+        working = true
+        errorMessage = nil
+        _ = await authManager.restoreSession()
+        guard !Task.isCancelled else { return }
+        working = false
+    }
+
     private func retryPlexRestore() async {
         working = true
         errorMessage = nil
@@ -500,13 +528,13 @@ struct LoginView: View {
         do {
             server = try JellyfinServerURL.normalized(jellyfinServer)
         } catch {
-            errorMessage = "Enter a valid Jellyfin server URL."
+            errorMessage = String(localized: "Enter a valid Jellyfin server URL.")
             return
         }
         let username = jellyfinUsername.trimmingCharacters(in: .whitespacesAndNewlines)
         guard BackendCredentialSignInPolicy.jellyfin.allowsSubmission(
             server: jellyfinServer, username: username, password: jellyfinPassword) else {
-            errorMessage = "Enter your Jellyfin username."
+            errorMessage = String(localized: "Enter your Jellyfin username.")
             return
         }
         working = true
@@ -523,7 +551,7 @@ struct LoginView: View {
         do {
             server = try JellyfinServerURL.normalized(jellyfinServer)
         } catch {
-            errorMessage = "Enter a valid Jellyfin server URL."
+            errorMessage = String(localized: "Enter a valid Jellyfin server URL.")
             return
         }
         working = true
@@ -547,13 +575,13 @@ struct LoginView: View {
             // DIVERGENCE: EmbyServerURL preserves any user-entered base path (e.g. /emby).
             server = try EmbyServerURL.normalized(embyServer)
         } catch {
-            errorMessage = "Enter a valid Emby server URL."
+            errorMessage = String(localized: "Enter a valid Emby server URL.")
             return
         }
         let username = embyUsername.trimmingCharacters(in: .whitespacesAndNewlines)
         guard BackendCredentialSignInPolicy.emby.allowsSubmission(
             server: embyServer, username: username, password: embyPassword) else {
-            errorMessage = "Enter your Emby username and password."
+            errorMessage = String(localized: "Enter your Emby username and password.")
             return
         }
         working = true
@@ -615,14 +643,14 @@ private struct MacLoginHeader: View {
                 .shadow(color: .black.opacity(0.16), radius: 8, x: 0, y: 4)
 
                 HStack(spacing: 0) {
-                    Text("Lab")
-                    Text("stream")
+                    Text(verbatim: "Cine")
+                    Text(verbatim: "lume")
                         .foregroundStyle(DS.Brand.amber)
                 }
                 .font(.title2.weight(.semibold))
                 .lineLimit(1)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Cinefin")
+                .accessibilityLabel("Cinelume")
             }
 
             Text("Sign in to connect your media library.")

@@ -1,0 +1,15 @@
+Cinelume lleva tu servidor Jellyfin al Apple Vision Pro, con una sala de cine privada.
+
+• Cine: una sala inmersiva con pantalla grande, butacas y luces atenuadas
+• Inicio con Seguir viendo, A continuación y añadidos recientemente
+• Bibliotecas, búsqueda, temporadas y episodios
+• Reproductor con subtítulos, pistas de audio, capítulos, velocidad y calidad
+• Música con cola, orden aleatorio, repetición, crossfade y letras sincronizadas
+• Descargas para ver y escuchar sin conexión
+• Inicio de sesión con usuario y contraseña o Quick Connect
+
+Sin cuenta con el desarrollador, sin anuncios, sin rastreo. La app solo habla con tu servidor, salvo que actives la búsqueda opcional de letras en internet.
+
+Cinelume es una app independiente y no oficial. No está afiliada al proyecto Jellyfin ni cuenta con su aprobación o patrocinio. «Jellyfin» es una marca de su titular y se menciona solo para indicar la compatibilidad. Cinelume no incluye, vende ni aloja contenido: necesitas un servidor Jellyfin tuyo o que tengas permiso para usar.
+
+Cinelume es software libre (GPL-3.0), basado en Labstream. Código fuente: github.com/eliel9012/cinefin-source

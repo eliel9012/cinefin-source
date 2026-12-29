@@ -224,7 +224,8 @@ struct DownloadRowStatusCaptionPolicyTests {
 
         #expect(caption.contains("Paused"))
         #expect(caption.contains("35%"))
-        #expect(caption.contains("5.5 GB"))
+        // The byte string follows the device locale ("5.5 GB" or "5,5 GB").
+        #expect(caption.contains(DownloadRowDisplayPolicy.byteString(5_500_000_000)))
         #expect(!caption.contains("270 MB"))
     }
 
@@ -299,7 +300,8 @@ struct DownloadRowStatusCaptionPolicyTests {
             failureCaption: nil))
 
         #expect(caption.contains("37%"))
-        #expect(caption.contains("5.5 GB"))
+        // The byte string follows the device locale ("5.5 GB" or "5,5 GB").
+        #expect(caption.contains(DownloadRowDisplayPolicy.byteString(5_500_000_000)))
         #expect(!caption.contains("256 MB"))
         // B4: this row is a server-prepared version on the STATIC `.original` byte-range lane, so its
         // caption must read as "optimized" and never mislabel it a live "transcode".

@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import PMSKit
 
@@ -15,7 +16,9 @@ final class MusicLyricsStore {
     }
 
     func lyrics(for track: MediaItem, appModel: AppModel) async -> LyricsDocument? {
-        let key = "\(appModel.activeBackend.rawValue)-\(track.ratingKey)"
+        let key = Self.cacheKey(backend: appModel.activeBackend,
+                                serverKey: appModel.activeStableServerUserKey,
+                                ratingKey: track.ratingKey)
         if let document = loaded[key] { return document }
         if let document = readDisk(key: key) {
             loaded[key] = document
@@ -24,9 +27,24 @@ final class MusicLyricsStore {
         let server = await serverLyrics(for: track, appModel: appModel)
         let online = server?.isSynced == true ? nil : await onlineLyrics(for: track)
         guard let document = LyricsDocument.preferred(server: server, online: online) else { return nil }
+        // A cancelled lookup (the listener skipped the track) may have missed the better
+        // result; show what was found but do not keep it, so the next visit looks again.
+        guard !Task.isCancelled else { return document }
         loaded[key] = document
         writeDisk(document, key: key)
         return document
+    }
+
+    /// Jellyfin item ids are unique across servers, and its lyrics must stay readable with no
+    /// connection, so its key is the id alone. The other backends number items per server, so
+    /// their key also carries which server the item belongs to.
+    static func cacheKey(backend: MediaBackendKind, serverKey: String?, ratingKey: String) -> String {
+        guard backend != .jellyfin, let serverKey, !serverKey.isEmpty else {
+            return "\(backend.rawValue)-\(ratingKey)"
+        }
+        let digest = SHA256.hash(data: Data(serverKey.utf8)).prefix(6)
+        let server = digest.map { String(format: "%02x", $0) }.joined()
+        return "\(backend.rawValue)-\(server)-\(ratingKey)"
     }
 
     private func serverLyrics(for track: MediaItem, appModel: AppModel) async -> LyricsDocument? {
@@ -49,7 +67,7 @@ final class MusicLyricsStore {
         let artist = LRCLib.usableArtist(track.grandparentTitle)
         guard let url = LRCLib.searchURL(track: track.title, artist: artist) else { return nil }
         var request = URLRequest(url: url)
-        request.setValue("Cinefin (https://github.com/eliel9012/cinefin)", forHTTPHeaderField: "User-Agent")
+        request.setValue("Cinelume (https://github.com/eliel9012/cinefin)", forHTTPHeaderField: "User-Agent")
         guard let (data, response) = try? await session.data(for: request),
               (response as? HTTPURLResponse)?.statusCode == 200,
               let records = try? JSONDecoder().decode([LRCLib.Record].self, from: data),

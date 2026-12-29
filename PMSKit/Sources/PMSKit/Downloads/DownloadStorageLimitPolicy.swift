@@ -21,7 +21,7 @@ public enum DownloadStorageLimitPolicy {
     public static let unlimited: Int = 0
 
     public static let options: [DownloadStorageLimitOption] = [
-        .init(bytes: unlimited, label: "Unlimited"),
+        .init(bytes: unlimited, label: String(localized: "Unlimited")),
         .init(bytes: 10 * 1_000_000_000, label: "10 GB"),
         .init(bytes: 25 * 1_000_000_000, label: "25 GB"),
         .init(bytes: 50 * 1_000_000_000, label: "50 GB"),
@@ -35,7 +35,7 @@ public enum DownloadStorageLimitPolicy {
 
     public static func label(bytes: Int) -> String {
         if let option = options.first(where: { $0.bytes == bytes }) { return option.label }
-        if bytes <= 0 { return "Unlimited" }
+        if bytes <= 0 { return String(localized: "Unlimited") }
         return byteString(bytes)
     }
 
@@ -46,6 +46,6 @@ public enum DownloadStorageLimitPolicy {
         guard limitBytes > 0 else { return nil }
         let projected = currentBytes + expectedBytes
         guard projected > limitBytes else { return nil }
-        return "This download needs about \(byteString(expectedBytes)), but \(byteString(currentBytes)) is already used and the limit is \(label(bytes: limitBytes)). Increase the limit or remove downloads first."
+        return String(localized: "This download needs about \(byteString(expectedBytes)), but \(byteString(currentBytes)) is already used and the limit is \(label(bytes: limitBytes)). Increase the limit or remove downloads first.")
     }
 }

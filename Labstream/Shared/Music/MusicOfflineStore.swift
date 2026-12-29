@@ -61,6 +61,7 @@ final class MusicOfflineStore {
         self.session = session ?? Self.makeSession()
         tracks = Self.loadIndex(from: indexURL)
         removeRowsWithMissingFiles()
+        removeUnindexedAudio()
     }
 
     private static func makeSession() -> URLSession {
@@ -111,6 +112,13 @@ final class MusicOfflineStore {
         return FileManager.default.fileExists(atPath: url.path) ? url : nil
     }
 
+    /// The downloaded cover of a track, for the places that have no server art path to load.
+    func coverURL(forTrackID trackID: String) -> URL? {
+        guard let name = tracks[trackID]?.coverFileName else { return nil }
+        let url = fileURL(named: name)
+        return FileManager.default.fileExists(atPath: url.path) ? url : nil
+    }
+
     func mediaItem(for track: Track) -> MediaItem {
         MediaItem(ratingKey: track.id,
                   title: track.title,
@@ -152,6 +160,10 @@ final class MusicOfflineStore {
     }
 
     func remove(trackIDs: [String]) {
+        // A removed track that is still waiting to download must not come back.
+        let removed = Set(trackIDs)
+        for item in queue where removed.contains(item.ratingKey) { transfers[item.ratingKey] = nil }
+        queue.removeAll { removed.contains($0.ratingKey) }
         for id in trackIDs {
             guard let track = tracks.removeValue(forKey: id) else { continue }
             try? FileManager.default.removeItem(at: fileURL(named: track.fileName))
@@ -161,6 +173,10 @@ final class MusicOfflineStore {
     }
 
     func removeAll() {
+        // Stop what is queued or in flight first, or those tracks reappear after the wipe.
+        cancelQueuedTransfers()
+        worker?.cancel()
+        worker = nil
         remove(trackIDs: Array(tracks.keys))
     }
 
@@ -172,18 +188,22 @@ final class MusicOfflineStore {
     }
 
     private func drainQueue(appModel: AppModel) async {
-        while !queue.isEmpty {
+        while !queue.isEmpty, !Task.isCancelled {
             let item = queue.removeFirst()
             transfers[item.ratingKey] = .downloading
             do {
                 try await downloadTrack(item, appModel: appModel)
                 transfers[item.ratingKey] = nil
+            } catch _ where Task.isCancelled {
+                // Cancelled by "remove all": not a failure, and a newer worker may own the queue.
+                transfers[item.ratingKey] = nil
+                return
             } catch {
                 Self.log.error("Track download failed: \(error.localizedDescription, privacy: .public)")
                 transfers[item.ratingKey] = .failed(friendlyMessage(error))
             }
         }
-        worker = nil
+        if !Task.isCancelled { worker = nil }
     }
 
     private func downloadTrack(_ item: MediaItem, appModel: AppModel) async throws {
@@ -209,6 +229,11 @@ final class MusicOfflineStore {
         try ensureDirectory()
         let fileName = "\(UUID().uuidString).\(plan.fileExtension)"
         try FileManager.default.moveItem(at: temporary, to: fileURL(named: fileName))
+        // From here the file is ours: if the download was cancelled, do not leave it behind.
+        if Task.isCancelled {
+            try? FileManager.default.removeItem(at: fileURL(named: fileName))
+            throw CancellationError()
+        }
 
         let coverFileName = await coverFile(for: item, server: server, token: token, identity: identity)
         tracks[item.ratingKey] = Track(id: item.ratingKey,
@@ -224,6 +249,11 @@ final class MusicOfflineStore {
                                        coverFileName: coverFileName,
                                        byteCount: byteCount,
                                        serverURL: server.absoluteString)
+        if Task.isCancelled {
+            tracks[item.ratingKey] = nil
+            try? FileManager.default.removeItem(at: fileURL(named: fileName))
+            throw CancellationError()
+        }
         saveIndex()
         // Lyrics have to be on disk before the connection goes away. Best effort, like the cover.
         _ = await MusicLyricsStore.shared.lyrics(for: item, appModel: appModel)
@@ -333,6 +363,17 @@ final class MusicOfflineStore {
         guard !missing.isEmpty else { return }
         for track in missing { tracks[track.id] = nil }
         saveIndex()
+    }
+
+    /// A download that was cut off after its file landed but before the index was saved
+    /// leaves audio nothing points to. Nothing is downloading while the store is created.
+    private func removeUnindexedAudio() {
+        let indexed = Set(tracks.values.map(\.fileName))
+        let files = (try? FileManager.default.contentsOfDirectory(atPath: directory.path)) ?? []
+        for file in files where !file.hasPrefix("cover-") && file != indexURL.lastPathComponent
+            && !file.hasPrefix(".") && !indexed.contains(file) {
+            try? FileManager.default.removeItem(at: fileURL(named: file))
+        }
     }
 
     private func removeUnusedCovers() {

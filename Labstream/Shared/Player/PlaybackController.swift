@@ -1259,11 +1259,11 @@ final class PlaybackController {
         var errorDescription: String? {
             switch self {
             case .playerNotReady:
-                "Subtitle tracks are still loading."
+                String(localized: "Subtitle tracks are still loading.")
             case .groupLoadFailed:
-                "Subtitle tracks could not be loaded."
+                String(localized: "Subtitle tracks could not be loaded.")
             case .selectionDidNotApply:
-                "The selected subtitle track could not be enabled."
+                String(localized: "The selected subtitle track could not be enabled.")
             }
         }
     }
@@ -1612,7 +1612,7 @@ final class PlaybackController {
                 name = title
             }
         }
-        if name.isEmpty { name = "Unknown" }
+        if name.isEmpty { name = String(localized: "Unknown") }
 
         let role = switch subtitleRole(for: option) {
         case .full: String(localized: "Full")
@@ -1906,7 +1906,7 @@ final class PlaybackController {
                 name = title
             }
         }
-        if name.isEmpty { name = "Unknown" }
+        if name.isEmpty { name = String(localized: "Unknown") }
 
         let role = switch audioRole(for: option) {
         case .main: String(localized: "Main")
@@ -2392,6 +2392,14 @@ final class PlaybackController {
               snapshot.lastTrustworthy.map { String($0.positionMs) } ?? "nil",
               snapshot.suppressedTransientZero ? "true" : "false")
         maxVideoBitrateKbps = bitrateKbps
+        if playbackError.isFailed {
+            // Picking another quality from the failure screen is a retry: without this the
+            // error stays on top of the new stream and its transcode is never stopped on exit.
+            sentTranscodeStop = false
+            timeline.reopenAfterStop()
+            playbackError.clear()
+            updateTransportStatus()
+        }
         // A reload is explicit user intent: reset the final-target rebuild budget.
         // (didScrobble is intentionally NOT reset — the same content shouldn't re-scrobble.)
         restartAtCurrentPosition(offsetMs: snapshot.positionMs,
@@ -2452,7 +2460,7 @@ final class PlaybackController {
         videoTranscodeConsent.generation = nil
         surfaceFailure(NSError(domain: "Labstream.Playback", code: -290,
             userInfo: [NSLocalizedDescriptionKey:
-                "Original video could not be played. Video transcoding was not authorized."]))
+                String(localized: "Original video could not be played. Video transcoding was not authorized.")]))
     }
 
     // MARK: - Failure / retry
@@ -3097,8 +3105,8 @@ final class PlaybackController {
         }
         if mediaBrowserVideoCopyEnforced {
             diagnostics.isTranscoding = false
-            diagnostics.modeText = "Direct Stream"
-            diagnostics.decisionText = "video copy · audio copy/conversion"
+            diagnostics.modeText = String(localized: "Direct Stream")
+            diagnostics.decisionText = String(localized: "video copy · audio copy/conversion")
             diagnostics.playbackExplanation = .mediaBrowser(playMethod: .directStream,
                 transcodeReasons: remoteTranscodeReasons, maxVideoBitrateKbps: maxVideoBitrateKbps,
                 dolbyVisionGuardActive: false)
@@ -4894,7 +4902,11 @@ final class PlaybackController {
         let observedFailure = PlaybackFailure.classify(error, signals: (playerItem?.errorLog()?.events ?? []).map {
             .init(domain: $0.errorDomain, code: $0.errorStatusCode)
         })
-        if observedFailure.code == .serverHTTP || observedFailure.code == .backendUnsupported {
+        // A lost connection or an expired session is not a codec problem: asking for video
+        // transcoding would not help, so show the real reason with Retry.
+        if observedFailure.code == .serverHTTP || observedFailure.code == .backendUnsupported
+            || observedFailure.code == .connectionUnavailable
+            || observedFailure.code == .authenticationRequired {
             surfaceFailure(observedFailure)
             return
         }
@@ -5261,10 +5273,10 @@ final class PlaybackController {
                 message = HLSStartupDeadlinePolicy.failureMessage(errorLogCodes: deadlineCodes)
                 NSLog("PlaybackController: stall watchdog found startup-deadline error log; surfacing deadline failure (#196)")
             } else if maxVideoBitrateKbps <= 0 {
-                message = "Original (Direct Stream) stalled before playback could start. The stream may be above this network or player path's capacity. Tap Retry, or choose a transcoded/lower quality."
+                message = String(localized: "Original (Direct Stream) stalled before playback could start. The stream may be above this network or player path's capacity. Tap Retry, or choose a transcoded/lower quality.")
                 NSLog("PlaybackController: Original (Direct Stream) stalled with no item error; surfacing capacity hint")
             } else {
-                message = "Playback stalled. The server or network may be unreachable. Tap Retry once your connection is back."
+                message = String(localized: "Playback stalled. The server or network may be unreachable. Tap Retry once your connection is back.")
                 NSLog("PlaybackController: stream stalled with no item error; surfacing generic failure")
             }
             surfaceFailure(NSError(
@@ -5556,6 +5568,7 @@ final class PlaybackController {
                                           intent: PlaybackRestartIntent) {
         failureRetryTask?.cancel()
         failureRetryTask = nil
+        timeline.reopenAfterStop()
         setPendingResumeMs(offsetMs, cause: .restartTarget, allowsNearZero: true)
         rememberTrustworthyPlaybackPosition(offsetMs,
                                             cause: .restartTarget,
@@ -5833,7 +5846,7 @@ final class PlaybackController {
             surfaceFailure(NSError(
                 domain: "Labstream.Playback", code: -1002,
                 userInfo: [NSLocalizedDescriptionKey:
-                    "Playback keeps falling behind the server. Tap Retry to rebuild the stream, or lower the quality setting."]))
+                    String(localized: "Playback keeps falling behind the server. Tap Retry to rebuild the stream, or lower the quality setting.")]))
         }
     }
 
@@ -5920,7 +5933,7 @@ final class PlaybackController {
 /// Retry/Close overlay.
 struct ReconnectTimeoutError: LocalizedError {
     var errorDescription: String? {
-        "Couldn't reconnect to the server. It may be busy or briefly unreachable — try again."
+        String(localized: "Couldn't reconnect to the server. It may be busy or briefly unreachable — try again.")
     }
 }
 

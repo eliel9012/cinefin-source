@@ -89,8 +89,12 @@ public enum DownloadAudioSelectionPolicy {
             "dut": "nl", "nld": "nl", "swe": "sv", "nor": "no", "dan": "da", "fin": "fi",
         ]
         if let two = threeToTwo[base] { result.insert(two) }
-        if let localized = Locale.current.localizedString(forLanguageCode: base)?.lowercased() {
-            result.insert(localized)
+        // Servers report language names in English ("English", "Japanese"), so match the
+        // English name as well as the one in the device's language.
+        for locale in [Locale.current, Locale(identifier: "en")] {
+            if let localized = locale.localizedString(forLanguageCode: base)?.lowercased() {
+                result.insert(localized)
+            }
         }
         return result
     }
@@ -126,9 +130,9 @@ public enum DownloadAudioSelectionPolicy {
             return pieces.joined(separator: " · ")
         }
         if let position {
-            return "Track \(position)"
+            return String(localized: "Track \(position)")
         }
-        return "Track \(streamIndex)"
+        return String(localized: "Track \(streamIndex)")
     }
 
     private static func firstNonEmpty(_ values: String?...) -> String? {

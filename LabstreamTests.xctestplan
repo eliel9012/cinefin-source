@@ -13,7 +13,9 @@
         "key" : "LABSTREAM_UNIT_TEST_HOST",
         "value" : "1"
       }
-    ]
+    ],
+    "language" : "en",
+    "region" : "US"
   },
   "testTargets" : [
     {

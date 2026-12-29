@@ -1864,7 +1864,11 @@ final class BackgroundDownloadSession: NSObject, URLSessionDownloadDelegate, @un
         // here rather than mid-transfer.
         let headroom: Int64 = 500_000_000
         let required = max(headroom, Int64(expectedBytes ?? 0) + headroom)
-        if let measured = availableStorageMeasurement(), measured.bytes < required {
+        // A byte-range resume is gated just below by `startRangeRemainder`, which sizes the
+        // check against the bytes still missing; requiring the whole file here refused resumes
+        // of large partials that would have fitted.
+        if !byteRangeCheckpoint,
+           let measured = availableStorageMeasurement(), measured.bytes < required {
             AppDiagnostics.record(.downloads, "downloads.transfer_start_failed", fields: [
                 "download_id": .identifier(ratingKey),
                 "reason": .label("storage_full"),
@@ -2890,7 +2894,12 @@ final class BackgroundDownloadSession: NSObject, URLSessionDownloadDelegate, @un
                 .filter { $0.ratingKey == rangeEntry.ratingKey }
                 .map(\.bodyBytesWritten)
             let heldSegmentBodyBytes = heldRangeSegments[rangeEntry.attemptKey]?.values.map(\.length) ?? []
-            retryCounts[rangeEntry.attemptKey] = 0
+            // Only real media bytes prove progress. The body of an HTTP error page also arrives
+            // here; resetting on it would refill the transient-retry budget on every attempt.
+            let statusCode = (downloadTask.response as? HTTPURLResponse)?.statusCode
+            if statusCode == nil || statusCode == 200 || statusCode == 206 {
+                retryCounts[rangeEntry.attemptKey] = 0
+            }
             lock.unlock()
             let aggregatedLiveBytes = DownloadLiveRangeProgressPolicy.aggregatedLiveBytes(
                 durableBytes: durableBytes,
@@ -3112,7 +3121,7 @@ final class BackgroundDownloadSession: NSObject, URLSessionDownloadDelegate, @un
                 let reqShape = DiagnosticRedactor.urlShape(downloadTask.originalRequest?.url)
                 let bodyBucket = bodyBytes.map(DiagnosticRedactor.byteBucket) ?? "unknown"
                 downloadLog.error("download-http-error ratingKey=\(entry.ratingKey, privacy: .public) http=\(http.statusCode, privacy: .public) req_shape=\(reqShape, privacy: .public) body_bytes=\(bodyBucket, privacy: .public)")
-                fail("Server returned HTTP \(http.statusCode).")
+                fail(String(localized: "Server returned HTTP \(http.statusCode)."))
                 return
             }
             // 2. MIME type — an HTML/JSON body is a Plex error page, not a container.
@@ -3120,7 +3129,7 @@ final class BackgroundDownloadSession: NSObject, URLSessionDownloadDelegate, @un
             if let mime = http.mimeType?.lowercased(),
                mime.hasPrefix("text/") || mime.contains("application/json")
                 || mime.contains("application/xml") {
-                fail("Server returned a \(mime) page, not a video.")
+                fail(String(localized: "Server returned a \(mime) page, not a video."))
                 return
             }
         }
@@ -3437,7 +3446,7 @@ final class BackgroundDownloadSession: NSObject, URLSessionDownloadDelegate, @un
                 "bytes": .bytes(durableBytes),
             ])
             setFailedPurgingHeldSegments(for: entry.attemptKey)
-            onError?(entry.ratingKey, .transferFailed("Server returned HTTP \(code)."))
+            onError?(entry.ratingKey, .transferFailed(String(localized: "Server returned HTTP \(code).")))
             onChange?()
 
         case .alreadyComplete:
@@ -3495,7 +3504,7 @@ final class BackgroundDownloadSession: NSObject, URLSessionDownloadDelegate, @un
                         // instead of either looping 416s or finalizing a truncated file.
                         setFailedPurgingHeldSegments(for: entry.attemptKey)
                         onError?(entry.ratingKey, .transferFailed(
-                            "Server no longer serves this download's range. Retry to continue."))
+                            String(localized: "Server no longer serves this download's range. Retry to continue.")))
                         onChange?()
                     }
                 } else {
@@ -3672,7 +3681,7 @@ final class BackgroundDownloadSession: NSObject, URLSessionDownloadDelegate, @un
                 }
                 setFailedPurgingHeldSegments(for: entry.attemptKey)
                 onError?(entry.ratingKey, .transferFailed(
-                    "Server returned an incomplete full-file response for a ranged request."))
+                    String(localized: "Server returned an incomplete full-file response for a ranged request.")))
                 onChange?()
                 return
             }
@@ -3800,7 +3809,7 @@ final class BackgroundDownloadSession: NSObject, URLSessionDownloadDelegate, @un
                             return
                         }
                         setFailedPurgingHeldSegments(for: entry.attemptKey)
-                        onError?(entry.ratingKey, .transferFailed("Server returned a misaligned byte range."))
+                        onError?(entry.ratingKey, .transferFailed(String(localized: "Server returned a misaligned byte range.")))
                         onChange?()
                         return
                     }
@@ -3939,7 +3948,7 @@ final class BackgroundDownloadSession: NSObject, URLSessionDownloadDelegate, @un
                     return
                 }
                 setFailedPurgingHeldSegments(for: entry.attemptKey)
-                onError?(entry.ratingKey, .transferFailed("Download checkpoint no longer matches the finished byte range."))
+                onError?(entry.ratingKey, .transferFailed(String(localized: "Download checkpoint no longer matches the finished byte range.")))
                 onChange?()
                 return
             }
@@ -4011,7 +4020,7 @@ final class BackgroundDownloadSession: NSObject, URLSessionDownloadDelegate, @un
                     return
                 }
                 setFailedPurgingHeldSegments(for: entry.attemptKey)
-                onError?(entry.ratingKey, .transferFailed("Server returned a misaligned byte range."))
+                onError?(entry.ratingKey, .transferFailed(String(localized: "Server returned a misaligned byte range.")))
                 onChange?()
                 return
             }
@@ -4131,7 +4140,7 @@ final class BackgroundDownloadSession: NSObject, URLSessionDownloadDelegate, @un
                     "expected_bytes": .bytes(entry.expectedBytes),
                 ])
                 setFailedPurgingHeldSegments(for: entry.attemptKey)
-                onError?(entry.ratingKey, .transferFailed("Download stalled with no progress."))
+                onError?(entry.ratingKey, .transferFailed(String(localized: "Download stalled with no progress.")))
                 onChange?()
             case .continueFrom:
                 continueRangeAfterBody(entry: entry, partialSize: partialSizeAfterDrain)
@@ -4745,7 +4754,7 @@ final class BackgroundDownloadSession: NSObject, URLSessionDownloadDelegate, @un
                 "restart_count": .int(retryAttempt.attempt),
             ])
             setFailedPurgingHeldSegments(for: entry.attemptKey)
-            onError?(entry.ratingKey, .transferFailed("The source file kept changing during download."))
+            onError?(entry.ratingKey, .transferFailed(String(localized: "The source file kept changing during download.")))
             onChange?()
         case .requestNeeded(let reason):
             // Relaunch-adopted range task: no in-memory request to rebuild auth headers, and the stale
@@ -4947,7 +4956,7 @@ final class BackgroundDownloadSession: NSObject, URLSessionDownloadDelegate, @un
                                    validationLabel: validationLabel,
                                    durationMs: 0,
                                    bytes: bytes)
-            onError?(ratingKey, .transferFailed("Downloaded file is empty."))
+            onError?(ratingKey, .transferFailed(String(localized: "Downloaded file is empty.")))
             onChange?()
             return .unavailable
         }
@@ -4977,7 +4986,7 @@ final class BackgroundDownloadSession: NSObject, URLSessionDownloadDelegate, @un
                                    durationMs: 0,
                                    bytes: bytes)
             onError?(ratingKey, .transferFailed(
-                "Download is incomplete (\(bytes / 1_000_000) of \(expectedExactBytes / 1_000_000) MB). Retry to continue."))
+                String(localized: "Download is incomplete (\(String(bytes / 1_000_000)) of \(String(expectedExactBytes / 1_000_000)) MB). Retry to continue.")))
             onChange?()
             return .unavailable
         }
@@ -5157,7 +5166,7 @@ final class BackgroundDownloadSession: NSObject, URLSessionDownloadDelegate, @un
                     "error": .error(error),
                 ])
                 setFailedPurgingHeldSegments(for: entry.attemptKey)
-                onError?(entry.ratingKey, .transferFailed("Retry after a missing download range body failed."))
+                onError?(entry.ratingKey, .transferFailed(String(localized: "Retry after a missing download range body failed.")))
                 onChange?()
             }
         }
@@ -5382,7 +5391,7 @@ final class BackgroundDownloadSession: NSObject, URLSessionDownloadDelegate, @un
             }
             guard !Task.isCancelled,
                   stillOwnsAttempt(attemptKey, phase: "finalize_empty_publish") else { return }
-            onError?(ratingKey, .transferFailed(finalizationResult.userFacingErrorMessage ?? "Downloaded file is empty."))
+            onError?(ratingKey, .transferFailed(finalizationResult.userFacingErrorMessage ?? String(localized: "Downloaded file is empty.")))
             recordFinalizeFinished(ratingKey: ratingKey,
                                    result: finalizationResult.resultLabel,
                                    validationLabel: validationLabel,
@@ -5414,7 +5423,7 @@ final class BackgroundDownloadSession: NSObject, URLSessionDownloadDelegate, @un
             }
             guard !Task.isCancelled,
                   stillOwnsAttempt(attemptKey, phase: "finalize_incomplete_publish") else { return }
-            onError?(ratingKey, .transferFailed(finalizationResult.userFacingErrorMessage ?? "Download is incomplete."))
+            onError?(ratingKey, .transferFailed(finalizationResult.userFacingErrorMessage ?? String(localized: "Download is incomplete.")))
             recordFinalizeFinished(ratingKey: ratingKey,
                                    result: finalizationResult.resultLabel,
                                    validationLabel: validationLabel,
@@ -5443,7 +5452,7 @@ final class BackgroundDownloadSession: NSObject, URLSessionDownloadDelegate, @un
             }
             guard !Task.isCancelled,
                   stillOwnsAttempt(attemptKey, phase: "finalize_truncated_publish") else { return }
-            onError?(ratingKey, .invalidDownload(finalizationResult.userFacingErrorMessage ?? "Downloaded file is truncated."))
+            onError?(ratingKey, .invalidDownload(finalizationResult.userFacingErrorMessage ?? String(localized: "Downloaded file is truncated.")))
             recordFinalizeFinished(ratingKey: ratingKey,
                                    result: finalizationResult.resultLabel,
                                    validationLabel: validationLabel,
@@ -5561,7 +5570,7 @@ final class BackgroundDownloadSession: NSObject, URLSessionDownloadDelegate, @un
         if shouldSurfaceFailure {
             if shouldMarkFailed { _ = resolveLifecycleSubmission(store.submitStatus(for: key, .failed)) }
             onError?(key.ratingKey, .transferFailed(
-                "Downloaded file was verified but could not be published. Retry the download."))
+                String(localized: "Downloaded file was verified but could not be published. Retry the download.")))
             onChange?()
         }
         return false
@@ -5924,7 +5933,7 @@ final class BackgroundDownloadSession: NSObject, URLSessionDownloadDelegate, @un
                 ])
                 clearRetryCount(for: entry.attemptKey)
                 setFailedPurgingHeldSegments(for: entry.attemptKey)
-                onError?(entry.ratingKey, .transferFailed("Download interrupted; this transcoded stream can’t resume from its byte offset. Retry will restart from the beginning."))
+                onError?(entry.ratingKey, .transferFailed(String(localized: "Download interrupted; this transcoded stream can’t resume from its byte offset. Retry will restart from the beginning.")))
                 onChange?()
                 return
             }
@@ -6498,7 +6507,7 @@ final class BackgroundDownloadSession: NSObject, URLSessionDownloadDelegate, @un
                     "error": .error(error),
                 ])
                 setFailedPurgingHeldSegments(for: entry.attemptKey)
-                onError?(entry.ratingKey, .transferFailed("Retry after HTTP \(statusCode) failed."))
+                onError?(entry.ratingKey, .transferFailed(String(localized: "Retry after HTTP \(statusCode) failed.")))
                 onChange?()
             }
         }

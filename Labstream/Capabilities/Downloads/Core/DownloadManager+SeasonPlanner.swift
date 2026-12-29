@@ -140,12 +140,12 @@ extension DownloadManager {
             let message: String
             switch applied {
             case .staleInput:
-                message = "The season plan changed before it could be saved. Review it again."
+                message = String(localized: "The season plan changed before it could be saved. Review it again.")
             case .persistenceIndeterminate:
                 blockAfterIndeterminateSeasonPersistence()
-                message = "Download storage could not prove the saved plan. Downloads are paused for safety."
+                message = String(localized: "Download storage could not prove the saved plan. Downloads are paused for safety.")
             case .persistenceFailed, .applied:
-                message = "The complete season plan could not be saved safely. Nothing was started."
+                message = String(localized: "The complete season plan could not be saved safely. Nothing was started.")
             }
             return .init(added: 0, retried: 0, failureMessage: message)
         }
@@ -250,6 +250,8 @@ extension DownloadManager {
             item = refreshed
         } catch {
             guard seasonAdmissionStillCurrent(record) else { return }
+            lastError[record.ratingKey] = .transferFailed(
+                DiagnosticRedactor.safeUserFacingErrorMessage(error, operation: "Transfer"))
             if let attemptID = record.attemptID {
                 _ = setAttemptStatus(
                     .failed,
@@ -283,6 +285,8 @@ extension DownloadManager {
                 }
             }
             guard let exact = matches.first else {
+                lastError[record.ratingKey] = .invalidDownload(
+                    String(localized: "The selected version is no longer available on the server."))
                 if let attemptID = record.attemptID {
                     _ = setAttemptStatus(
                         .failed,

@@ -23,6 +23,8 @@ public struct OfflineLibraryView: View {
     @State private var highlightedRatingKey: String?
     #endif
     @State private var pendingDeletion: PendingOfflineDeletion?
+    /// A finished row whose file is gone (deleted outside the app, storage purge): say so.
+    @State private var showMissingFileAlert = false
     #if os(macOS)
     @State private var macPlayerPresentationOwnerID = UUID()
     #endif
@@ -40,6 +42,11 @@ public struct OfflineLibraryView: View {
 
     public var body: some View {
         platformPresentedContent
+            .alert("Download file is missing", isPresented: $showMissingFileAlert) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("The file for this download is no longer on this device. Delete it and download it again.")
+            }
             .confirmationDialog(
                 pendingDeletion?.dialogTitle ?? String(localized: "Delete download?"),
                 isPresented: deletionDialogIsPresented,
@@ -547,6 +554,7 @@ public struct OfflineLibraryView: View {
                 if isComplete {
                     Button {
                         guard let record = currentPlayableRecord(for: rowSnapshot.actionIdentity) else {
+                            showMissingFileAlert = true
                             return
                         }
                         // Music and video share one audio session — yield music
@@ -623,6 +631,7 @@ public struct OfflineLibraryView: View {
         .onTapGesture {
             if isComplete {
                 guard let record = currentPlayableRecord(for: rowSnapshot.actionIdentity) else {
+                    showMissingFileAlert = true
                     return
                 }
                 musicPlayer.pauseForVideo()
@@ -730,7 +739,7 @@ public struct OfflineLibraryView: View {
     /// context for resumability and "why is this slower?" without making normal downloads look
     /// like failures.
     private func downloadLaneBadge(_ badge: DownloadRowDisplayPolicy.RouteBadge) -> some View {
-        let label = badge.rawValue
+        let label = String(localized: String.LocalizationValue(badge.rawValue))
         let systemImage: String
         let tint: Color
         switch badge {

@@ -36,7 +36,7 @@ public struct OfflineLibrarySnapshot: Sendable, Equatable {
     public var footerText: String {
         isQueuePaused
             ? String(localized: "Download queue paused. Resume when you're ready to continue queued transfers.")
-            : String(localized: "Background transfers are best-effort. Keep this device on power and reopen Cinefin to let downloads resume and checkpoint.")
+            : String(localized: "Background transfers are best-effort. Keep this device on power and reopen Cinelume to let downloads resume and checkpoint.")
     }
 
     public var ratingKeys: [String] { rows.map(\.id) }

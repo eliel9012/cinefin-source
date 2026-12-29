@@ -129,7 +129,7 @@ struct SecureStorageUnavailableView: View {
     var body: some View {
         ContentUnavailableView("Secure Storage Unavailable",
                                systemImage: "lock.trianglebadge.exclamationmark",
-                               description: Text("Cinefin couldn’t access secure storage. Quit and reopen the app, then try again."))
+                               description: Text("Cinelume couldn’t access secure storage. Quit and reopen the app, then try again."))
     }
 }
 

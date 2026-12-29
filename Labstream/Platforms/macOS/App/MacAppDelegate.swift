@@ -102,7 +102,7 @@ final class MacMainWindowController: NSObject {
         // Settings.
         if mainWindow == nil,
            let restoredMainWindow = NSApp.windows.first(where: {
-               $0.identifier?.rawValue == Self.mainWindowID || $0.title == "Labstream"
+               $0.identifier?.rawValue == Self.mainWindowID || $0.title == "Cinelume"
            }) {
             register(restoredMainWindow)
         }

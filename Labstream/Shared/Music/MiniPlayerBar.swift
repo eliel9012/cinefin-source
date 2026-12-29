@@ -202,7 +202,7 @@ struct MiniPlayerBar: View {
             Button { presentation.present() } label: {
                 PosterImage(path: current.musicArtPath,
                             width: 52, height: 52,
-                            cornerRadius: 7)
+                            cornerRadius: 7, placeholderSymbol: "music.note")
             }
             .buttonStyle(.plain)
             .help("Open Now Playing")
@@ -232,12 +232,12 @@ struct MiniPlayerBar: View {
             Divider().frame(height: 38)
 
             HStack(spacing: 2) {
-                macTransportButton("Previous track", systemImage: "backward.fill",
+                macTransportButton(String(localized: "Previous track"), systemImage: "backward.fill",
                                    shortcut: .leftArrow) { player.previous() }
                 macTransportButton(player.isPlaying ? String(localized: "Pause") : String(localized: "Play"),
                                    systemImage: player.isPlaying ? "pause.fill" : "play.fill",
                                    shortcut: .space) { player.togglePlayPause() }
-                macTransportButton("Next track", systemImage: "forward.fill",
+                macTransportButton(String(localized: "Next track"), systemImage: "forward.fill",
                                    shortcut: .rightArrow) { player.next() }
             }
 
@@ -295,7 +295,7 @@ struct MiniPlayerBar: View {
                 guard let value, !value.isEmpty else { return nil }
                 return value
             }
-        return values.isEmpty ? "Unknown artist" : values.joined(separator: " · ")
+        return values.isEmpty ? String(localized: "Unknown artist") : values.joined(separator: " · ")
     }
 
     private func macTransportButton(_ label: String,
@@ -318,7 +318,7 @@ struct MiniPlayerBar: View {
         HStack(spacing: DS.Space.md) {
                 PosterImage(path: current.musicArtPath,
                             width: artSize, height: artSize,
-                            cornerRadius: DS.Radius.chip)
+                            cornerRadius: DS.Radius.chip, placeholderSymbol: "music.note")
 
                 VStack(alignment: .leading, spacing: 1) {
                     Text(current.title)
@@ -426,13 +426,13 @@ struct MiniPlayerBar: View {
         guard player.queue.count > 1 else { return nil }
         // Repeat-one replays in place — name it honestly rather than a false "Up next".
         if player.repeatMode == .one {
-            return player.current.map { "Repeating: \($0.title)" }
+            return player.current.map { String(localized: "Repeating: \($0.title)") }
         }
         if let next = player.upNextTrack {
             return String(localized: "Up next: \(next.title)")
         }
         // Nothing follows (queue end, repeat off): fall back to the count summary.
-        return "\(player.queue.count) tracks"
+        return String(localized: "\(player.queue.count) tracks")
     }
 
     private var previousButton: some View {
@@ -602,7 +602,8 @@ private struct MacMiniPlayerScrubber: View {
     private var timeValue: String {
         let current = Int(isScrubbing ? scrubSeconds : player.elapsedSeconds)
         let duration = Int(player.durationSeconds)
-        return "\(current / 60):\(String(format: "%02d", current % 60)) of \(duration / 60):\(String(format: "%02d", duration % 60))"
+        func clock(_ seconds: Int) -> String { "\(seconds / 60):\(String(format: "%02d", seconds % 60))" }
+        return String(localized: "\(clock(current)) of \(clock(duration))")
     }
 }
 #endif

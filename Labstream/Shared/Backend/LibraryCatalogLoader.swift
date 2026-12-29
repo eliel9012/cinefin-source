@@ -63,6 +63,12 @@ struct LibraryCatalogLoader {
         let backend = appModel.activeBackend
         self.backend = backend
         self.authority = authority
+        #if DEBUG
+        if let fixture = DebugUIFixtureCatalog.catalogDescriptors(for: backend) {
+            fetch = { fixture }
+            return
+        }
+        #endif
         switch backend {
         case .plex:
             // Snapshot the service now, before any repository task can suspend. It owns the exact

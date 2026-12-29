@@ -60,8 +60,7 @@ struct NowPlayingView: View {
                         if showsLyrics {
                             MusicLyricsCard(height: artSize)
                         } else {
-                            PosterImage(path: artPath, width: artSize, height: artSize,
-                                        cornerRadius: DS.Radius.poster)
+                            artwork(side: artSize, cornerRadius: DS.Radius.poster)
                                 .background(DS.posterShadow(RoundedRectangle(cornerRadius: DS.Radius.poster,
                                                                              style: .continuous)))
                         }
@@ -101,6 +100,23 @@ struct NowPlayingView: View {
     /// Album-first art (track thumbs 404 on some PMS builds — see `musicArtPath`).
     private var artPath: String? {
         player.current?.musicArtPath
+    }
+
+    /// The cover: from the server, or from disk for a downloaded track played offline.
+    @ViewBuilder
+    private func artwork(side: CGFloat, cornerRadius: CGFloat) -> some View {
+        #if !os(tvOS)
+        if artPath == nil, let key = player.current?.ratingKey,
+           let url = MusicOfflineStore.shared.coverURL(forTrackID: key) {
+            MusicOfflineCover(url: url, side: side, cornerRadius: cornerRadius)
+        } else {
+            PosterImage(path: artPath, width: side, height: side, cornerRadius: cornerRadius,
+                        placeholderSymbol: "music.note")
+        }
+        #else
+        PosterImage(path: artPath, width: side, height: side, cornerRadius: cornerRadius,
+                        placeholderSymbol: "music.note")
+        #endif
     }
 
     /// ScrollViewReader anchor for the Up Next card (queue-button pre-scroll).
@@ -196,8 +212,7 @@ struct NowPlayingView: View {
                     if showsLyrics {
                         MusicLyricsCard(height: side)
                     } else {
-                        PosterImage(path: artPath, width: side, height: side,
-                                    cornerRadius: DS.Radius.card)
+                        artwork(side: side, cornerRadius: DS.Radius.card)
                             .background(DS.posterShadow(RoundedRectangle(cornerRadius: DS.Radius.card,
                                                                          style: .continuous)))
                     }

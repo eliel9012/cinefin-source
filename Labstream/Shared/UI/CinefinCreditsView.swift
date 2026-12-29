@@ -9,17 +9,17 @@ struct CinefinCreditsView: View {
     var body: some View {
         Form {
             Section {
-                Text("Cinefin is free software under the GNU General Public License v3.0, with the App Store distribution exception granted by the Labstream author. The source of every released version is public.")
+                Text("Cinelume is free software under the GNU General Public License v3.0, with the App Store distribution exception granted by the Labstream author. The source of every released version is public.")
                 #if !os(tvOS)
                 Link("Source Code", destination: CinefinLinks.sourceCode)
                 Link("GNU General Public License v3.0", destination: CinefinLinks.license)
                 #endif
             } header: {
-                Text("Cinefin")
+                Text("Cinelume")
             }
 
             Section {
-                Text("Cinefin is a fork of Labstream, an open-source media client.")
+                Text("Cinelume is a fork of Labstream, an open-source media client.")
                 #if !os(tvOS)
                 Link("Labstream on GitHub", destination: CinefinLinks.upstreamSource)
                 #endif
@@ -29,7 +29,7 @@ struct CinefinCreditsView: View {
 
             Section {
                 Text(verbatim: "“cinema/movie theater_[interior]” — Comicaroid (yuuuusukeeee), CC BY 4.0")
-                Text("Scaled, simplified, retextured and relit for Cinefin.")
+                Text("Scaled, simplified, retextured and relit for Cinelume.")
                     .foregroundStyle(.secondary)
                 #if !os(tvOS)
                 Link(destination: Self.theaterModelURL) {
@@ -51,7 +51,7 @@ struct CinefinCreditsView: View {
             }
 
             Section {
-                Text("Cinefin is an unofficial, independent third-party app. It is not affiliated with, endorsed by, sponsored by, or officially supported by the Jellyfin project. “Jellyfin” is a trademark of its owner and is used here only to indicate compatibility.")
+                Text("Cinelume is an unofficial, independent third-party app. It is not affiliated with, endorsed by, sponsored by, or officially supported by the Jellyfin project. “Jellyfin” is a trademark of its owner and is used here only to indicate compatibility.")
             }
         }
         .navigationTitle("Licenses and Credits")

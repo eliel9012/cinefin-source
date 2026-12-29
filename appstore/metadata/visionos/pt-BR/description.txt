@@ -1,4 +1,4 @@
-O Cinefin leva o seu servidor Jellyfin para o Apple Vision Pro, com uma sala de cinema particular para assistir.
+O Cinelume leva o seu servidor Jellyfin para o Apple Vision Pro, com uma sala de cinema particular para assistir.
 
 • Cinema: uma sala imersiva com tela grande, poltronas e luz baixa
 • Início com Continuar assistindo, Próximos e adicionados recentemente
@@ -8,8 +8,8 @@ O Cinefin leva o seu servidor Jellyfin para o Apple Vision Pro, com uma sala de 
 • Downloads para assistir e ouvir offline
 • Entrada com usuário e senha ou Quick Connect
 
-Sem conta com o desenvolvedor, sem anúncios, sem rastreamento. O app fala só com o seu servidor.
+Sem conta com o desenvolvedor, sem anúncios, sem rastreamento. O app fala só com o seu servidor, a menos que você ligue a busca opcional de letras na internet.
 
-O Cinefin é um app independente e não oficial. Não tem afiliação, endosso nem patrocínio do projeto Jellyfin. “Jellyfin” é marca do seu titular e aparece aqui só para indicar compatibilidade. O Cinefin não inclui, vende nem hospeda mídia: você precisa de um servidor Jellyfin seu ou que tenha permissão para usar.
+O Cinelume é um app independente e não oficial. Não tem afiliação, endosso nem patrocínio do projeto Jellyfin. “Jellyfin” é marca do seu titular e aparece aqui só para indicar compatibilidade. O Cinelume não inclui, vende nem hospeda mídia: você precisa de um servidor Jellyfin seu ou que tenha permissão para usar.
 
-O Cinefin é software livre (GPL-3.0), baseado no Labstream. Código-fonte: github.com/eliel9012/cinefin-source
+O Cinelume é software livre (GPL-3.0), baseado no Labstream. Código-fonte: github.com/eliel9012/cinefin-source

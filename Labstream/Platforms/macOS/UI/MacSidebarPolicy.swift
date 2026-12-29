@@ -95,7 +95,7 @@ enum MacSidebarDestinationPolicy {
             let accessibilityTitle: String
             if let duplicates = duplicateTitles[candidate.title],
                let index = duplicates.firstIndex(of: candidate) {
-                accessibilityTitle = "\(candidate.title), \(candidate.kind.subtitle) library, \(index + 1) of \(duplicates.count)"
+                accessibilityTitle = String(localized: "\(candidate.title), \(candidate.kind.subtitle) library, \(index + 1) of \(duplicates.count)")
             } else {
                 accessibilityTitle = candidate.title
             }
@@ -243,8 +243,16 @@ final class MacSidebarModel {
                                                                   candidates: candidates,
                                                                   hiddenIDs: hidden,
                                                                   supportsPlaylists: supportsPlaylists)
-            maybePrepareVisibilityPrompt(candidates: promptCandidates,
-                                         backendKey: stableIdentity)
+            #if DEBUG
+            // Fixture captures show the page itself; `prompt` captures the picker.
+            let skipsPrompt = DebugUITestLaunchConfiguration.destinationName.map { $0 != "prompt" } ?? false
+            #else
+            let skipsPrompt = false
+            #endif
+            if !skipsPrompt {
+                maybePrepareVisibilityPrompt(candidates: promptCandidates,
+                                             backendKey: stableIdentity)
+            }
             catalog = nextCatalog
             librarySources = sources
             loadError = nil

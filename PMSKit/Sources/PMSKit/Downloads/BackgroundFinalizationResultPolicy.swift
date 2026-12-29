@@ -53,7 +53,7 @@ public enum BackgroundFinalizationResultPolicy {
                 resultLabel: "failed_empty",
                 shouldDeleteFile: true,
                 validationFailureReason: "empty_file",
-                userFacingErrorMessage: "Downloaded file is empty."
+                userFacingErrorMessage: String(localized: "Downloaded file is empty.")
             )
         case .incompleteBytes(let actualBytes, let expectedBytes):
             // NEVER delete: the partial is a valid resume checkpoint for the static range lane;
@@ -63,7 +63,7 @@ public enum BackgroundFinalizationResultPolicy {
                 resultLabel: "failed_incomplete_bytes",
                 shouldDeleteFile: false,
                 validationFailureReason: "incomplete_bytes",
-                userFacingErrorMessage: "Download is incomplete (\(actualBytes / 1_000_000) of \(expectedBytes / 1_000_000) MB). Retry to continue."
+                userFacingErrorMessage: String(localized: "Download is incomplete (\(String(actualBytes / 1_000_000)) of \(String(expectedBytes / 1_000_000)) MB). Retry to continue.")
             )
         case .truncated(let actualDurationMs, let expectedDurationMs):
             if consecutiveTruncationFailures >= maxConsecutiveTruncationFailures {
@@ -72,7 +72,7 @@ public enum BackgroundFinalizationResultPolicy {
                     resultLabel: "unverified_truncated_parked",
                     shouldDeleteFile: false,
                     validationFailureReason: "truncated_repeated",
-                    userFacingErrorMessage: "Download keeps ending early (\(actualDurationMs / 1000)s of \(expectedDurationMs / 1000)s). Kept as-is; delete and re-download to retry."
+                    userFacingErrorMessage: String(localized: "Download keeps ending early (\(String(actualDurationMs / 1000))s of \(String(expectedDurationMs / 1000))s). Kept as-is; delete and re-download to retry.")
                 )
             }
             return BackgroundFinalizationResult(
@@ -80,7 +80,7 @@ public enum BackgroundFinalizationResultPolicy {
                 resultLabel: "failed_truncated",
                 shouldDeleteFile: true,
                 validationFailureReason: "truncated_duration",
-                userFacingErrorMessage: "Downloaded file is truncated (\(actualDurationMs / 1000)s of \(expectedDurationMs / 1000)s)."
+                userFacingErrorMessage: String(localized: "Downloaded file is truncated (\(String(actualDurationMs / 1000))s of \(String(expectedDurationMs / 1000))s).")
             )
         case .unverified(let reason):
             return BackgroundFinalizationResult(

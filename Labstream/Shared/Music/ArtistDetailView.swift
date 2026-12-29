@@ -96,7 +96,7 @@ struct ArtistDetailView: View {
             : AnyLayout(HStackLayout(alignment: .top, spacing: DS.Space.xl))
         return layout {
             PosterImage(path: artist.thumb, width: portraitSize, height: portraitSize,
-                        cornerRadius: DS.Radius.poster)
+                        cornerRadius: DS.Radius.poster, placeholderSymbol: "music.microphone")
 
             VStack(alignment: .leading, spacing: DS.Space.sm) {
                 Text(artist.title)

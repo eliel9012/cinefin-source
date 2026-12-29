@@ -3,8 +3,8 @@ public enum MobileVideoDisplayMode: String, CaseIterable, Sendable, Equatable {
     case fill
 
     public var toggled: Self { self == .fit ? .fill : .fit }
-    public var statusLabel: String { self == .fit ? "Original" : "Zoomed to Fill" }
-    public var accessibilityLabel: String { self == .fit ? "Zoom video to fill" : "Show original video" }
+    public var statusLabel: String { self == .fit ? String(localized: "Original") : String(localized: "Zoomed to Fill") }
+    public var accessibilityLabel: String { self == .fit ? String(localized: "Zoom video to fill") : String(localized: "Show original video") }
     public var systemImage: String { self == .fit ? "arrow.up.left.and.arrow.down.right" : "arrow.down.right.and.arrow.up.left" }
 
     public static func persisted(_ rawValue: String?) -> Self {

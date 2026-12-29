@@ -60,7 +60,7 @@
 		AA0000000000000000000005 /* Labstream.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Labstream.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA0000000000000000000013 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		AA0000000000000000000020 /* Labstream.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Labstream.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		AA0000000000000000000031 /* Labstream.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Labstream.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000031 /* Cinelume.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cinelume.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA0000000000000000000041 /* LabstreamTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LabstreamTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA0000000000000000000051 /* LabstreamMacTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LabstreamMacTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA0000000000000000000072 /* LabstreamMobileUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LabstreamMobileUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -217,7 +217,7 @@
 			children = (
 				AA0000000000000000000005 /* Labstream.app */,
 				AA0000000000000000000020 /* Labstream.app */,
-				AA0000000000000000000031 /* Labstream.app */,
+				AA0000000000000000000031 /* Cinelume.app */,
 				AA0000000000000000000041 /* LabstreamTests.xctest */,
 				AA0000000000000000000051 /* LabstreamMacTests.xctest */,
 				87D665784A1BD8FCD02EF77C /* Labstream.app */,
@@ -396,7 +396,7 @@
 				AA0000000000000000000011 /* PMSKit */,
 			);
 			productName = Labstream;
-			productReference = AA0000000000000000000031 /* Labstream.app */;
+			productReference = AA0000000000000000000031 /* Cinelume.app */;
 			productType = "com.apple.product-type.application";
 		};
 		AA0000000000000000000040 /* LabstreamTests */ = {
@@ -850,7 +850,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Cinefin;
+				INFOPLIST_KEY_CFBundleDisplayName = Cinelume;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -884,7 +884,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Cinefin;
+				INFOPLIST_KEY_CFBundleDisplayName = Cinelume;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -917,7 +917,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Cinefin;
+				INFOPLIST_KEY_CFBundleDisplayName = Cinelume;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIBackgroundModes = audio;
@@ -954,7 +954,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Cinefin;
+				INFOPLIST_KEY_CFBundleDisplayName = Cinelume;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIBackgroundModes = audio;
@@ -984,7 +984,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = AA0000000000000000000013 /* Signing.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = MacAppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = CinefinMacAppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Config/LabstreamMac.entitlements;
 				CODE_SIGN_STYLE = Automatic;
@@ -994,7 +994,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Labstream;
+				INFOPLIST_KEY_CFBundleDisplayName = Cinelume;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
 				LABSTREAM_BUILD_DATE_UTC = unknown;
 				LABSTREAM_BUILD_SLUG = dev;
@@ -1005,8 +1005,9 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.7.2;
-				PRODUCT_BUNDLE_IDENTIFIER = org.labstream.Labstream;
-				PRODUCT_NAME = Labstream;
+				PRODUCT_BUNDLE_IDENTIFIER = fun.meulab.cinefin;
+				PRODUCT_MODULE_NAME = Labstream;
+				PRODUCT_NAME = Cinelume;
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
 				SUPPORTS_MACCATALYST = NO;
@@ -1019,7 +1020,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = AA0000000000000000000013 /* Signing.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = MacAppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = CinefinMacAppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Config/LabstreamMac.entitlements;
 				CODE_SIGN_STYLE = Automatic;
@@ -1029,7 +1030,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Labstream;
+				INFOPLIST_KEY_CFBundleDisplayName = Cinelume;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
 				LABSTREAM_BUILD_DATE_UTC = unknown;
 				LABSTREAM_BUILD_SLUG = dev;
@@ -1040,8 +1041,9 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.7.2;
-				PRODUCT_BUNDLE_IDENTIFIER = org.labstream.Labstream;
-				PRODUCT_NAME = Labstream;
+				PRODUCT_BUNDLE_IDENTIFIER = fun.meulab.cinefin;
+				PRODUCT_MODULE_NAME = Labstream;
+				PRODUCT_NAME = Cinelume;
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
 				SUPPORTS_MACCATALYST = NO;
@@ -1096,7 +1098,7 @@
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_VERSION = 6.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Labstream.app/Contents/MacOS/Labstream";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Cinelume.app/Contents/MacOS/Cinelume";
 			};
 			name = Debug;
 		};
@@ -1113,7 +1115,7 @@
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_VERSION = 6.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Labstream.app/Contents/MacOS/Labstream";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Cinelume.app/Contents/MacOS/Cinelume";
 			};
 			name = Release;
 		};
@@ -1283,7 +1285,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Cinefin;
+				INFOPLIST_KEY_CFBundleDisplayName = Cinelume;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIBackgroundModes = audio;
@@ -1313,7 +1315,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = AA0000000000000000000013 /* Signing.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = MacAppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = CinefinMacAppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Config/LabstreamMac.entitlements;
 				CODE_SIGN_STYLE = Automatic;
@@ -1323,7 +1325,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Labstream;
+				INFOPLIST_KEY_CFBundleDisplayName = Cinelume;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
 				LABSTREAM_BUILD_DATE_UTC = unknown;
 				LABSTREAM_BUILD_SLUG = dev;
@@ -1334,8 +1336,9 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.7.2;
-				PRODUCT_BUNDLE_IDENTIFIER = org.labstream.Labstream;
-				PRODUCT_NAME = Labstream;
+				PRODUCT_BUNDLE_IDENTIFIER = fun.meulab.cinefin;
+				PRODUCT_MODULE_NAME = Labstream;
+				PRODUCT_NAME = Cinelume;
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
 				SUPPORTS_MACCATALYST = NO;

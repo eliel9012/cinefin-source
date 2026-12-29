@@ -13,6 +13,27 @@ enum DebugUITestLaunchConfiguration {
     nonisolated static let backendFlag = "--ui-testing-backend"
     nonisolated static let fixtureFlag = "--ui-testing-fixture"
     nonisolated static let downloadCompositionEvidenceFlag = "--ui-testing-download-composition-evidence"
+    /// Browse fixture only: push one catalog item (`orbit`, `atlas`, `atlas-s1`, …) onto Home at
+    /// launch, through the same system-entry route Spotlight uses. Lets screenshot runs reach a
+    /// detail page on platforms where synthetic taps are unavailable (visionOS simulator).
+    nonisolated static let openItemFlag = "--ui-testing-open-item"
+    /// Browse fixture only: hide the iOS status bar so store screenshots carry no clock.
+    nonisolated static let hideStatusBarFlag = "--ui-testing-hide-status-bar"
+
+    /// Browse fixture only: start on one root destination (`home`, `libraries`, `search`, `music`,
+    /// `offline`, `settings`) so every root screen can be captured in every language.
+    nonisolated static let destinationFlag = "--ui-testing-destination"
+
+    static var destinationName: String? {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard usesBrowseFixture, let index = arguments.firstIndex(of: destinationFlag),
+              arguments.indices.contains(index + 1) else { return nil }
+        return arguments[index + 1]
+    }
+
+    static var hidesStatusBar: Bool {
+        usesBrowseFixture && ProcessInfo.processInfo.arguments.contains(hideStatusBarFlag)
+    }
 
     static var isEnabled: Bool {
         isEnabled(in: ProcessInfo.processInfo.arguments)
@@ -144,6 +165,12 @@ enum DebugUITestLaunchConfiguration {
                 appModel.embyServerID = "ui-test-server"
             }
             bootstrap.hasEverBeenBrowseReady = true
+            let arguments = ProcessInfo.processInfo.arguments
+            if let index = arguments.firstIndex(of: openItemFlag),
+               arguments.indices.contains(index + 1),
+               let item = DebugUIFixtureCatalog.item(slug: arguments[index + 1], backend: initialBackend) {
+                SystemEntryRouter.shared.open(item: item, autoPlay: false)
+            }
         }
         bootstrap.didStartRestore = true
         bootstrap.isRestoring = false

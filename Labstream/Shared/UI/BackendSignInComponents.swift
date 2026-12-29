@@ -313,7 +313,7 @@ struct PlexLinkCodeView: View {
     private func copyCode() {
         PlatformPasteboard.copyPairingCode(code)
         copied = true
-        PlatformAccessibility.announce("Code copied")
+        PlatformAccessibility.announce(String(localized: "Code copied"))
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(2))
             copied = false
@@ -350,6 +350,46 @@ struct PlexSignInStartView: View {
 
 }
 
+/// Shown instead of the sign-in form when a saved session is intact but the server could not be
+/// reached at launch, so a network blip never forces the user to type the password again.
+struct SavedSessionRestoreFailureView: View {
+    let isWorking: Bool
+    let onRetry: () -> Void
+    let onSignInAgain: () -> Void
+
+    var body: some View {
+        VStack(spacing: DS.Space.md) {
+            Text("Your sign-in is saved")
+                .font(.title3.weight(.semibold))
+                .multilineTextAlignment(.center)
+
+            Text("Cinelume couldn’t reach your server. Check your connection and try again before signing in again.")
+                .font(.callout)
+                .backendAuthSupportingTextStyle()
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: BackendAuthMetrics.fieldWidth)
+
+            Button(action: onRetry) {
+                Label("Try Again", systemImage: "arrow.clockwise")
+                    .backendPrimaryCTALabel()
+            }
+            .labstreamGlassProminentButtonStyle()
+            #if os(macOS)
+            .controlSize(.regular)
+            #endif
+            .disabled(isWorking)
+            .backendAuthControlWidth(BackendAuthMetrics.buttonWidth)
+
+            Button("Sign in again", action: onSignInAgain)
+                .labstreamGlassButtonStyle()
+                #if os(macOS)
+                .controlSize(.regular)
+                #endif
+                .disabled(isWorking)
+        }
+    }
+}
+
 struct PlexRestoreFailureView: View {
     let isWorking: Bool
     let onRetry: () -> Void
@@ -361,7 +401,7 @@ struct PlexRestoreFailureView: View {
                 .font(.title3.weight(.semibold))
                 .multilineTextAlignment(.center)
 
-            Text("Cinefin still has your Plex token, but server discovery did not finish. Try reconnecting before signing in again.")
+            Text("Cinelume still has your Plex token, but server discovery did not finish. Try reconnecting before signing in again.")
                 .font(.callout)
                 .backendAuthSupportingTextStyle()
                 .multilineTextAlignment(.center)
@@ -464,7 +504,7 @@ struct EmbyConnectPinCodeView: View {
             else { return }
             PlatformPasteboard.copyPairingCode(code)
             linkCopied = true
-            PlatformAccessibility.announce("Code copied")
+            PlatformAccessibility.announce(String(localized: "Code copied"))
             openURL(url)
             Task { @MainActor in
                 try? await Task.sleep(for: .seconds(2))

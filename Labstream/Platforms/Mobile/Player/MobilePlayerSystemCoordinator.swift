@@ -87,6 +87,12 @@ final class MobilePlayerSystemCoordinator: NSObject, @preconcurrency AVPictureIn
         core.updateNowPlayingInfo()
     }
 
+    func pictureInPictureController(_ pictureInPictureController: AVPictureInPictureController,
+                                    failedToStartPictureInPictureWithError error: Error) {
+        isPictureInPictureActive = false
+        core.updateNowPlayingInfo()
+    }
+
     func pictureInPictureControllerDidStopPictureInPicture(_ pictureInPictureController: AVPictureInPictureController) {
         isPictureInPictureActive = false
         core.updateNowPlayingInfo()

@@ -46,7 +46,14 @@ enum DetailWatchedUpdater {
             try await EmbyBrowseService(appModel: appModel)
                 .setPlayed(itemId: item.ratingKey, played: played)
         }
+        NotificationCenter.default.post(name: .watchStateDidChange, object: nil)
     }
+}
+
+extension Notification.Name {
+    /// Posted on the main actor after a watched toggle succeeds or a player closes, so screens
+    /// that show Continue Watching / Next Up can refresh instead of showing stale rails.
+    static let watchStateDidChange = Notification.Name("Labstream.watchStateDidChange")
 }
 
 enum DetailWatchedUpdateError: Error {

@@ -136,7 +136,7 @@ struct PairingCodeView<Header: View>: View {
     private func copyCode() {
         PlatformPasteboard.copyPairingCode(code)
         copied = true
-        PlatformAccessibility.announce("Code copied")
+        PlatformAccessibility.announce(String(localized: "Code copied"))
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(2))
             copied = false

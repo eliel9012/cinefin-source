@@ -125,17 +125,17 @@ enum SpotlightIndexer {
     private static func description(for item: MediaItem) -> String {
         var lead: String
         switch item.kind {
-        case .movie: lead = "Movie"
-        case .show: lead = "TV Series"
-        case .season: lead = "Season"
-        case .episode: lead = "Episode"
-        default: lead = "Video"
+        case .movie: lead = String(localized: "Movie")
+        case .show: lead = String(localized: "TV Series")
+        case .season: lead = String(localized: "Season")
+        case .episode: lead = String(localized: "Episode")
+        default: lead = String(localized: "Video")
         }
         if let year = item.year { lead += " · \(year)" }
         if let summary = item.summary, !summary.isEmpty {
             return "\(lead) — \(summary)"
         }
-        return "\(lead) · Cinefin library"
+        return String(localized: "\(lead) · Cinelume library")
     }
 }
 #endif

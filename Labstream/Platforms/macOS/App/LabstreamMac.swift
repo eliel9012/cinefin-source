@@ -114,7 +114,7 @@ private enum DebugMacAgentFixtureWindow {
     private static var retainedWindow: NSWindow?
 
     static func scheduleFallbackIfNeeded(runtime: AppRuntime) {
-        guard DebugUITestLaunchConfiguration.usesBrowseFixture else { return }
+        guard DebugUITestLaunchConfiguration.isEnabled else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
             guard MacMainWindowController.shared.mainWindow == nil else { return }
             let root = ContentView(runtime: runtime)
@@ -126,7 +126,7 @@ private enum DebugMacAgentFixtureWindow {
                 backing: .buffered,
                 defer: false
             )
-            window.title = "Labstream"
+            window.title = "Cinelume"
             window.contentViewController = NSHostingController(rootView: root)
             window.center()
             retainedWindow = window

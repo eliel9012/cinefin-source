@@ -15,8 +15,8 @@ public enum DownloadQueueToolbarPolicy {
 
         public var title: String {
             switch self {
-            case .pauseQueue: return "Pause All"
-            case .resumeQueue: return "Resume All"
+            case .pauseQueue: return String(localized: "Pause All")
+            case .resumeQueue: return String(localized: "Resume All")
             }
         }
 

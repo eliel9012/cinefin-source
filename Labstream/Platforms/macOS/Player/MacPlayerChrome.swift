@@ -57,8 +57,8 @@ extension CustomPlayerChrome {
         }
         .buttonStyle(.plain)
         .shadow(color: .black.opacity(0.28), radius: 8, y: 3)
-        .help(help)
-        .accessibilityLabel(help)
+        .help(LocalizedStringKey(help))
+        .accessibilityLabel(LocalizedStringKey(help))
     }
     func installMacKeyMonitor() {
         guard macKeyMonitor == nil else { return }
@@ -223,13 +223,14 @@ extension CustomPlayerChrome {
             Circle()
                 .strokeBorder(.white.opacity(0.12), lineWidth: 0.5)
         }
-        .help(controller.transport.showsPausedControl ? "Play" : "Pause")
+        .help(LocalizedStringKey(controller.transport.showsPausedControl ? "Play" : "Pause"))
         .accessibilityIdentifier("playback.playPause")
-        .accessibilityLabel(controller.transport.showsPausedControl ? "Play" : "Pause")
-        .accessibilityValue(controller.videoTranscodeConsent.isPending ? "Awaiting consent"
+        .accessibilityLabel(LocalizedStringKey(controller.transport.showsPausedControl ? "Play" : "Pause"))
+        .accessibilityValue(LocalizedStringKey(
+            controller.videoTranscodeConsent.isPending ? "Awaiting consent"
             : controller.playbackError.isFailed ? "Playback failed"
             : controller.transportStatus.activeStatus != nil ? "Buffering"
-            : controller.transport.showsPausedControl ? "Paused" : "Playing")
+            : controller.transport.showsPausedControl ? "Paused" : "Playing"))
         .disabled(controller.videoTranscodeConsent.isPending || controller.playbackError.isFailed)
     }
 
@@ -281,7 +282,7 @@ extension CustomPlayerChrome {
                 .help(menu.title)
                 .accessibilityLabel(menu.title)
                 .accessibilityIdentifier("playback.menu.\(menu.rawValue)")
-                .accessibilityValue(selectedMenu == menu ? "Open" : "Closed")
+                .accessibilityValue(LocalizedStringKey(selectedMenu == menu ? "Open" : "Closed"))
             }
         }
         .fixedSize(horizontal: true, vertical: false)

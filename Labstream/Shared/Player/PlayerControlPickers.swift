@@ -634,7 +634,7 @@ struct SubtitlesTabView: View {
                 return
             } catch PlaybackController.SubtitleTrackLoadError.playerNotReady {
                 guard ContinuousClock.now < deadline else {
-                    loadError = "Subtitle tracks are taking longer than expected to load."
+                    loadError = String(localized: "Subtitle tracks are taking longer than expected to load.")
                     didLoad = true
                     return
                 }

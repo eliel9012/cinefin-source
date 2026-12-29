@@ -60,7 +60,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Generator
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
-BUNDLE_ID = "org.labstream.Labstream"
+BUNDLE_ID = "fun.meulab.cinefin"
 PROJECT = "Labstream.xcodeproj"
 LOCAL_ENV = REPO / "scripts" / "asc.local.env"
 ARCHIVES_ROOT = pathlib.Path.home() / "Library/Developer/Xcode/Archives"
@@ -89,7 +89,6 @@ PLATFORMS: dict[str, Platform] = {
     for p in (
         Platform("visionos", "Labstream", "generic/platform=visionOS", frozenset({"xrOS", "visionOS"}), "VISION_OS"),
         Platform("ios", "LabstreamMobile", "generic/platform=iOS", frozenset({"iOS"}), "IOS"),
-        Platform("tvos", "LabstreamTV", "generic/platform=tvOS", frozenset({"tvOS"}), "TV_OS"),
         Platform("macos", "LabstreamMac", "generic/platform=macOS", frozenset({"OSX"}), "MAC_OS", macos=True),
     )
 }

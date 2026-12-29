@@ -52,11 +52,11 @@ public enum LibraryBrowseSort: String, CaseIterable, Identifiable, Sendable {
 
     public var label: String {
         switch self {
-        case .titleAscending:  return "Title A–Z"
-        case .titleDescending: return "Title Z–A"
-        case .recentlyAdded:   return "Recently Added"
-        case .releaseDate:     return "Release Date"
-        case .rating:          return "Rating"
+        case .titleAscending:  return String(localized: "Title A–Z")
+        case .titleDescending: return String(localized: "Title Z–A")
+        case .recentlyAdded:   return String(localized: "Recently Added")
+        case .releaseDate:     return String(localized: "Release Date")
+        case .rating:          return String(localized: "Rating")
         }
     }
 
@@ -116,10 +116,10 @@ public enum LibraryBrowseFilter: String, CaseIterable, Identifiable, Sendable {
 
     public var label: String {
         switch self {
-        case .all:        return "All"
-        case .unwatched:  return "Unwatched"
-        case .watched:    return "Watched"
-        case .inProgress: return "In Progress"
+        case .all:        return String(localized: "All")
+        case .unwatched:  return String(localized: "Unwatched")
+        case .watched:    return String(localized: "Watched")
+        case .inProgress: return String(localized: "In Progress")
         }
     }
 

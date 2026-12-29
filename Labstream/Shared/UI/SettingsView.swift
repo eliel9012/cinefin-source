@@ -301,12 +301,12 @@ struct SettingsView: View {
         case .plex:
             let subtitleMode = SubtitleAutoSelectMode(rawValue: subtitleAutoSelectModeRaw) ?? .manual
             let burnMode = SubtitleBurnMode(rawValue: subtitleBurnModeRaw) ?? .automatic
-            return active + " Home/Local applies when the selected Plex connection is advertised as local; Internet/Remote applies otherwise. These are maximum/default caps, not a Direct Play guarantee. Adaptive Bitrate may reopen the stream at a lower or higher capped quality after sustained stalls or healthy playback. Spotlight & Siri suggestions can expose browsed media titles to system surfaces; turn them off to stop new indexing and clear Cinefin's Spotlight index. \(subtitleMode.help) \(burnMode.help)"
+            return active + " Home/Local applies when the selected Plex connection is advertised as local; Internet/Remote applies otherwise. These are maximum/default caps, not a Direct Play guarantee. Adaptive Bitrate may reopen the stream at a lower or higher capped quality after sustained stalls or healthy playback. Spotlight & Siri suggestions can expose browsed media titles to system surfaces; turn them off to stop new indexing and clear Cinelume's Spotlight index. \(subtitleMode.help) \(burnMode.help)"
         case .jellyfin:
             let cap = String(localized: String.LocalizationValue(StreamingQuality.label(kbps: appModel.activeStreamingQualityKbps)))
-            return String(localized: "Current Internet/Remote cap: \(cap). Adaptive Bitrate may reopen transcoded streams at a lower or higher capped quality after sustained stalls or healthy playback. Spotlight & Siri suggestions can expose browsed media titles to system surfaces; turn them off to stop new indexing and clear Cinefin's Spotlight index. Skip modes are honored when marker data exists.")
+            return String(localized: "Current Internet/Remote cap: \(cap). Adaptive Bitrate may reopen transcoded streams at a lower or higher capped quality after sustained stalls or healthy playback. Spotlight & Siri suggestions can expose browsed media titles to system surfaces; turn them off to stop new indexing and clear Cinelume's Spotlight index. Skip modes are honored when marker data exists.")
         case .emby:
-            return active + " Emby currently uses the Internet/Remote cap. Adaptive Bitrate may reopen transcoded streams at a lower or higher capped quality after sustained stalls or healthy playback. Spotlight & Siri suggestions can expose browsed media titles to system surfaces; turn them off to stop new indexing and clear Cinefin's Spotlight index."
+            return active + " Emby currently uses the Internet/Remote cap. Adaptive Bitrate may reopen transcoded streams at a lower or higher capped quality after sustained stalls or healthy playback. Spotlight & Siri suggestions can expose browsed media titles to system surfaces; turn them off to stop new indexing and clear Cinelume's Spotlight index."
         }
     }
 
@@ -336,7 +336,7 @@ struct SettingsView: View {
         } header: {
             Text("Backend")
         } footer: {
-            Text("Switching keeps each backend’s credentials separate. If the selected backend has a saved session, Cinefin reconnects automatically; otherwise it opens that backend’s sign-in flow.")
+            Text("Switching keeps each backend’s credentials separate. If the selected backend has a saved session, Cinelume reconnects automatically; otherwise it opens that backend’s sign-in flow.")
         }
     }
 
@@ -528,7 +528,7 @@ struct SettingsView: View {
     }
 
     private func checkedAt(_ date: Date) -> String {
-        "Checked \(date.formatted(date: .omitted, time: .shortened))"
+        String(localized: "Checked \(date.formatted(date: .omitted, time: .shortened))")
     }
 
     private func serverPickerLabel(_ server: PlexDevice) -> String {
@@ -747,7 +747,7 @@ struct SettingsView: View {
             #if os(tvOS)
             Text("Artwork re-downloads the next time it appears.")
             #else
-            Text("Artwork re-downloads on next view. Clearing Spotlight removes Cinefin media from system search; browsing Home or library pages again repopulates results.")
+            Text("Artwork re-downloads on next view. Clearing Spotlight removes Cinelume media from system search; browsing Home or library pages again repopulates results.")
             #endif
         }
     }
@@ -834,15 +834,17 @@ struct SettingsView: View {
             Text("Diagnostics")
         } footer: {
             #if os(tvOS)
-            Text("Logging is off by default. When enabled, Labstream keeps a bounded, redacted local ring buffer. Send feedback opens the TV support handoff without copying unavailable pasteboard data.")
+            Text("Logging is off by default. When enabled, Cinelume keeps a bounded, redacted local ring buffer. Send feedback opens the TV support handoff without copying unavailable pasteboard data.")
             #else
-            Text("Logging is off by default. When enabled, Cinefin keeps a bounded local ring buffer for bug reports. Reports are copied or exported only when you tap a button, and sensitive values are omitted. Send feedback to developer opens a redacted report you can preview, share, or attach to a GitHub bug form.")
+            Text("Logging is off by default. When enabled, Cinelume keeps a bounded local ring buffer for bug reports. Reports are copied or exported only when you tap a button, and sensitive values are omitted. Send feedback to developer opens a redacted report you can preview, share, or attach to a GitHub bug form.")
             #endif
         }
     }
 
     private var aboutSection: some View {
         SwiftUI.Section {
+            Text("Cinelume plays the movies, shows, and music on your own Jellyfin server. It is free and open source, with no ads, no tracking, and no account with the developer.")
+                .fixedSize(horizontal: false, vertical: true)
             LabeledContent("Version", value: Self.appVersion)
             LabeledContent("Build", value: Self.appBuild)
             if let slug = Self.buildSlug {
@@ -857,7 +859,7 @@ struct SettingsView: View {
             LabeledContent("OS", value: ProcessInfo.processInfo.operatingSystemVersionString)
             // Product/device name exactly as sent to Plex. NEVER the client identifier —
             // it's treated as a secret in this repo.
-            LabeledContent("Client", value: "\(appModel.identity.product) on \(appModel.identity.deviceName)")
+            LabeledContent("Client", value: "\(appModel.identity.product) · \(appModel.identity.deviceName)")
             #if !os(tvOS)
             Link(destination: CinefinLinks.sourceCode) {
                 Label("Source Code", systemImage: "chevron.left.forwardslash.chevron.right")
@@ -877,10 +879,10 @@ struct SettingsView: View {
         } header: {
             Text("About")
         } footer: {
-            // Nominative-use disclaimer. Cinefin only offers Jellyfin, so it names only
+            // Nominative-use disclaimer. Cinelume only offers Jellyfin, so it names only
             // Jellyfin, which permits descriptive use. Keep this in sync with the App Store
             // description's disclaimer.
-            Text("Cinefin is an unofficial, independent third-party app. It is not affiliated with, endorsed by, sponsored by, or officially supported by the Jellyfin project. “Jellyfin” is a trademark of its owner and is used here only to indicate compatibility.")
+            Text("Cinelume is an unofficial, independent third-party app. It is not affiliated with, endorsed by, sponsored by, or officially supported by the Jellyfin project. “Jellyfin” is a trademark of its owner and is used here only to indicate compatibility.")
         }
     }
 
@@ -1062,7 +1064,7 @@ struct SettingsView: View {
     }
 
     private var differentServerConfirmationTitle: String {
-        "Sign in to a different \(differentServerConfirmationBackend.displayName) server?"
+        String(localized: "Sign in to a different \(differentServerConfirmationBackend.displayName) server?")
     }
 
     private var differentServerConfirmationMessage: String {

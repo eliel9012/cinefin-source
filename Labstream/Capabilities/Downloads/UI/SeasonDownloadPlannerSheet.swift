@@ -114,7 +114,13 @@ struct SeasonDownloadPlannerSheet: View {
                         .tag(SeasonDownloadEpisodeScope.unwatched)
                 }
             }
-            .onChange(of: scope) { _, _ in resolvedOptions = [] }
+            .onChange(of: scope) { _, _ in
+                // A plan being resolved belongs to the previous scope; do not let it land.
+                planningTask?.cancel()
+                planningTask = nil
+                resolving = false
+                resolvedOptions = []
+            }
             if watchedSummary.unavailableCount > 0 {
                 Group {
                     if scope == .unwatched {
@@ -159,14 +165,14 @@ struct SeasonDownloadPlannerSheet: View {
 
     private var summarySection: some View {
         SwiftUI.Section("Plan") {
-            LabeledContent("Selected", value: "\(selectedEpisodeIndices.count) episodes")
+            LabeledContent("Selected", value: String(localized: "\(selectedEpisodeIndices.count) episodes"))
             if alreadyAvailableCount > 0 { LabeledContent("Already available", value: "\(alreadyAvailableCount)") }
             if alreadyPlannedCount > 0 { LabeledContent("Already planned", value: "\(alreadyPlannedCount)") }
             if pausedCount > 0 { LabeledContent("Paused (unchanged)", value: "\(pausedCount)") }
             if !retryAttempts.isEmpty {
                 LabeledContent("Failures to retry", value: "\(retryAttempts.count)")
             }
-            if unresolvedCount > 0 { LabeledContent("Unsupported rows", value: "\(unresolvedCount) failed") }
+            if unresolvedCount > 0 { LabeledContent("Unsupported rows", value: String(localized: "\(unresolvedCount) failed")) }
             if useExistingVersions {
                 LabeledContent("Existing versions", value: "\(existingVersionCount)")
                 LabeledContent("Selected-quality versions", value: "\(max(0, newPlans.count - existingVersionCount))")
@@ -303,7 +309,7 @@ struct SeasonDownloadPlannerSheet: View {
     private var storageText: String {
         let known = DownloadStorageLimitPolicy.byteString(storageSummary.knownBytes)
         return storageSummary.unknownCount == 0
-            ? known : "\(known) known + \(storageSummary.unknownCount) unknown"
+            ? known : String(localized: "\(known) known + \(storageSummary.unknownCount) unknown")
     }
     private var storageBlockMessage: String? {
         guard storageSummary.knownBytes > 0 else { return nil }
@@ -326,13 +332,12 @@ struct SeasonDownloadPlannerSheet: View {
         let summary = draft.storageSummary
         let known = DownloadStorageLimitPolicy.byteString(summary.knownBytes)
         let storage = summary.unknownCount == 0
-            ? known : "\(known) known + \(summary.unknownCount) unknown"
-        var text = "Add \(draft.newPlans.count) new episode row(s) and retry \(draft.retryAttempts.count) included failure(s). "
-            + "Additional storage: \(storage)."
+            ? known : String(localized: "\(known) known + \(summary.unknownCount) unknown")
+        var text = String(localized: "Add \(draft.newPlans.count) new episode row(s) and retry \(draft.retryAttempts.count) included failure(s). Additional storage: \(storage).")
         if summary.unknownCount > 0 {
-            text += " Unknown sizes are not counted as zero; continuing explicitly accepts that uncertainty."
+            text += " " + String(localized: "Unknown sizes are not counted as zero; continuing explicitly accepts that uncertainty.")
         }
-        text += " Transfers may continue in the background, but may stall during sleep or Vision Pro off-head/deep standby and resume when active."
+        text += " " + String(localized: "Transfers may continue in the background, but may stall during sleep or Vision Pro off-head/deep standby and resume when active.")
         return text
     }
 
@@ -378,8 +383,11 @@ struct SeasonDownloadPlannerSheet: View {
     private func resolvePlan() async {
         resolving = true
         defer {
-            resolving = false
-            planningTask = nil
+            // A cancelled run was replaced or dropped by its canceller, which owns this state now.
+            if !Task.isCancelled {
+                resolving = false
+                planningTask = nil
+            }
         }
         commitError = nil
         resolvedOptions = []

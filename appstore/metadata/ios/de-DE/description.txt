@@ -1,0 +1,16 @@
+Cinelume spielt Filme, Serien und Musik von deinem Jellyfin-Server ab – mit einer Oberfläche für iPhone und iPad.
+
+• Anmeldung mit Benutzername und Passwort oder Quick Connect
+• Startseite mit Weiterschauen, Als Nächstes und Neuzugängen
+• Mediatheken, Suche, Staffeln und Folgen
+• Player mit Untertiteln, Tonspuren, Kapiteln, Tempo und Qualität
+• Bild-in-Bild und AirPlay
+• Musik mit Warteschlange, Zufall, Wiederholung, Crossfade und synchronen Liedtexten
+• Downloads zum Ansehen und Hören ohne Internet
+• Seitenleiste auf dem iPad
+
+Kein Konto beim Entwickler, keine Werbung, kein Tracking. Die App spricht nur mit deinem Server, außer du aktivierst die optionale Online-Suche nach Liedtexten.
+
+Cinelume ist eine inoffizielle, unabhängige App. Sie steht in keiner Verbindung zum Jellyfin-Projekt und wird von ihm weder unterstützt noch gesponsert. „Jellyfin“ ist eine Marke des jeweiligen Inhabers und wird nur genannt, um die Kompatibilität anzugeben. Cinelume enthält, verkauft und hostet keine Medien: Du brauchst einen Jellyfin-Server, den du selbst betreibst oder nutzen darfst.
+
+Cinelume ist freie Software (GPL-3.0) und basiert auf Labstream. Quellcode: github.com/eliel9012/cinefin-source

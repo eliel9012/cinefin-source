@@ -4891,6 +4891,16 @@ final class DownloadStore: @unchecked Sendable {
                         at: baseDirectory.appendingPathComponent(resumeRelative!))
                 }
             }
+            // A finished row has no working path. Demoted to `.failed` (its file is gone) it becomes
+            // an unfinished row again and startup admission requires the staging path; without it
+            // the next launch reports the index as malformed and blocks every download.
+            if newStatus == .failed, row.attemptWorkingRelativePath == nil,
+               row.status == .complete || row.status == .unverified,
+               let attemptID = row.attemptID {
+                row.attemptWorkingRelativePath = Self.attemptStagingRelativePath(
+                    for: DownloadAttemptKey(ratingKey: row.ratingKey, attemptID: attemptID),
+                    stableRelativePath: row.relativePath)
+            }
             row.status = newStatus
             if isPlexServerPrepOptimizedJob {
                 row.bytes = 0

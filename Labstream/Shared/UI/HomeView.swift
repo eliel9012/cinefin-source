@@ -18,6 +18,9 @@ struct HomeView: View {
     /// Includes selected Plex server id because multiple servers can resolve through the same URL.
     @State private var loadedIdentity: AuthenticatedBrowseLoadIdentity?
     @State private var loadGeneration = 0
+    /// Watch state changed while Home was covered; refresh the rails when it shows again.
+    @State private var railsAreStale = false
+    @State private var isVisible = false
 
 
     /// tvOS: scope for the content's default-focus card (see `HubRail.tvDefaultFocusNamespace`).
@@ -39,9 +42,11 @@ struct HomeView: View {
                 // while content loads, so the transition to real posters is seamless.
                 SkeletonRails()
             case .failed(let message):
-                ContentUnavailableView("Couldn’t load Home",
-                                       systemImage: "exclamationmark.triangle",
-                                       description: Text(message))
+                ContentUnavailableView {
+                    Label("Couldn’t load Home", systemImage: "exclamationmark.triangle")
+                } description: { Text(message) } actions: {
+                    Button("Retry") { Task { await load(force: true) } }
+                }
                 .frame(maxWidth: .infinity, minHeight: 360)
             case .loaded:
                 if appModel.activeBackend.isMediaBrowser {
@@ -130,6 +135,19 @@ struct HomeView: View {
         // Re-run whenever the server URL resolves after discovery/rediscovery.
         .task(id: loadIdentity) { await load() }
         .refreshable { await load(force: true) }
+        .onAppear {
+            isVisible = true
+            if railsAreStale { Task { await load(force: true) } }
+        }
+        .onDisappear { isVisible = false }
+        .onReceive(NotificationCenter.default.publisher(for: .watchStateDidChange)) { _ in
+            guard case .loaded = loadState else { return }
+            if isVisible {
+                Task { await load(force: true) }
+            } else {
+                railsAreStale = true
+            }
+        }
         .onReceive(NotificationCenter.default.publisher(for: LibraryVisibilityStore.didChangeNotification)) { notification in
             reloadHomeIfVisibilityChanged(notification)
         }
@@ -197,6 +215,10 @@ struct HomeView: View {
         if !force, loadedIdentity == activeIdentity, case .loaded = loadState { return }
         loadGeneration += 1
         let generation = loadGeneration
+        railsAreStale = false
+        // A forced refresh of a page that is already showing keeps its content (and the scroll
+        // position) on screen instead of swapping to the skeleton.
+        let keepsContent: Bool = { if force, case .loaded = loadState { return true }; return false }()
 
         #if DEBUG
         if let fixture = DebugUIFixtureCatalog.homeContent(for: appModel.activeBackend) {
@@ -219,7 +241,7 @@ struct HomeView: View {
         var publicationCount = 0
         #endif
         if appModel.activeBackend.isMediaBrowser {
-            loadState = .loading
+            if !keepsContent { loadState = .loading }
             do {
                 // Mirror the Libraries screen: hide library rails the user has hidden (#104).
                 // Jellyfin/Emby Home rails are library-scoped (built from `views`), so filtering
@@ -242,7 +264,7 @@ struct HomeView: View {
                     loadedIdentity = MediaBrowserHomePublicationPolicy.shouldPin(snapshot)
                         ? activeIdentity : nil
                     loadState = MediaBrowserHomePublicationPolicy.shouldShowLoadedState(snapshot)
-                        ? .loaded : .loading
+                        ? .loaded : (keepsContent ? .loaded : .loading)
                     #if DEBUG || PERFORMANCE_AUDIT
                     publicationCount += 1
                     let itemCount = snapshot.rails.reduce(0) { $0 + $1.items.count }
@@ -317,10 +339,10 @@ struct HomeView: View {
         guard let service = try? PlexBrowseService(appModel: appModel) else {
             firstContentSpan.end(result: "failure", fields: ["error": "missing_plex_server"])
             span.end(result: "failure", fields: ["error": "missing_plex_server"])
-            loadState = .failed("No reachable Plex server selected.")
+            loadState = .failed(String(localized: "No reachable Plex server selected."))
             return
         }
-        loadState = .loading
+        if !keepsContent { loadState = .loading }
         do {
             let loadedHubs = try await service.hubs()
             guard generation == loadGeneration,
@@ -423,6 +445,10 @@ private struct HubRail: View {
     @Environment(\.labstreamCompactWidth) private var compactWidth
     @Environment(\.labstreamHomeUsesDenseSectionSpacing) private var denseSectionSpacing
 
+    private var posterSlotHeight: CGFloat? {
+        RailMediaCell.posterSlotHeight(for: hub.metadata, context: .home, compact: compactWidth)
+    }
+
     var body: some View {
         VStack(alignment: .leading,
                spacing: HomeLayoutMetrics.titleToRailSpacing(compact: compactWidth,
@@ -433,7 +459,8 @@ private struct HubRail: View {
                 LazyHStack(spacing: HomeLayoutMetrics.itemSpacing(compact: compactWidth)) {
                     ForEach(hub.metadata) { item in
                         NavigationLink(value: item) {
-                            RailMediaCell(item: item, context: .home)
+                            RailMediaCell(item: item, context: .home,
+                                          posterSlotHeight: posterSlotHeight)
                         }
                         .accessibilityIdentifier("labstream.home.\(hub.id).\(item.ratingKey)")
                         #if os(tvOS)
@@ -549,6 +576,18 @@ struct RailMediaCell: View {
 
     let item: MediaItem
     var context: Context = .standard
+    /// Tallest poster height in the rail (see `RailArtworkSlotPolicy`). Every card reserves it,
+    /// because a lazy stack sizes itself from its first card only.
+    var posterSlotHeight: CGFloat? = nil
+
+    static func posterSlotHeight(for items: [MediaItem],
+                                 context: Context = .standard,
+                                 compact: Bool) -> CGFloat? {
+        RailArtworkSlotPolicy.tallestPosterHeight(for: items,
+                                                  width: Double(DS.Poster.railWidth(compact: compact)),
+                                                  isHome: context == .home)
+            .map { CGFloat($0) }
+    }
 
     @ViewBuilder
     var body: some View {
@@ -557,10 +596,10 @@ struct RailMediaCell: View {
             case .home:
                 homeEpisodeCell
             case .standard:
-                EpisodeRailCell(item: item)
+                EpisodeRailCell(item: item, posterSlotHeight: posterSlotHeight)
             }
         } else {
-            PosterCell(item: item)
+            PosterCell(item: item, artworkSlotHeight: posterSlotHeight)
         }
     }
 
@@ -571,9 +610,11 @@ struct RailMediaCell: View {
         case .poster:
             PosterCell(item: item,
                        artworkPath: selection.path,
-                       aspectOverride: selection.presentation.aspectRatio)
+                       aspectOverride: selection.presentation.aspectRatio,
+                       artworkSlotHeight: posterSlotHeight)
         case .landscape:
-            EpisodeRailCell(item: item, artworkPath: selection.path)
+            EpisodeRailCell(item: item, artworkPath: selection.path,
+                            posterSlotHeight: posterSlotHeight)
         }
     }
 }
@@ -614,6 +655,8 @@ private enum HomeRailCellMetrics {
 private struct EpisodeRailCell: View {
     let item: MediaItem
     var artworkPath: String?
+    /// Non-nil when the rail also holds poster cards, which are taller than this one.
+    var posterSlotHeight: CGFloat?
 
     @Environment(\.labstreamCompactWidth) private var compactWidth
     @Environment(\.labstreamHomeUsesDenseSectionSpacing) private var denseSectionSpacing
@@ -663,6 +706,11 @@ private struct EpisodeRailCell: View {
                    : HomeRailCellMetrics.episodeCellHeight(compact: compactWidth,
                                                            denseSections: denseSectionSpacing),
                alignment: .topLeading)
+        .frame(minHeight: minimumHeight, alignment: .topLeading)
+    }
+
+    private var minimumHeight: CGFloat? {
+        posterSlotHeight.map { $0 + DS.Space.sm + HomeRailCellMetrics.titleBlockHeight }
     }
 
     private var episodeSubtitle: String {
@@ -732,6 +780,9 @@ struct PosterCell: View {
     /// Optional width/height aspect override for artwork whose shape is known independently
     /// of `item.primaryImageAspectRatio` (e.g. season poster art on an episode item).
     var aspectOverride: Double?
+    /// Artwork height shared by the whole rail; shorter artwork sits at the bottom of it, so
+    /// the titles line up. Grids leave it nil and keep the artwork's own height.
+    var artworkSlotHeight: CGFloat?
     /// Compact library grids use denser typography; rail/search/music callers retain defaults.
     var labelStyle: PosterCellLabelStyle = .standard
     #if DEBUG || PERFORMANCE_AUDIT
@@ -760,6 +811,7 @@ struct PosterCell: View {
                 .overlay(alignment: .bottom) { progressSliver }
                 .posterHover()
                 .tvFocusHighlight()
+                .frame(minHeight: artworkSlotHeight, alignment: .bottom)
 
             VStack(alignment: .leading, spacing: 2) {
                 // Episodes read like Plex/Emby: show name on top, then
@@ -797,10 +849,20 @@ struct PosterCell: View {
         PosterImage(path: artworkPath ?? item.thumb,
                     width: resolvedWidth,
                     height: height,
+                    placeholderSymbol: placeholderSymbol,
                     measurementRole: artworkMeasurementRole)
         #else
-        PosterImage(path: artworkPath ?? item.thumb, width: resolvedWidth, height: height)
+        PosterImage(path: artworkPath ?? item.thumb, width: resolvedWidth, height: height,
+                    placeholderSymbol: placeholderSymbol)
         #endif
+    }
+
+    private var placeholderSymbol: String {
+        switch item.kind {
+        case .artist: "music.microphone"
+        case .album, .track: "music.note"
+        default: "film"
+        }
     }
 
     private var primaryLabelFont: Font {
@@ -896,6 +958,19 @@ func friendlyMessage(_ error: Error) -> String {
     if nsError.domain == "Labstream.Playback",
        let message = nsError.userInfo[NSLocalizedDescriptionKey] as? String {
         return message
+    }
+    // Media-browser services carry their own localized reason; an expired session reads as such.
+    if let jellyfin = error as? JellyfinBrowseService.ServiceError {
+        if case .http(401) = jellyfin {
+            return String(localized: "Your session expired. Please sign in again.")
+        }
+        return jellyfin.localizedDescription
+    }
+    if let emby = error as? EmbyBrowseService.ServiceError {
+        if case .http(401) = emby {
+            return String(localized: "Your session expired. Please sign in again.")
+        }
+        return emby.localizedDescription
     }
     if let plex = error as? PlexError {
         switch plex {

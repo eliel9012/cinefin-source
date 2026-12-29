@@ -51,8 +51,8 @@ public enum SubtitleBurnRiskPolicy {
         public var badgeText: String? {
             switch self {
             case .none: nil
-            case .uncertain: "May require video processing"
-            case .required: "Requires video processing"
+            case .uncertain: String(localized: "May require video processing")
+            case .required: String(localized: "Requires video processing")
             }
         }
     }
@@ -97,9 +97,9 @@ public enum SubtitleStyleCapabilityPolicy {
             case .nativeAVFoundationPreview, .offlineSystemProfile:
                 nil
             case .unavailableServerOrSourceRendered:
-                "Appearance is controlled by the server or subtitle source and cannot be changed after delivery."
+                String(localized: "Appearance is controlled by the server or subtitle source and cannot be changed after delivery.")
             case .unavailableUntilDeliveryIsKnown:
-                "Caption appearance becomes available only when the server delivers a selectable text track."
+                String(localized: "Caption appearance becomes available only when the server delivers a selectable text track.")
             }
         }
     }

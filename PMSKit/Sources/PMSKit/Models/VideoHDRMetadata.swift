@@ -41,10 +41,10 @@ public struct VideoDolbyVisionInfo: Sendable, Equatable {
     /// compatibility ID when known. `nil` means "unknown" (omit), not "none".
     var fallbackName: String? {
         switch blCompatibilityID {
-        case 1, 6: return "HDR10 fallback"
-        case 2: return "SDR fallback"
-        case 4: return "HLG fallback"
-        case 0: return "no fallback"
+        case 1, 6: return String(localized: "HDR10 fallback")
+        case 2: return String(localized: "SDR fallback")
+        case 4: return String(localized: "HLG fallback")
+        case 0: return String(localized: "no fallback")
         default: return nil
         }
     }
@@ -89,7 +89,7 @@ public struct VideoHDRMetadata: Sendable, Equatable {
             if let bitDepth { parts.append("\(bitDepth)-bit") }
             return parts.joined(separator: " · ")
         case .unknownHDR:
-            return "HDR (unspecified)"
+            return String(localized: "HDR (unspecified)")
         }
     }
 

@@ -87,12 +87,12 @@ final class PlaybackDiagnostics {
 
     /// Capability is not proof that the current stream is being displayed in HDR.
     var displayCapabilityLabel: String {
-        let eligibility = runtimeEligibleForHDR.map { $0 ? "AVPlayer HDR eligible" : "AVPlayer HDR unavailable" }
-            ?? "AVPlayer HDR eligibility unknown"
+        let eligibility = runtimeEligibleForHDR.map { $0 ? String(localized: "AVPlayer HDR eligible") : String(localized: "AVPlayer HDR unavailable") }
+            ?? String(localized: "AVPlayer HDR eligibility unknown")
         #if os(macOS)
-        guard let potential = displayPotentialEDR else { return "Player display unknown · " + eligibility }
-        let capability = potential > 1 ? "HDR-capable player display" : "SDR player display"
-        let headroom = displayCurrentEDR.map { String(format: " · EDR headroom %.1f×", $0) } ?? ""
+        guard let potential = displayPotentialEDR else { return String(localized: "Player display unknown") + " · " + eligibility }
+        let capability = potential > 1 ? String(localized: "HDR-capable player display") : String(localized: "SDR player display")
+        let headroom = displayCurrentEDR.map { " · " + String(localized: "EDR headroom \(String(format: "%.1f", $0))×") } ?? ""
         return capability + " · " + eligibility + headroom
         #else
         return eligibility
@@ -126,13 +126,13 @@ final class PlaybackDiagnostics {
         guard sourceHDRFormat != nil || runtimeContainsHDR != nil else { return nil }
         let displayIsSDROnly = displayPotentialEDR.map { $0 <= 1 } ?? false
         let suffix = runtimeEligibleForHDR == false || displayIsSDROnly
-            ? " · display not HDR-eligible" : ""
+            ? " · " + String(localized: "display not HDR-eligible") : ""
         if let runtimeContainsHDR {
-            guard runtimeContainsHDR else { return "SDR stream (observed)" + suffix }
+            guard runtimeContainsHDR else { return String(localized: "SDR stream (observed)") + suffix }
             // containsHDRVideo cannot establish preservation/application of DV or HDR10+
             // dynamic metadata. Report only the transfer function actually observed.
             let transfer = runtimeTransferFunction.map { " · " + $0 } ?? ""
-            return "HDR stream (observed)" + transfer + suffix
+            return String(localized: "HDR stream (observed)") + transfer + suffix
         }
         guard sourceHDRFormat != .sdr else { return nil }
         return (isTranscoding || dvGuardReason != nil
@@ -161,8 +161,9 @@ final class PlaybackDiagnostics {
     /// Decision row text with the DV-guard reason appended when the guard fired.
     var decisionDisplayText: String {
         guard let dvGuardReason else { return decisionText }
-        return decisionText == "—" ? "video transcode · \(dvGuardReason)"
-                                   : "\(decisionText) · \(dvGuardReason)"
+        let guardText = String(localized: String.LocalizationValue(dvGuardReason))
+        return decisionText == "—" ? "\(String(localized: "video transcode")) · \(guardText)"
+                                   : "\(decisionText) · \(guardText)"
     }
     /// The host:port we are streaming from (no token, ever).
     var connectionHost: String = "—"
@@ -251,8 +252,8 @@ final class PlaybackDiagnostics {
         case .active:
             return Self.bitrateLabel(observedBitrateKbps)
         case .idle:
-            guard observedBitrateKbps > 0 else { return "idle" }
-            return "idle (last \(Self.bitrateLabel(observedBitrateKbps)))"
+            guard observedBitrateKbps > 0 else { return String(localized: "idle") }
+            return String(localized: "idle (last \(Self.bitrateLabel(observedBitrateKbps)))")
         }
     }
 
@@ -274,21 +275,21 @@ final class PlaybackDiagnostics {
         if let decision {
             if decision.playsWholeFileDirectly {
                 isTranscoding = false
-                modeText = "Direct Play"
+                modeText = String(localized: "Direct Play")
             } else if decision.savesVideoEncode {
                 isTranscoding = false
-                modeText = "Direct Stream"
+                modeText = String(localized: "Direct Stream")
             } else {
                 switch decision.decision {
                 case .transcode:
                     isTranscoding = true
-                    modeText = "Transcoding"
+                    modeText = String(localized: "Transcoding")
                 case .directPlay:
                     isTranscoding = false
-                    modeText = "Direct Play"
+                    modeText = String(localized: "Direct Play")
                 case .unsupported:
                     isTranscoding = true
-                    modeText = "Transcoding"
+                    modeText = String(localized: "Transcoding")
                 }
             }
             decisionText = Self.composeDecisionText(decision)
@@ -322,16 +323,16 @@ final class PlaybackDiagnostics {
         switch playMethod {
         case .directPlay:
             isTranscoding = false
-            modeText = "Direct Play"
-            decisionText = "direct play"
+            modeText = String(localized: "Direct Play")
+            decisionText = String(localized: "direct play")
         case .directStream:
             isTranscoding = false
-            modeText = "Direct Stream"
-            decisionText = "direct stream"
+            modeText = String(localized: "Direct Stream")
+            decisionText = String(localized: "direct stream")
         case .transcode:
             isTranscoding = true
-            modeText = "Transcoding"
-            decisionText = "transcode"
+            modeText = String(localized: "Transcoding")
+            decisionText = String(localized: "transcode")
         }
         playbackExplanation = .mediaBrowser(playMethod: playMethod,
                                             transcodeReasons: transcodeReasons,
@@ -362,11 +363,11 @@ final class PlaybackDiagnostics {
         if isMediaBrowserLane, isTranscoding, runtimeSuggestsVideoCopy {
             playbackExplanation = playbackExplanation.refinedWithRuntimeVideoCopy()
             if playbackExplanation.lane == .audioOnlyTranscode {
-                modeText = "Direct Stream"
-                decisionText = "video copy · audio transcode"
+                modeText = String(localized: "Direct Stream")
+                decisionText = String(localized: "video copy · audio transcode")
             } else {
-                modeText = "Likely Direct Stream"
-                decisionText = "rendered video codec matches source"
+                modeText = String(localized: "Likely Direct Stream")
+                decisionText = String(localized: "rendered video codec matches source")
             }
         }
     }
@@ -439,17 +440,17 @@ final class PlaybackDiagnostics {
         func friendly(_ s: String?) -> String? {
             guard let s = s?.lowercased(), !s.isEmpty else { return nil }
             switch s {
-            case "copy": return "copy"
-            case "transcode": return "transcode"
-            case "directplay", "direct play", "direct": return "direct play"
+            case "copy": return String(localized: "copy")
+            case "transcode": return String(localized: "transcode")
+            case "directplay", "direct play", "direct": return String(localized: "direct play")
             default: return s
             }
         }
         if let video = friendly(decision.videoDecision) {
             if let audio = friendly(decision.audioDecision) {
-                return "video \(video) · audio \(audio)"
+                return String(localized: "video: \(video) · audio: \(audio)")
             }
-            return "video \(video)"
+            return String(localized: "video: \(video)")
         }
         if let part = friendly(decision.partDecision) {
             return part

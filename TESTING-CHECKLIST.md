@@ -203,6 +203,10 @@ Run the applicable rows for Plex, Jellyfin, Emby, and a local offline file. The 
       Cinema keeps the same controller/playhead/chrome, dismisses/reopens the main window
       cleanly, and returns to the originating detail or Offline row. No retired theater-prototype
       route, scene, or settings surface exists; Custom Cinema is the sole immersive player.
+- [ ] **visionOS Cinema seat placement:** In the Theater room, enter Cinema seated low (sofa),
+      seated off to one side of where the app opened, and turned toward a side wall. Each time the
+      screen is straight ahead with a clear view over the row in front; no seatback blocks the
+      picture. Long-press the Digital Crown to recenter mid-film: the room re-aligns to the head.
 - [ ] **visionOS Now Playing:** Video publishes title/context, duration, elapsed time, playback
       rate, and authenticated artwork. System play, pause, toggle, 10-second back, 30-second
       forward, and absolute-position seek control the current video. Closing clears item metadata

@@ -13,16 +13,16 @@ public enum OfflineSidebarStatusPolicy {
 
         public var visibleText: String {
             if activeCount == 1, let aggregatePercent { return "\(aggregatePercent)%" }
-            if let aggregatePercent { return "\(activeCount) active · \(aggregatePercent)%" }
-            return "\(activeCount) active"
+            let active = String(localized: "\(activeCount) active")
+            if let aggregatePercent { return "\(active) · \(aggregatePercent)%" }
+            return active
         }
 
         public var accessibilityValue: String {
-            let noun = activeCount == 1 ? "transfer" : "transfers"
             if let aggregatePercent {
-                return "\(activeCount) active \(noun), \(aggregatePercent) percent aggregate progress"
+                return String(localized: "\(activeCount) active, \(aggregatePercent) percent aggregate progress")
             }
-            return "\(activeCount) active \(noun), total size unknown"
+            return String(localized: "\(activeCount) active, total size unknown")
         }
     }
 

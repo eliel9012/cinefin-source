@@ -1,4 +1,4 @@
-"""Builds the Cinefin theater from its source assets, with its light baked into textures.
+"""Builds the Cinelume theater from its source assets, with its light baked into textures.
 
 Run headless (the source model and textures are listed in Assets/CREDITOS.md):
 

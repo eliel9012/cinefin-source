@@ -293,8 +293,10 @@ struct MusicOfflineLibraryView: View {
     }
 }
 
-private struct MusicOfflineCover: View {
+struct MusicOfflineCover: View {
     let url: URL?
+    var side: CGFloat = 56
+    var cornerRadius: CGFloat = DS.Radius.chip
     @State private var image: Image?
 
     var body: some View {
@@ -308,8 +310,8 @@ private struct MusicOfflineCover: View {
                     .background(.quaternary)
             }
         }
-        .frame(width: 56, height: 56)
-        .clipShape(RoundedRectangle(cornerRadius: DS.Radius.chip, style: .continuous))
+        .frame(width: side, height: side)
+        .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
         .accessibilityHidden(true)
         .task(id: url) {
             guard let url else { return }

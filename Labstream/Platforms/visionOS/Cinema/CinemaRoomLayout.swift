@@ -172,3 +172,41 @@ struct CinemaLighting: Equatable, Sendable {
         screenColor += (targetScreenColor - screenColor) * (1 - exp(-dt / 0.6))
     }
 }
+
+/// Where to put the Cinema room so its modeled eye lands on the viewer's real head.
+///
+/// The room is authored with the viewer's eye at `(0, eyeHeight, 0)` facing -Z, but the immersive
+/// origin is only the floor below where the space opened. A viewer sitting lower than the modeled
+/// eye, leaning, or off to the side of that origin ends up with a seatback between them and the
+/// screen. Moving the room's parent to the measured head pose removes that assumption.
+struct CinemaViewerCalibration: Equatable, Sendable {
+    var translation: SIMD3<Float>
+    var yawRadians: Float
+
+    static let identity = CinemaViewerCalibration(translation: .zero, yawRadians: 0)
+
+    /// How far the head may sit from the modeled eye before the reading is treated as bogus.
+    static let maxHorizontalOffset: Float = 3
+    static let verticalOffsetRange: ClosedRange<Float> = (-1.1)...1.0
+
+    /// - Parameter head: the device anchor's origin-from-anchor transform.
+    static func calibration(head: simd_float4x4) -> CinemaViewerCalibration? {
+        let position = SIMD3<Float>(head.columns.3.x, head.columns.3.y, head.columns.3.z)
+        guard position.x.isFinite, position.y.isFinite, position.z.isFinite else { return nil }
+        guard simd_length(SIMD2<Float>(position.x, position.z)) <= maxHorizontalOffset else { return nil }
+
+        let vertical = min(max(position.y - CinemaRoomLayout.eyeHeight, verticalOffsetRange.lowerBound),
+                           verticalOffsetRange.upperBound)
+
+        // Face the screen the way the viewer is facing. Looking almost straight up or down leaves
+        // no usable heading, so keep the origin's heading then.
+        let forward = -SIMD3<Float>(head.columns.2.x, head.columns.2.y, head.columns.2.z)
+        let flat = SIMD2<Float>(forward.x, forward.z)
+        let yaw: Float = simd_length(flat) > 0.2 ? atan2(-flat.x, -flat.y) : 0
+
+        return CinemaViewerCalibration(translation: SIMD3<Float>(position.x, vertical, position.z),
+                                       yawRadians: yaw)
+    }
+
+    var rotation: simd_quatf { simd_quatf(angle: yawRadians, axis: SIMD3<Float>(0, 1, 0)) }
+}

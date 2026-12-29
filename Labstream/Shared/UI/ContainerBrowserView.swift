@@ -354,7 +354,7 @@ struct ContainerBrowserView: View {
         }
 
         guard let service = try? PlexBrowseService(appModel: appModel) else {
-            loadState = .failed("No server selected.")
+            loadState = .failed(String(localized: "No server selected."))
             return
         }
         loadState = .loading

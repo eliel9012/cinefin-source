@@ -162,9 +162,11 @@ struct SearchView: View {
                     .controlSize(.large)
                     .frame(maxWidth: .infinity, minHeight: 360)
             case .failed(let message):
-                ContentUnavailableView("Search failed",
-                                       systemImage: "exclamationmark.triangle",
-                                       description: Text(message))
+                ContentUnavailableView {
+                    Label("Search failed", systemImage: "exclamationmark.triangle")
+                } description: { Text(message) } actions: {
+                    Button("Retry") { Task { await runSearch() } }
+                }
                 .frame(maxWidth: .infinity, minHeight: 300)
             case .loaded:
                 if results.presentationGroups.isEmpty {
@@ -282,7 +284,7 @@ struct SearchView: View {
 
         guard let service = try? PlexBrowseService(appModel: appModel) else {
             span.end(result: "failure", fields: ["error": "missing_plex_server"])
-            loadState = .failed("No server selected.")
+            loadState = .failed(String(localized: "No server selected."))
             return
         }
         loadState = .loading
@@ -424,13 +426,14 @@ private struct SearchLibrarySection: View {
                                                                  itemTypes: itemTypes))
     }
 
+    /// Server `IncludeItemTypes` values: API identifiers, never localized.
     private func mediaBrowserItemTypes(for section: SearchPresentationSection) -> String? {
         switch section.items.first?.kind {
-        case .movie: return String(localized: "Movie")
-        case .show: return String(localized: "Series")
-        case .season: return String(localized: "Season")
-        case .episode: return String(localized: "Episode")
-        case .other("video"): return String(localized: "Video")
+        case .movie: return "Movie"
+        case .show: return "Series"
+        case .season: return "Season"
+        case .episode: return "Episode"
+        case .other("video"): return "Video"
         default: return nil
         }
     }
@@ -468,7 +471,9 @@ private struct SearchHubSection: View {
                 LazyHStack(spacing: compactWidth ? DS.Space.md : DS.Space.xl) {
                     ForEach(section.items) { item in
                         NavigationLink(value: item) {
-                            RailMediaCell(item: item)
+                            RailMediaCell(item: item,
+                                          posterSlotHeight: RailMediaCell.posterSlotHeight(
+                                            for: section.items, compact: compactWidth))
                         }
                         .cardLink()
                         .videoCardContextMenu(for: item)
@@ -527,7 +532,9 @@ private struct SearchMusicRail: View {
                     ForEach(section.items) { item in
                         NavigationLink(value: SearchMusicDestination(item: item,
                                                                      libraryID: libraryID)) {
-                            RailMediaCell(item: item)
+                            RailMediaCell(item: item,
+                                          posterSlotHeight: RailMediaCell.posterSlotHeight(
+                                            for: section.items, compact: compactWidth))
                         }
                         .cardLink()
                     }
@@ -659,7 +666,7 @@ private struct SearchSongsSection: View {
         do {
             guard let full = try await service.metadataItems(ratingKeys: track.ratingKey)
                 .first(where: { $0.kind == .track }) else {
-                playError = "Couldn’t load that song."
+                playError = String(localized: "Couldn’t load that song.")
                 return
             }
             switch action {
@@ -697,7 +704,7 @@ private struct SearchSongsSection: View {
             let full = try await service.metadataItems(ratingKeys: keys.joined(separator: ","))
                 .filter { $0.kind == .track }
             guard !full.isEmpty else {
-                playError = "Couldn’t load that song."
+                playError = String(localized: "Couldn’t load that song.")
                 return
             }
             let index = full.firstIndex { $0.ratingKey == tapped.ratingKey } ?? 0
@@ -718,7 +725,7 @@ private struct SearchTrackRow: View {
     var body: some View {
         HStack(spacing: DS.Space.lg) {
             PosterImage(path: track.musicArtPath, width: 44, height: 44,
-                        cornerRadius: DS.Radius.chip)
+                        cornerRadius: DS.Radius.chip, placeholderSymbol: "music.note")
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(track.title)

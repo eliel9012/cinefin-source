@@ -268,7 +268,7 @@ private struct MusicHomePivot: View {
                             MusicRail(title: hub.title, items: hub.metadata)
                         }
                         if !fallbackAlbums.isEmpty {
-                            MusicRail(title: "Recently Added", items: fallbackAlbums,
+                            MusicRail(title: String(localized: "Recently Added"), items: fallbackAlbums,
                                       destination: RailViewAllDestination(
                                         title: String(localized: "Recently Added"), backend: .plex,
                                         sessionIdentity: appModel.activeBrowseSessionKey,
@@ -320,7 +320,7 @@ private struct MusicHomePivot: View {
         loadGeneration += 1
         let generation = loadGeneration
         guard let service = try? PlexBrowseService(appModel: appModel) else {
-            loadState = .failed("No server selected.")
+            loadState = .failed(String(localized: "No server selected."))
             return
         }
         loadState = .loading
@@ -395,7 +395,7 @@ private struct MusicHomePivot: View {
         do {
             let tracks = try await service.randomTracks(sectionKey: section.key)
             guard !tracks.isEmpty else {
-                shuffleError = "No tracks to shuffle."
+                shuffleError = String(localized: "No tracks to shuffle.")
                 return
             }
             player.playAlbumShuffled(tracks: tracks)
@@ -611,7 +611,7 @@ private struct PlaylistRow: View {
     var body: some View {
         HStack(spacing: DS.Space.lg) {
             PosterImage(path: playlist.musicArtPath, width: 56, height: 56,
-                        cornerRadius: DS.Radius.chip)
+                        cornerRadius: DS.Radius.chip, placeholderSymbol: "music.note")
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(playlist.title)

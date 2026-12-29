@@ -1,0 +1,15 @@
+Cinelume riproduce film, serie e musica dal tuo server Jellyfin, in un’app nativa per Mac.
+
+• Accesso con nome utente e password o Quick Connect
+• Home con Continua a guardare, Prossimi e aggiunti di recente
+• Librerie nella barra laterale, ricerca, stagioni ed episodi
+• Player con sottotitoli, tracce audio, capitoli, velocità e qualità, in finestra o a schermo intero
+• Musica con coda, ordine casuale, ripetizione, crossfade e testi sincronizzati
+• Download da guardare e ascoltare offline
+• Abbreviazioni da tastiera e menu del Mac
+
+Nessun account con lo sviluppatore, nessuna pubblicità, nessun tracciamento. L’app comunica solo con il tuo server, a meno che tu non attivi la ricerca facoltativa dei testi online.
+
+Cinelume è un’app indipendente e non ufficiale. Non è affiliata al progetto Jellyfin, né approvata o sponsorizzata da esso. “Jellyfin” è un marchio del rispettivo titolare ed è citato solo per indicare la compatibilità. Cinelume non include, vende o ospita contenuti: serve un server Jellyfin tuo o che hai il permesso di usare.
+
+Cinelume è software libero (GPL-3.0), basato su Labstream. Codice sorgente: github.com/eliel9012/cinefin-source

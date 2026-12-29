@@ -120,7 +120,7 @@ struct PlaybackStatsView: View {
             Text(title).statsLabel()
             ForEach([("Video", node.video), ("HDR", node.hdr), ("Audio", node.audio)], id: \.0) { label, spec in
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(label).statsLabel()
+                    Text(LocalizedStringKey(label)).statsLabel()
                     // A converted value keeps primary text on a path-tinted chip, so the color
                     // signal never costs text contrast on light glass.
                     Text(spec.value)

@@ -161,7 +161,7 @@ extension DownloadManager {
                         "status_code": .int(http.statusCode),
                         "phase": .label("download_negotiation"),
                     ])
-                    throw DownloadError.transferFailed("PlaybackInfo HTTP \(http.statusCode)")
+                    throw DownloadError.transferFailed(String(localized: "Couldn’t prepare the download (HTTP \(http.statusCode))."))
                 }
                 let info = try JellyfinPlaybackInfoResponse.decode(from: data)
                 let decision = try JellyfinPlayback.downloadDecision(response: info,
@@ -218,7 +218,7 @@ extension DownloadManager {
                         "status_code": .int(http.statusCode),
                         "phase": .label("download_negotiation"),
                     ])
-                    throw DownloadError.transferFailed("PlaybackInfo HTTP \(http.statusCode)")
+                    throw DownloadError.transferFailed(String(localized: "Couldn’t prepare the download (HTTP \(http.statusCode))."))
                 }
                 let info = try JellyfinPlaybackInfoResponse.decode(from: data)
                 let decision = try JellyfinPlayback.downloadDecision(response: info,

@@ -39,11 +39,11 @@ public enum DownloadCompletionValidation {
     /// transcode still passes here and is caught later by the playability/truncation checks.)
     public static func errorPageReason(httpStatusCode: Int?, mimeType: String?) -> String? {
         if let status = httpStatusCode, !(200...299).contains(status) {
-            return "Server returned HTTP \(status)."
+            return String(localized: "Server returned HTTP \(status).")
         }
         if let mime = mimeType?.lowercased(),
            mime.hasPrefix("text/") || mime.contains("application/json") || mime.contains("application/xml") {
-            return "Server returned a \(mime) page, not a video."
+            return String(localized: "Server returned a \(mime) page, not a video.")
         }
         return nil
     }

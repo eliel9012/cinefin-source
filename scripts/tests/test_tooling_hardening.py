@@ -92,8 +92,8 @@ class ToolingHardeningTests(unittest.TestCase):
                 while [ "$#" -gt 0 ]; do
                   if [ "$1" = '-derivedDataPath' ]; then dd="$2"; shift 2; else shift; fi
                 done
-                mkdir -p "$dd/Build/Products/Debug/Labstream.app/Contents"
-                printf '{{}}\n' > "$dd/Build/Products/Debug/Labstream.app/Contents/Info.plist"
+                mkdir -p "$dd/Build/Products/Debug/Cinelume.app/Contents"
+                printf '{{}}\n' > "$dd/Build/Products/Debug/Cinelume.app/Contents/Info.plist"
                 """))
             fake_builder.chmod(0o755)
             (root / "Labstream" / "Existing.swift").write_text("// baseline\n")
@@ -105,11 +105,11 @@ class ToolingHardeningTests(unittest.TestCase):
             self.assertIn("ENABLE_DEBUG_DYLIB=NO", args)
             branch = subprocess.run(["git", "branch", "--show-current"], cwd=root,
                                     check=True, capture_output=True, text=True).stdout.strip()
-            self.assertIn(f"INFOPLIST_KEY_CFBundleDisplayName=Labstream Dev — {branch}", args)
-            staged = root / "build" / "macos-host" / branch / "Labstream.app"
+            self.assertIn(f"INFOPLIST_KEY_CFBundleDisplayName=Cinelume Dev — {branch}", args)
+            staged = root / "build" / "macos-host" / branch / "Cinelume.app"
             self.assertTrue(staged.is_dir())
 
-            extra = root / "build" / "macos-host" / "other" / "Labstream.app"
+            extra = root / "build" / "macos-host" / "other" / "Cinelume.app"
             extra.mkdir(parents=True)
             subprocess.run(["scripts/deploy-macos-to-host.sh", "--delete-all-staged"],
                            cwd=root, check=True, stdout=subprocess.PIPE,
@@ -124,7 +124,7 @@ class ToolingHardeningTests(unittest.TestCase):
                 if [[ "$*" == *'-dvvv'* ]]; then
                   echo 'TeamIdentifier=TESTTEAM' >&2
                 else
-                  echo '<plist version="1.0"><dict><key>keychain-access-groups</key><array><string>TESTTEAM.org.labstream.Labstream</string></array></dict></plist>'
+                  echo '<plist version="1.0"><dict><key>keychain-access-groups</key><array><string>TESTTEAM.fun.meulab.cinefin</string></array></dict></plist>'
                 fi
                 """))
             (fakebin / "codesign").chmod(0o755)

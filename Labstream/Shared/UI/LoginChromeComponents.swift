@@ -28,7 +28,7 @@ struct LoginBrandHeader: View {
 
             HStack(spacing: 0) {
                 Text(verbatim: "Cine")
-                Text(verbatim: "fin")
+                Text(verbatim: "lume")
                     .foregroundStyle(DS.Brand.amber)
             }
             #if os(tvOS)
@@ -39,7 +39,7 @@ struct LoginBrandHeader: View {
             .lineLimit(1)
             .minimumScaleFactor(0.6)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text(verbatim: "Cinefin"))
+            .accessibilityLabel(Text(verbatim: "Cinelume"))
         }
     }
 
@@ -86,7 +86,7 @@ struct CompactLoginHeader: View {
             .frame(width: 56, height: 56)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("Cinefin")
+                Text("Cinelume")
                     .font(.title2.weight(.bold))
                     .foregroundStyle(.primary)
 
@@ -98,7 +98,7 @@ struct CompactLoginHeader: View {
             Spacer(minLength: 0)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Cinefin. Connect your media library.")
+        .accessibilityLabel("Cinelume. Connect your media library.")
     }
 }
 

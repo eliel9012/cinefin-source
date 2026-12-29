@@ -391,7 +391,7 @@ public enum MediaBrowserRequestError: Error, Equatable, LocalizedError {
 
     public var errorDescription: String? {
         switch self {
-        case .httpStatus(let status): return "MediaBrowser server error (HTTP \(status))."
+        case .httpStatus(let status): return String(localized: "Server returned HTTP \(status).")
         }
     }
 }

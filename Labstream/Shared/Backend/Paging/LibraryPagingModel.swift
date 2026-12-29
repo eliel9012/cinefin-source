@@ -9,6 +9,9 @@ final class LibraryPagingModel {
     private(set) var alphabetBuckets: [AlphabetBucket] = []
     private(set) var loadState: BrowseLoadState = .idle
     private(set) var total = 0
+    /// Set when a full (collapsing) load stopped after the first page: the grid stays visible but
+    /// is incomplete, so the screen can say so and offer Retry.
+    private(set) var partialLoadError: String?
     private(set) var pageSize = LibraryPagingSource.defaultPageSize
 
     @ObservationIgnored private var pageFlights: [Int: PageFlight] = [:]
@@ -52,6 +55,7 @@ final class LibraryPagingModel {
         cancelPageFlights()
         pageSize = source.pageSize
         loadState = .loading
+        partialLoadError = nil
         slots = []
         total = 0
         alphabetBuckets = []
@@ -343,6 +347,9 @@ final class LibraryPagingModel {
             // If we already showed the first page, keep what we have rather than wiping the
             // grid to an error; otherwise surface the failure.
             if case .loaded = loadState {
+                if !(Task.isCancelled || error is CancellationError) {
+                    partialLoadError = friendlyMessage(error)
+                }
                 completeSpan.end(result: Task.isCancelled || error is CancellationError
                                  ? "cancelled" : "partial", fields: [
                     "item_count": total,

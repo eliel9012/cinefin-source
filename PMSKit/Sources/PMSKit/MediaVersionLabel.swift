@@ -20,8 +20,12 @@ public enum MediaVersionLabel {
         if let bitrate = media.bitrate, bitrate > 0 {
             parts.append(String(format: "%.1f Mbps", Double(bitrate) / 1_000))
         }
-        return parts.isEmpty ? "Version" : parts.joined(separator: " · ")
+        return parts.isEmpty ? fallbackVersionLabel : parts.joined(separator: " · ")
     }
+
+    /// The label `versionLabel(for:)` returns when the media has no describable traits.
+    /// Callers compare against this instead of the English text, which is localized.
+    public static var fallbackVersionLabel: String { String(localized: "Version") }
 
     /// Tech-spec badges (resolution · video codec · audio codec · bitrate · container).
     public static func specBadges(for media: Media) -> [String] {

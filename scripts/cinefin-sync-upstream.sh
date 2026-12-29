@@ -23,7 +23,7 @@ branch="sync/upstream-$(date +%Y-%m-%d)"
 git switch -c "$branch" main
 
 echo "Merging $count upstream commits into $branch."
-echo "Files Cinefin changes in the upstream tree, most likely to conflict:"
+echo "Files Cinelume changes in the upstream tree, most likely to conflict:"
 git diff --name-only "$base" main -- Labstream LabstreamTests PMSKit Labstream.xcodeproj
 
 git merge --no-edit upstream/main
@@ -35,5 +35,5 @@ Merged. Before merging this branch into main:
                  -destination 'generic/platform=visionOS Simulator' \
                  -derivedDataPath build/DerivedData-visionos CODE_SIGNING_ALLOWED=NO
   2. Test:   swift test --package-path PMSKit --no-parallel --skip 'Live.*ProbeTests'
-  3. Check the bundle ID and display name are still fun.meulab.cinefin and Cinefin.
+  3. Check the bundle ID and display name are still fun.meulab.cinefin and Cinelume.
 EOF

@@ -222,7 +222,7 @@ struct DetailView: View {
     /// NowPlayingView's go-to-album).
     private var parentAlbumItem: MediaItem? {
         guard item.kind == .track, let key = item.parentRatingKey else { return nil }
-        return MediaItem(ratingKey: key, title: item.parentTitle ?? "Album",
+        return MediaItem(ratingKey: key, title: item.parentTitle ?? String(localized: "Album"),
                          type: "album", thumb: item.parentThumb)
     }
 
@@ -599,6 +599,12 @@ struct DetailView: View {
             seriesSynopsis = nil
             guard detailed.kind == .episode, let seriesID = detailed.grandparentRatingKey else { return }
             seriesSynopsis = await appModel.synopsis(itemID: seriesID)
+        }
+        .onChange(of: presentingPlayer || localPlaybackRequest != nil || remotePlayback != nil) { was, isNow in
+            // Playback moved the resume point (and maybe the watched flag) on the server.
+            if was, !isNow {
+                NotificationCenter.default.post(name: .watchStateDidChange, object: nil)
+            }
         }
         #if os(macOS)
         .sheet(isPresented: $showDownloadOptions) {
@@ -1147,7 +1153,7 @@ struct DetailView: View {
         }
         guard let media = full?.media?.first else { return nil }
         let label = MediaVersionLabel.versionLabel(for: media)
-        return label == "Version" ? nil : label
+        return label == MediaVersionLabel.fallbackVersionLabel ? nil : label
     }
 
     #if os(visionOS)
@@ -1339,6 +1345,7 @@ struct DetailView: View {
             // Roll back the optimistic flip; the server rejected the change.
             watchedOverride = previousOverride
             watchedOverrideItemID = previousOverrideItemID
+            playbackErrorMessage = friendlyMessage(error)
         }
     }
 
@@ -1387,8 +1394,15 @@ struct DetailView: View {
         guard !Task.isCancelled,
               actionBackend == expectedBackend,
               activeVersionRatingKey == expectedDetailID,
-              appModel.authenticatedBrowseSession(for: expectedBackend)?.authority == authority,
-              let item = result.item else { return nil }
+              appModel.authenticatedBrowseSession(for: expectedBackend)?.authority == authority else {
+            return nil
+        }
+        guard let item = result.item else {
+            // Same page, same session, but the server read failed: say so instead of leaving
+            // Play / Download / Mark Watched looking like they did nothing.
+            playbackErrorMessage = String(localized: "Couldn’t reach the server.")
+            return nil
+        }
         // Shipping RootView always injects the repository, so this is a native provenance value.
         // The nil-snapshot path is retained only for isolated previews/fixtures and is still fenced
         // by the exact authority captured above.
@@ -1723,6 +1737,8 @@ struct DetailView: View {
         }
         guard let full = result.item else {
             span.end(result: "failure", fields: ["error": result.errorLabel ?? "metadata_unavailable"])
+            // The actions stay disabled until this version's metadata loads; explain why.
+            playbackErrorMessage = String(localized: "Couldn’t reach the server.")
             return
         }
         applyHydratedMetadata(full, snapshot: result.snapshot)

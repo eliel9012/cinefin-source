@@ -271,13 +271,13 @@ struct DownloadOptionsSheet: View {
 
     @ViewBuilder
     private func macExistingContent(_ record: DownloadRecord) -> some View {
-        macSelectionSection(title: "Current download", footer: nil) {
+        macSelectionSection(title: String(localized: "Current download"), footer: nil) {
             let statusText: String = {
                 if record.isComplete { return record.isUnverified ? String(localized: "Downloaded; playback not verified") : String(localized: "Downloaded for offline viewing") }
                 if record.status == .failed { return String(localized: "Download failed") }
                 if record.status == .paused { return String(localized: "Download paused") }
                 if record.status == .preparing { return String(localized: "Preparing on server…") }
-                return "Download already exists"
+                return String(localized: "Download already exists")
             }()
             Label(statusText, systemImage: record.isComplete ? "checkmark.circle.fill" : "arrow.down.circle")
                 .font(.body.weight(.medium))
@@ -307,7 +307,7 @@ struct DownloadOptionsSheet: View {
         macSelectionSection(
             title: optimizeSectionTitle,
             footer: probeFailed
-                ? String(localized: "Couldn't check compatibility, so Cinefin will ask the server for a compatible offline version. Server work can take a while and may require retry if interrupted.")
+                ? String(localized: "Couldn't check compatibility, so Cinelume will ask the server for a compatible offline version. Server work can take a while and may require retry if interrupted.")
                 : originalAvailable
                     ? String(localized: "The server prepares a bitrate-capped compatible copy. This can take a while and can continue from checkpoints when the server provides a static file; live streams may require retry if interrupted.")
                     : String(localized: "The server prepares a compatible offline version. This can take a while and can continue from checkpoints when the server provides a static file; live streams may require retry if interrupted.")
@@ -574,7 +574,7 @@ struct DownloadOptionsSheet: View {
     }
 
     private var compatibleRemuxFooter: String {
-        var text = "Keeps original video quality by copying/remuxing into a compatible MP4 (audio is converted only if needed). This uses a live server remux, not a prebuilt offline copy; it can be slower and may restart from the beginning if interrupted."
+        var text = String(localized: "Keeps original video quality by copying/remuxing into a compatible MP4 (audio is converted only if needed). This uses a live server remux, not a prebuilt offline copy; it can be slower and may restart from the beginning if interrupted.")
         if DownloadCompatibleRemuxDisclosurePolicy.showsFallbackDisclosure(backend: sheetBackend) {
             text += " " + DownloadCompatibleRemuxDisclosurePolicy.fallbackCaption
         }
@@ -647,7 +647,7 @@ struct DownloadOptionsSheet: View {
         } footer: {
             Label {
                 Text(probeFailed
-                     ? String(localized: "Couldn't check compatibility, so Cinefin will ask the server for a compatible offline version. Server work can take a while and may require retry if interrupted.")
+                     ? String(localized: "Couldn't check compatibility, so Cinelume will ask the server for a compatible offline version. Server work can take a while and may require retry if interrupted.")
                      : originalAvailable
                         ? String(localized: "The server prepares a bitrate-capped compatible copy. This can take a while and can continue from checkpoints when the server provides a static file; live streams may require retry if interrupted.")
                         : String(localized: "The server prepares a compatible offline version. This can take a while and can continue from checkpoints when the server provides a static file; live streams may require retry if interrupted."))
@@ -677,9 +677,9 @@ struct DownloadOptionsSheet: View {
     private var optimizeSectionTitle: String {
         switch sheetBackend {
         case .plex:
-            "Optimize on server"
+            String(localized: "Optimize on server")
         case .jellyfin, .emby:
-            "Convert on server"
+            String(localized: "Convert on server")
         }
     }
 

@@ -211,34 +211,36 @@ public enum DiagnosticRedactor {
 
     /// Short, user-facing message that remains useful without echoing raw URLSession/server text.
     public static func safeUserFacingErrorMessage(_ error: Error?,
-                                                  operation: String = "Operation") -> String {
-        guard let error else { return "\(operation) failed." }
+                                                  operation rawOperation: String = "Operation") -> String {
+        // Callers pass a short English operation name; show it in the app's language.
+        let operation = String(localized: String.LocalizationValue(rawOperation))
+        guard let error else { return String(localized: "\(operation) failed.") }
         let nsError = error as NSError
         if nsError.domain == NSURLErrorDomain {
             switch nsError.code {
             case NSURLErrorCancelled:
-                return "\(operation) was cancelled."
+                return String(localized: "\(operation) was cancelled.")
             case NSURLErrorTimedOut:
-                return "\(operation) timed out."
+                return String(localized: "\(operation) timed out.")
             case NSURLErrorCannotConnectToHost, NSURLErrorCannotFindHost,
                  NSURLErrorDNSLookupFailed, NSURLErrorNotConnectedToInternet:
-                return "\(operation) couldn't reach the server."
+                return String(localized: "\(operation) couldn't reach the server.")
             case NSURLErrorUserAuthenticationRequired:
-                return "\(operation) needs authentication."
+                return String(localized: "\(operation) needs authentication.")
             default:
-                return "\(operation) failed (network code \(nsError.code))."
+                return String(localized: "\(operation) failed (network code \(nsError.code)).")
             }
         }
 
         switch errorDomainFamily(nsError.domain) {
         case "cocoa":
-            return "\(operation) failed (system code \(nsError.code))."
+            return String(localized: "\(operation) failed (system code \(nsError.code)).")
         case "posix":
-            return "\(operation) failed (POSIX code \(nsError.code))."
+            return String(localized: "\(operation) failed (POSIX code \(nsError.code)).")
         case "avfoundation", "coremedia", "fig":
-            return "\(operation) failed (media code \(nsError.code))."
+            return String(localized: "\(operation) failed (media code \(nsError.code)).")
         default:
-            return "\(operation) failed (error code \(nsError.code))."
+            return String(localized: "\(operation) failed (error code \(nsError.code)).")
         }
     }
 

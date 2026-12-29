@@ -212,6 +212,14 @@ struct ArtworkRequestDescriptor: Sendable,
         guard case let .remote(request) = source else {
             throw ArtworkPipelineError.invalidResponse
         }
+        #if DEBUG
+        // The UI-test fixture session points at a reserved `.invalid` host; draw its artwork
+        // locally instead of failing a DNS lookup. Release builds never compile this branch.
+        if let url = request.url, url.host == DebugFixtureArtwork.host,
+           let fixture = DebugFixtureArtwork.response(for: url) {
+            return fixture
+        }
+        #endif
         return try await session.data(for: request)
     }
 

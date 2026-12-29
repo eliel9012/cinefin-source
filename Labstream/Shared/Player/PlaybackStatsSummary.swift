@@ -110,14 +110,15 @@ struct PlaybackStatsSummary: Equatable {
     /// One VoiceOver sentence for the header and chain.
     var accessibilitySummary: String {
         var parts = ["\(path.title). \(reason)."]
-        parts.append("Server file: \(source.video.value), \(source.hdr.value), \(source.audio.value).")
-        let changed = [("video", device.video), ("HDR", device.hdr), ("audio", device.audio)]
+        parts.append(String(localized: "Server file: \(source.video.value), \(source.hdr.value), \(source.audio.value)."))
+        let changed = [(String(localized: "Video"), device.video), ("HDR", device.hdr),
+                       (String(localized: "Audio"), device.audio)]
             .filter { $0.1.converted }
         if changed.isEmpty {
-            parts.append("This device receives the same streams.")
+            parts.append(String(localized: "This device receives the same streams."))
         } else {
-            parts.append("This device receives " + changed.map { "\($0.0) \($0.1.value)" }
-                .joined(separator: ", ") + ".")
+            let streams = changed.map { "\($0.0) \($0.1.value)" }.joined(separator: ", ")
+            parts.append(String(localized: "This device receives \(streams)."))
         }
         return parts.joined(separator: " ")
     }
@@ -197,7 +198,7 @@ extension PlaybackStatsSummary {
         let buffer = Tile(label: String(localized: "Buffer"),
                           value: Format.seconds(d.bufferedAheadSeconds),
                           context: d.stalls == 0 ? String(localized: "No stalls")
-                              : "\(d.stalls) \(d.stalls == 1 ? "stall" : "stalls")",
+                              : (d.stalls == 1 ? String(localized: "1 stall") : String(localized: "\(d.stalls) stalls")),
                           isProblem: d.stalls > 0,
                           contextSymbol: d.stalls > 0 ? "exclamationmark.triangle.fill" : nil)
 
@@ -210,11 +211,11 @@ extension PlaybackStatsSummary {
         }
         let bitrateContext: String
         if path == .direct {
-            bitrateContext = "Original"
+            bitrateContext = String(localized: "Original")
         } else if sourceKbps > 0 {
-            bitrateContext = "from \(Format.bitrateNumber(sourceKbps))"
+            bitrateContext = String(localized: "from \(Format.bitrateNumber(sourceKbps))")
         } else {
-            bitrateContext = "Source unknown"
+            bitrateContext = String(localized: "Source unknown")
         }
         let bitrate = Tile(label: String(localized: "Bitrate"), value: Format.bitrate(deliveredKbps),
                            context: bitrateContext,
@@ -345,13 +346,13 @@ extension PlaybackStatsSummary {
     /// Privacy-safe plain text for the Copy action: no track titles and no media title (the
     /// server host is never part of the summary at all).
     var copyText: String {
-        var lines = ["Cinefin playback stats",
+        var lines = [String(localized: "Cinelume playback stats"),
                      "\(path.title) — \(reason)",
-                     "Server file: \(source.video.value) · \(source.hdr.value) · \(source.audio.value)",
-                     "This device: \(device.video.value) · \(device.hdr.value) · \(device.audio.value)",
-                     "Buffer: \(buffer.value) (\(buffer.context))",
-                     "Bitrate: \(bitrate.value) (\(bitrate.accessibilityContext ?? bitrate.context))",
-                     "Connection: \(connection.value) (\(connection.accessibilityContext ?? connection.context))"]
+                     "\(String(localized: "Server file")): \(source.video.value) · \(source.hdr.value) · \(source.audio.value)",
+                     "\(String(localized: "This device")): \(device.video.value) · \(device.hdr.value) · \(device.audio.value)",
+                     "\(buffer.label): \(buffer.value) (\(buffer.context))",
+                     "\(bitrate.label): \(bitrate.value) (\(bitrate.accessibilityContext ?? bitrate.context))",
+                     "\(connection.label): \(connection.value) (\(connection.accessibilityContext ?? connection.context))"]
         for section in Section.allCases {
             for group in groups(for: section) {
                 let rows = group.rows.filter { !Self.uncopiedRowLabels.contains($0.label) }

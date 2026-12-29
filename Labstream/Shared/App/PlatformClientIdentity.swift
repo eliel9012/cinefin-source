@@ -40,7 +40,7 @@ enum PlatformClientIdentity {
     }
 
     static func make(clientIdentifier: String,
-                     product: String = "Labstream",
+                     product: String = "Cinelume",
                      version: String = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.0.0") -> ClientIdentity {
         ClientIdentity(clientIdentifier: clientIdentifier,
                        product: product,

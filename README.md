@@ -36,6 +36,7 @@ They share the SwiftUI app core, custom AVFoundation player, and
 
 ## Contents
 
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [Supported backends](#supported-backends)
 - [Platform status](#platform-status)
@@ -46,6 +47,46 @@ They share the SwiftUI app core, custom AVFoundation player, and
 - [Contributing](#contributing)
 - [Privacy and bug reports](#privacy-and-bug-reports)
 - [License](#license)
+
+## Screenshots
+
+Captured in the simulators from the built-in demo catalog with generated artwork, so every image
+is original content. Localized sets for German, Spanish, French, Italian, and Brazilian Portuguese
+live under [`appstore/screenshots/`](appstore/screenshots/).
+
+### Apple Vision Pro
+
+<p>
+  <img src="appstore/screenshots/en/visionpro-02.jpg" alt="Cinema mode: a dark theater with the film on a large screen" width="100%">
+</p>
+<p>
+  <img src="appstore/screenshots/en/visionpro-01.jpg" alt="Vision Pro home with Continue Watching and Next Up rails" width="49%">
+  <img src="appstore/screenshots/en/visionpro-05.jpg" alt="Cinema mode from a middle-row seat" width="49%">
+</p>
+<p>
+  <img src="appstore/screenshots/en/visionpro-03.jpg" alt="Vision Pro movie detail page" width="49%">
+  <img src="appstore/screenshots/en/visionpro-04.jpg" alt="Vision Pro season episode list" width="49%">
+</p>
+
+### iPad
+
+<p>
+  <img src="appstore/screenshots/en/ipad13-01.jpg" alt="iPad home" width="49%">
+  <img src="appstore/screenshots/en/ipad13-02.jpg" alt="iPad movie detail" width="49%">
+</p>
+<p>
+  <img src="appstore/screenshots/en/ipad13-03.jpg" alt="iPad episode list" width="49%">
+  <img src="appstore/screenshots/en/ipad13-04.jpg" alt="iPad second movie detail" width="49%">
+</p>
+
+### iPhone
+
+<p>
+  <img src="appstore/screenshots/en/iphone69-01.jpg" alt="iPhone home" width="24%">
+  <img src="appstore/screenshots/en/iphone69-02.jpg" alt="iPhone movie detail" width="24%">
+  <img src="appstore/screenshots/en/iphone69-03.jpg" alt="iPhone episode list" width="24%">
+  <img src="appstore/screenshots/en/iphone69-04.jpg" alt="iPhone second movie detail" width="24%">
+</p>
 
 ## Features
 

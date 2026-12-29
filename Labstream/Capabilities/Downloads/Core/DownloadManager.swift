@@ -975,7 +975,7 @@ public final class DownloadManager {
                             // the surfaced "tap Delete to retry" gives the user an in-session action.
                             recordStartupDeletionResolutionFailure(outcome, key: key)
                             lastError[key.ratingKey] = .transferFailed(
-                                "Deletion could not finish safely. Free storage if needed, then tap Delete to retry.")
+                                String(localized: "Deletion could not finish safely. Free storage if needed, then tap Delete to retry."))
                             refreshRecords()
                             return
                         }
@@ -992,10 +992,10 @@ public final class DownloadManager {
                 case .deletionPending:
                     haltManagerOwnedWorkForPendingDeletion(key)
                     lastError[key.ratingKey] = .transferFailed(
-                        "Deletion is pending until server cleanup can be saved. Tap Delete to retry.")
+                        String(localized: "Deletion is pending until server cleanup can be saved. Tap Delete to retry."))
                 case .indexPersistenceFailed:
                     lastError[key.ratingKey] = .transferFailed(
-                        "Deletion could not be saved. Free storage if needed, then tap Delete to retry.")
+                        String(localized: "Deletion could not be saved. Free storage if needed, then tap Delete to retry."))
                 case .staleOrMissing:
                     break
                 }
@@ -1516,7 +1516,7 @@ public final class DownloadManager {
                              allowReplacingExistingActiveRow: Bool = false) -> DownloadStartAttemptHandle? {
         guard startupRecoveryState == .ready else {
             lastError[ratingKey] = .transferFailed(
-                "Downloads are paused while recovery is completed. Retry recovery first."
+                String(localized: "Downloads are paused while recovery is completed. Retry recovery first.")
             )
             recordDownloadDiagnostic("downloads.start_blocked", fields: [
                 "download_id": .identifier(ratingKey),
@@ -1597,7 +1597,7 @@ public final class DownloadManager {
             return true
         case .committed:
             lastError[handle.ratingKey] = .transferFailed(
-                "Download ownership changed before the transfer could start."
+                String(localized: "Download ownership changed before the transfer could start.")
             )
             recordDownloadDiagnostic("downloads.attempt_seed_failed", fields: [
                 "download_id": .identifier(handle.ratingKey),
@@ -1606,7 +1606,7 @@ public final class DownloadManager {
             ])
         case .rejectedOwnership(_, _, let reason):
             lastError[handle.ratingKey] = .transferFailed(
-                "Download ownership changed before the transfer could start."
+                String(localized: "Download ownership changed before the transfer could start.")
             )
             recordDownloadDiagnostic("downloads.attempt_seed_failed", fields: [
                 "download_id": .identifier(handle.ratingKey),
@@ -1615,7 +1615,7 @@ public final class DownloadManager {
             ])
         case .failed(_, let persistence):
             lastError[handle.ratingKey] = .transferFailed(
-                "The download could not be saved safely. Check storage and try again."
+                String(localized: "The download could not be saved safely. Check storage and try again.")
             )
             recordDownloadDiagnostic("downloads.attempt_seed_failed", fields: [
                 "download_id": .identifier(handle.ratingKey),
@@ -2021,14 +2021,14 @@ public final class DownloadManager {
                 lastError[ratingKey] = checkpointBytes > 0
                     ? .interruptedResumable
                     : .transferFailed(
-                        "Download will restart when the \(backend.displayName) session is ready.")
+                        String(localized: "Download will restart when the \(backend.displayName) session is ready."))
             case .pausedAtCheckpoint:
                 guard setAttemptStatus(.paused, for: key, context: "defer_resume") else { return }
                 lastError[ratingKey] = .interruptedResumable
             case .failedNoCheckpoint:
                 guard setAttemptStatus(.failed, for: key, context: "defer_resume") else { return }
                 lastError[ratingKey] = .transferFailed(
-                    "No completed checkpoint was saved before the interruption; retry will restart this download from 0%.")
+                    String(localized: "No completed checkpoint was saved before the interruption; retry will restart this download from 0%."))
             }
             // Status compare-and-set is the final exact-owner fence before manager-only trackers
             // are changed; no suspension occurs between this point and those mutations.
@@ -2264,7 +2264,7 @@ public final class DownloadManager {
         let ratingKey = record.ratingKey
         guard startupRecoveryState == .ready else {
             lastError[ratingKey] = .transferFailed(
-                "Downloads are paused while recovery is completed. Retry recovery first."
+                String(localized: "Downloads are paused while recovery is completed. Retry recovery first.")
             )
             return
         }
@@ -2461,6 +2461,7 @@ public final class DownloadManager {
                     return
                 }
                 self.clearRetryHandoff(ratingKey: ratingKey)
+                self.retryState.removeRetrying(ratingKey)
                 self.lastError[ratingKey] = .notAuthenticated
                 guard self.setAttemptStatus(
                     .failed, for: retryAttemptKey, context: "retry_auth") else { return }
@@ -2502,7 +2503,7 @@ public final class DownloadManager {
                         "reason": .label("persisted_source_part_missing"),
                     ])
                     self.lastError[ratingKey] = .transferFailed(
-                        "The saved server version is no longer available. Choose another version and retry.")
+                        String(localized: "The saved server version is no longer available. Choose another version and retry."))
                     self.clearStaticRangePendingResume(ratingKey: ratingKey)
                     self.releaseInFlight(for: retryAttemptKey)
                     guard self.setAttemptStatus(
@@ -2705,6 +2706,7 @@ public final class DownloadManager {
                     return
                 }
                 self.clearRetryHandoff(ratingKey: record.ratingKey)
+                self.retryState.removeRetrying(record.ratingKey)
                 self.lastError[record.ratingKey] = .notAuthenticated
                 _ = self.setAttemptStatus(.failed, for: key, context: "jellyfin_retry_auth")
                 self.refreshRecords()
@@ -2727,7 +2729,7 @@ public final class DownloadManager {
                 self.clearRetryHandoff(ratingKey: record.ratingKey)
                 self.retryState.removeRetrying(record.ratingKey)
                 self.lastError[record.ratingKey] = .transferFailed(
-                    "Waiting for the original Jellyfin server session.")
+                    String(localized: "Waiting for the original Jellyfin server session."))
                 _ = self.setAttemptStatus(.failed, for: key, context: "jellyfin_retry_server")
                 self.refreshRecords()
                 return
@@ -2772,6 +2774,7 @@ public final class DownloadManager {
                     return
                 }
                 self.clearRetryHandoff(ratingKey: record.ratingKey)
+                self.retryState.removeRetrying(record.ratingKey)
                 self.lastError[record.ratingKey] = .notAuthenticated
                 _ = self.setAttemptStatus(.failed, for: key, context: "emby_retry_auth")
                 self.refreshRecords()
@@ -3298,7 +3301,7 @@ public final class DownloadManager {
                 return
             case .failed:
                 lastError[ratingKey] = .transferFailed(
-                    "The download could not be saved safely. Check storage and try again.")
+                    String(localized: "The download could not be saved safely. Check storage and try again."))
                 _ = setAttemptStatus(.failed, for: key, context: "plex_deadline_publish")
                 if store.ownsAttempt(key) { releaseInFlight(for: key) }
                 refreshRecords()
@@ -3534,10 +3537,17 @@ public final class DownloadManager {
         PlaybackPreferences.downloadStorageLimitBytes()
     }
 
-    public func storageLimitMessage(adding expectedBytes: Int?) -> String? {
-        DownloadStorageLimitPolicy.rejectionMessage(adding: expectedBytes,
-                                                    currentBytes: totalDownloadedBytes,
-                                                    limitBytes: storageLimitBytes)
+    /// `replacingRatingKey` names a row being retried or resumed: its bytes already on disk are
+    /// part of `expectedBytes`, so they must not be counted a second time as used space.
+    public func storageLimitMessage(adding expectedBytes: Int?,
+                                    replacingRatingKey: String? = nil) -> String? {
+        let ownBytes = replacingRatingKey.flatMap { key in
+            records.first { $0.ratingKey == key }.map { $0.bytes + $0.sideAssetBytes }
+        } ?? 0
+        return DownloadStorageLimitPolicy.rejectionMessage(
+            adding: expectedBytes,
+            currentBytes: max(0, totalDownloadedBytes - ownBytes),
+            limitBytes: storageLimitBytes)
     }
 
     public func estimatedBytes(for item: MediaItem, choice: DownloadChoice,
@@ -3554,7 +3564,8 @@ public final class DownloadManager {
                                                                  partIndex: partIndex)
     }
     func rejectIfOverStorageLimit(ratingKey: String, backend: String, expectedBytes: Int?) -> Bool {
-        guard let message = storageLimitMessage(adding: expectedBytes) else { return false }
+        guard let message = storageLimitMessage(adding: expectedBytes,
+                                                replacingRatingKey: ratingKey) else { return false }
         recordDownloadDiagnostic("downloads.enqueue_failed", fields: [
             "download_id": .identifier(ratingKey),
             "backend": .label(backend),
@@ -3641,7 +3652,7 @@ public final class DownloadManager {
                         // Missing legacy server identity cannot be repaired by retaining an
                         // undeletable row forever. Delete locally and surface the cleanup gap.
                         serverCleanupLeakDisclosure = .transferFailed(
-                            "Downloaded file deleted; server cleanup identity was unavailable.")
+                            String(localized: "Downloaded file deleted; server cleanup identity was unavailable."))
                     }
                 } else {
                     recordDownloadDiagnostic("downloads.delete_deferred", fields: [
@@ -3658,7 +3669,7 @@ public final class DownloadManager {
                         cleanupIntentsToExecute.append(intent)
                     } else {
                         serverCleanupLeakDisclosure = .transferFailed(
-                            "Downloaded file deleted; server conversion cleanup identity was unavailable.")
+                            String(localized: "Downloaded file deleted; server conversion cleanup identity was unavailable."))
                     }
                 } else {
                     recordDownloadDiagnostic("downloads.delete_deferred", fields: [
@@ -3684,7 +3695,7 @@ public final class DownloadManager {
             case .deletionPending(_, let failure):
                 haltManagerOwnedWorkForPendingDeletion(rowAttemptKey)
                 lastError[ratingKey] = .transferFailed(
-                    "Deletion is pending until server cleanup can be saved. Tap Delete to retry.")
+                    String(localized: "Deletion is pending until server cleanup can be saved. Tap Delete to retry."))
                 recordDownloadDiagnostic("downloads.delete_deferred", fields: [
                     "download_id": .identifier(ratingKey),
                     "reason": .label(Self.cleanupOrderingFailureLabel(failure)),
@@ -3694,7 +3705,7 @@ public final class DownloadManager {
                 return
             case .indexPersistenceFailed(_, let persistence):
                 lastError[ratingKey] = .transferFailed(
-                    "Deletion could not be saved. Free storage if needed, then tap Delete to retry.")
+                    String(localized: "Deletion could not be saved. Free storage if needed, then tap Delete to retry."))
                 recordDownloadDiagnostic("downloads.delete_deferred", fields: [
                     "download_id": .identifier(ratingKey),
                     "reason": .label(Self.startupPersistenceFailureLabel(persistence)),
@@ -3783,7 +3794,7 @@ public final class DownloadManager {
             let outcome = await store.resolveRowDeletion(deletionSubmission)
             guard case .removed = outcome else {
                 lastError[ratingKey] = .transferFailed(
-                    "Deletion could not finish safely. Free storage if needed, then tap Delete to retry.")
+                    String(localized: "Deletion could not finish safely. Free storage if needed, then tap Delete to retry."))
                 refreshRecords()
                 return
             }
@@ -3958,7 +3969,7 @@ public final class DownloadManager {
                 guard let self, checkpointBytes != nil,
                       setAttemptStatus(.failed, for: key, context: "size_audit") else { return }
                 lastError[record.ratingKey] = .transferFailed(
-                    "Download is incomplete (\(durable / 1_000_000) of \(expected / 1_000_000) MB). Retry to continue.")
+                    String(localized: "Download is incomplete (\(String(durable / 1_000_000)) of \(String(expected / 1_000_000)) MB). Retry to continue."))
                 refreshRecords()
             }
         }
@@ -4383,7 +4394,7 @@ public final class DownloadManager {
         retryState.removeRetrying(ratingKey)
         clearRetryHandoff(ratingKey: ratingKey)
         lastError[ratingKey] = .transferFailed(
-            "Network stalled; restarting this forward-only stream from the beginning.")
+            String(localized: "Network stalled; restarting this forward-only stream from the beginning."))
         guard setAttemptStatus(.failed, for: key, context: "stream_stall") else { return }
         releaseInFlight(for: key)
         // `releaseInFlight` wipes the stall tracker entry, including the attempt count
@@ -4923,7 +4934,7 @@ public final class DownloadManager {
                             "target": .label(targetName),
                         ])
                         throw DownloadError.optimizeFailed(
-                            "Plex finished optimizing, but Cinefin could not locate the resulting version.")
+                            "Plex finished optimizing, but Cinelume could not locate the resulting version.")
                     }
                 case .active:
                     // A success reading that flaps back to active was spurious (e.g. a stale

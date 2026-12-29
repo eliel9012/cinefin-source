@@ -53,3 +53,24 @@ import Testing
     #expect(scrobble?.kind == .scrobble)
     #expect(queue.isEmpty)
 }
+
+@Test func timelineSendCoalescerAcceptsTimelineAgainAfterReopen() {
+    var queue = TimelineSendCoalescer<String>()
+
+    queue.enqueue("stopped", kind: .timeline(.stopped))
+    let rejected = queue.enqueue("playing-rejected", kind: .timeline(.playing))
+    #expect(rejected == false)
+    let sentStop = queue.popFirst()
+    #expect(sentStop?.event == "stopped")
+
+    queue.reopen()
+    let acceptedPlaying = queue.enqueue("playing-retry", kind: .timeline(.playing))
+    #expect(acceptedPlaying)
+    let next = queue.popFirst()
+    #expect(next?.event == "playing-retry")
+    let acceptedStopped = queue.enqueue("stopped-retry", kind: .timeline(.stopped))
+    #expect(acceptedStopped)
+    let last = queue.popFirst()
+    #expect(last?.event == "stopped-retry")
+    #expect(queue.isEmpty)
+}

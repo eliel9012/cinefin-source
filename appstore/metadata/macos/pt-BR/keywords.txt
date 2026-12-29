@@ -1,0 +1,1 @@
+jellyfin,servidor de mídia,filmes,séries,música,player,offline,streaming,letras,cinema

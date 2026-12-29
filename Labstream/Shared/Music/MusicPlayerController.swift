@@ -273,6 +273,9 @@ final class MusicPlayerController {
     /// plays first and the rest follow in a fresh random order.
     func play(tracks: [MediaItem], startingAt index: Int) {
         guard tracks.indices.contains(index) else { return }
+        // A fade still in flight belongs to the old queue: its tail would keep sounding
+        // over the new track and the fade-in would hold the new track's volume down.
+        cancelCrossfade()
         pendingQueueIntent = nil
         lifecycle.advance()
         queueBrowseSessionKey = appModel.activeBrowseSessionKey
@@ -388,6 +391,19 @@ final class MusicPlayerController {
     func seek(to seconds: Double) {
         guard ensureCurrentQueueSession() else { return }
         cancelCrossfade()
+        if atQueueEnd {
+            // The listener chose a position in the finished track: play resumes from
+            // there, so bring back the observers that `finishQueue` removed.
+            atQueueEnd = false
+            let generation = lifecycle.advance()
+            audioSession.installObservers(isCurrent: { [weak self] in
+                self?.lifecycleCallbacks.accepts(.musicAudioSession, generation: generation) == true
+            })
+            installPlayerObservers(generation: generation)
+            if let playerItem = player.currentItem {
+                installTrackObservers(for: playerItem, generation: generation)
+            }
+        }
         let clamped = max(0, seconds)
         let target = CMTime(seconds: clamped, preferredTimescale: 600)
         player.seek(to: target, toleranceBefore: .zero, toleranceAfter: .zero) { _ in }
@@ -470,6 +486,7 @@ final class MusicPlayerController {
         case .none:
             apply(state)
         case .playTrack(let nextIndex):
+            cancelCrossfade()
             apply(state)
             startTrack(at: nextIndex)
         case .stopPlayback:
@@ -683,12 +700,12 @@ final class MusicPlayerController {
             stream = try resolveStream(track, appModel)
         } catch MusicStreamResolver.ResolveError.notConnected {
             // No server: surface it but DON'T advance — no track would play.
-            playbackErrorMessage = "Not connected to a server."
+            playbackErrorMessage = String(localized: "Not connected to a server.")
             return
         } catch {
             // No playable file on this track: surface it and skip forward (mirrors
             // handleTrackFailure) instead of stranding the queue on a dead row.
-            playbackErrorMessage = "\u{201C}\(track.title)\u{201D} has no playable file. Skipping."
+            playbackErrorMessage = String(localized: "\u{201C}\(track.title)\u{201D} has no playable file. Skipping.")
             currentIndex = index
             advance(auto: true, wrapOnEnd: false)
             return
@@ -936,6 +953,9 @@ final class MusicPlayerController {
                 let playing = status != .paused
                 guard playing != self.isPlaying else { return }
                 self.isPlaying = playing
+                // An interruption or a lost audio route pauses only the main player; the
+                // crossfade tail is its own player and would keep sounding.
+                if !playing { self.cancelCrossfade() }
                 self.reporter?.report(state: playing ? .playing : .paused, force: true)
                 self.updateNowPlayingPlaybackState()
             }
@@ -989,7 +1009,7 @@ final class MusicPlayerController {
             NSLog("MusicPlayerController: item failed (%@)",
                   DiagnosticRedactor.safeErrorSummary(error))
         }
-        playbackErrorMessage = "Couldn't play \u{201C}\(title)\u{201D}. Skipping to the next track."
+        playbackErrorMessage = String(localized: "Couldn't play \u{201C}\(title)\u{201D}. Skipping to the next track.")
         advance(auto: true, wrapOnEnd: false)
     }
 
@@ -1020,7 +1040,16 @@ final class MusicPlayerController {
         guard let descriptor = MediaArtwork.descriptor(path: track.musicArtPath,
                                                        appModel: appModel,
                                                        pixelWidth: 600,
-                                                       pixelHeight: 600) else { return }
+                                                       pixelHeight: 600) else {
+            #if !os(tvOS)
+            // A downloaded track carries no server art path; its cover is on disk.
+            if let url = MusicOfflineStore.shared.coverURL(forTrackID: track.ratingKey),
+               let image = PlatformImage(contentsOfFile: url.path) {
+                currentArtwork = NowPlayingArtwork.make(platformImage: image)
+            }
+            #endif
+            return
+        }
         let ratingKey = track.ratingKey
         artworkTask = Task { [weak self, artworkPipeline = self.artworkPipeline] in
             do {

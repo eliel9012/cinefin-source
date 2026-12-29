@@ -374,6 +374,7 @@ struct CustomCinemaScaffoldView: View {
     private static let attachmentWidthPoints: CGFloat = 1920
 
     @State private var roomScene = CinemaRoomScene()
+    @State private var viewerAnchor = CinemaViewerAnchor()
     @State private var ambienceSampler = CinemaAmbienceSampler()
 
     var body: some View {
@@ -384,7 +385,8 @@ struct CustomCinemaScaffoldView: View {
                 Self.place(screen, presentation: session.roomPresentation, stage: roomScene.stage)
                 roomScene.stage.addChild(screen)
             }
-            content.add(roomScene.stage)
+            viewerAnchor.root.addChild(roomScene.stage)
+            content.add(viewerAnchor.root)
         } update: { _, attachments in
             guard session.transitionCoordinator.ownsScaffold(generation: generation) else { return }
             if let screen = attachments.entity(for: Self.screenAttachmentID) {
@@ -413,9 +415,14 @@ struct CustomCinemaScaffoldView: View {
         .onDisappear {
             watchTogetherAttachTask?.cancel()
             watchTogetherAttachTask = nil
+            viewerAnchor.stop()
             ambienceSampler.detach()
             CinemaSoundStage.leaveCinema()
             finishCinemaDismissal()
+        }
+        .task { await viewerAnchor.calibrate() }
+        .onWorldRecenter { _ in
+            Task { await viewerAnchor.calibrate() }
         }
         .task { await runScrubberClock() }
         .task { await runAmbienceLoop() }

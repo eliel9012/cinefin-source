@@ -1,0 +1,15 @@
+Cinelume plays the movies, shows and music on your Jellyfin server, in a native Mac app.
+
+• Sign in with user name and password or Quick Connect
+• Home with Continue Watching, Next Up and recently added
+• Libraries in the sidebar, search, seasons and episodes
+• Player with subtitles, audio tracks, chapters, speed and quality, in a window or full screen
+• Music with queue, shuffle, repeat, crossfade and synced lyrics
+• Downloads to watch and listen offline
+• Keyboard shortcuts and Mac menus
+
+No account with the developer, no ads, no tracking. The app talks only to your server, unless you turn on the optional online lyrics lookup.
+
+Cinelume is an unofficial, independent app. It is not affiliated with, endorsed by, or sponsored by the Jellyfin project. “Jellyfin” is a trademark of its owner and is used only to indicate compatibility. Cinelume does not include, sell or host any media: you need a Jellyfin server you run or are allowed to use.
+
+Cinelume is free software (GPL-3.0), based on Labstream. Source code: github.com/eliel9012/cinefin-source

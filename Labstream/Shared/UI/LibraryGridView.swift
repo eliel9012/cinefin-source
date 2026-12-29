@@ -37,9 +37,11 @@ struct LibrariesView: View {
                     .controlSize(.large)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             case .failed(let message):
-                ContentUnavailableView("Couldn’t load libraries",
-                                       systemImage: "exclamationmark.triangle",
-                                       description: Text(message))
+                ContentUnavailableView {
+                    Label("Couldn’t load libraries", systemImage: "exclamationmark.triangle")
+                } description: { Text(message) } actions: {
+                    Button("Retry") { Task { await load(force: true) } }
+                }
             case .loaded:
                 librariesList
             }
@@ -538,10 +540,13 @@ struct LibraryGridView: View {
                             case .idle, .loading:
                                 SkeletonGrid(availableWidth: geometry.size.width)
                             case .failed(let message):
-                                ContentUnavailableView("Couldn’t load \(source.title)",
-                                                       systemImage: "exclamationmark.triangle",
-                                                       description: Text(message))
-                                    .frame(maxWidth: .infinity, minHeight: 360)
+                                ContentUnavailableView {
+                                    Label("Couldn’t load \(source.title)",
+                                          systemImage: "exclamationmark.triangle")
+                                } description: { Text(message) } actions: {
+                                    Button("Retry") { Task { await load(force: true) } }
+                                }
+                                .frame(maxWidth: .infinity, minHeight: 360)
                             case .loaded:
                                 if paging.slots.isEmpty {
                                     emptyState
@@ -568,6 +573,18 @@ struct LibraryGridView: View {
                                     .padding(.horizontal, metrics?.horizontalPadding ?? regularGridHorizontalPadding)
                                     .padding(.vertical, metrics?.horizontalPadding ?? regularGridVerticalPadding)
                                     .padding(.trailing, metrics?.trailingReservation ?? 0)
+                                    if let partialError = paging.partialLoadError {
+                                        VStack(spacing: DS.Space.sm) {
+                                            Text("Some items couldn’t be loaded.")
+                                                .font(.callout.weight(.semibold))
+                                            Text(partialError)
+                                                .font(.callout)
+                                                .foregroundStyle(.secondary)
+                                            Button("Retry") { Task { await load(force: true) } }
+                                        }
+                                        .frame(maxWidth: .infinity)
+                                        .padding()
+                                    }
                                 }
                             }
                         }
@@ -885,7 +902,7 @@ struct LibraryGridView: View {
 
     private var navigationTitle: String {
         if case .plexCollections(let section) = source {
-            return "\(section.title) · Collections"
+            return "\(section.title) · \(String(localized: "Collections"))"
         }
         return source.title
     }
@@ -946,7 +963,7 @@ struct LibraryGridView: View {
         guard let server = appModel.serverBaseURL, let token = appModel.serverToken else {
             guard capabilityIdentity == activeIdentity, !Task.isCancelled else { return }
             loadedCapabilityIdentity = activeIdentity
-            capabilityState = .unavailable("Server filters unavailable.")
+            capabilityState = .unavailable(String(localized: "Server filters unavailable."))
             return
         }
         do {
@@ -974,7 +991,7 @@ struct LibraryGridView: View {
             // preserves saved prefs. A genuinely non-empty (even partial) set still enforces.
             guard !sorts.mediaContainer.directory.isEmpty,
                   !filters.mediaContainer.directory.isEmpty else {
-                capabilityState = .unavailable("Server filters unavailable.")
+                capabilityState = .unavailable(String(localized: "Server filters unavailable."))
                 return
             }
             let capabilities = LibraryBrowseCapabilities.plex(filters: filters, sorts: sorts)
@@ -983,7 +1000,7 @@ struct LibraryGridView: View {
         } catch {
             guard capabilityIdentity == activeIdentity, !Task.isCancelled else { return }
             loadedCapabilityIdentity = activeIdentity
-            capabilityState = .unavailable("Server filters unavailable.")
+            capabilityState = .unavailable(String(localized: "Server filters unavailable."))
         }
     }
 

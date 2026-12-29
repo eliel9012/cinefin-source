@@ -180,7 +180,7 @@ struct CustomPlayerChrome: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
                 .padding(.horizontal, isCompactMobileChrome ? 18 : 80)
                 .padding(.bottom, subtitleBottomPadding)
-                .animation(.easeInOut(duration: 0.2), value: chromeVisible)
+                .animation(.easeInOut(duration: 0.2), value: shouldShowChrome)
                 .allowsHitTesting(false)
 
             VStack {
@@ -444,7 +444,7 @@ struct CustomPlayerChrome: View {
     }
 
     var subtitleBottomPadding: CGFloat {
-        if chromeVisible {
+        if shouldShowChrome {
             isPhoneLandscapeChrome ? 116 : 168
         } else {
             isPhoneLandscapeChrome ? 42 : 64

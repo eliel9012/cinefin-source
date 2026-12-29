@@ -62,6 +62,16 @@ final class RootNavigationCoordinator {
   @ObservationIgnored private var systemEntryGeneration = 0
   @ObservationIgnored var willNavigateToResolvedSystemEntry: (@MainActor () -> Void)?
 
+  #if DEBUG
+    /// Applies `--ui-testing-destination` for fixture captures; never compiled into Release.
+    func applyDebugDestination() {
+      guard let name = DebugUITestLaunchConfiguration.destinationName,
+        let destination = AppDestination.allCases.first(where: { String(describing: $0) == name })
+      else { return }
+      selection = destination
+    }
+  #endif
+
   func selectionDidChange(to destination: AppDestination) {
     if destination != .search {
       lastNonSearchSelection = destination

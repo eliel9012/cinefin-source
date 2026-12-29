@@ -13,7 +13,7 @@ struct WatchTogetherActivity: GroupActivity, Codable, Sendable {
     var metadata: GroupActivityMetadata {
         var metadata = GroupActivityMetadata()
         metadata.title = payload.displayTitle
-        metadata.subtitle = payload.displaySubtitle.map { "Watch Together · \($0)" }
+        metadata.subtitle = payload.displaySubtitle.map { "\(String(localized: "Watch Together")) · \($0)" }
             ?? String(localized: "Watch Together")
         metadata.type = .watchTogether
         return metadata

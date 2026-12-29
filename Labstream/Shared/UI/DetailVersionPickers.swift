@@ -68,7 +68,7 @@ struct DetailMovieVersionPicker: View {
         }
         if let media = version.media?.first {
             let label = MediaVersionLabel.versionLabel(for: media)
-            if label != "Version" { return label }
+            if label != MediaVersionLabel.fallbackVersionLabel { return label }
         }
         return String(localized: "Version \(index + 1)")
     }

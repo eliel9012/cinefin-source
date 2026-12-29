@@ -7,7 +7,7 @@
 #            Playback Diagnostics: generated here (gradient video, two tone tracks, English
 #            subtitles, three chapters).
 #   Shows/   Reviewer Fixtures, Season 1, one generated episode with the same tracks.
-#   Music/   Cinefin Test Tones, three generated tracks (synthesized chords, project-owned).
+#   Music/   Cinelume Test Tones, three generated tracks (synthesized chords, project-owned).
 # Everything generated is made by ffmpeg from scratch, so it carries no third-party rights.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -100,7 +100,7 @@ make_fixture "$MEDIA/Movies/Playback Diagnostics (2026)/Playback Diagnostics (20
 make_fixture "$MEDIA/Shows/Reviewer Fixtures/Season 01/Reviewer Fixtures S01E01.mp4" "Signal Check"
 
 # Music: three short synthesized tracks with album tags.
-ALBUM="$MEDIA/Music/Cinefin/Test Tones"
+ALBUM="$MEDIA/Music/Cinelume/Test Tones"
 mkdir -p "$ALBUM"
 n=0
 for spec in "Morning Chord:261.63:329.63:392.00" "Open Fifths:220.00:329.63:440.00" "Low Drift:130.81:196.00:261.63"; do
@@ -113,7 +113,7 @@ for spec in "Morning Chord:261.63:329.63:392.00" "Open Fifths:220.00:329.63:440.
     -f lavfi -i "sine=frequency=$c:duration=45" \
     -filter_complex "[0][1][2]amix=inputs=3,afade=t=in:d=3,afade=t=out:st=40:d=5,volume=0.6" \
     -c:a aac -b:a 192k \
-    -metadata title="$name" -metadata artist="Cinefin" -metadata album_artist="Cinefin" \
+    -metadata title="$name" -metadata artist="Cinelume" -metadata album_artist="Cinelume" \
     -metadata album="Test Tones" -metadata track="$n/3" -metadata date=2026 -metadata genre="Ambient" \
     "$out"
   echo "made    $name"

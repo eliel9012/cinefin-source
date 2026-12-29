@@ -44,6 +44,9 @@ struct RootView: View {
         }
       #endif
       .task {
+        #if DEBUG
+          navigation.applyDebugDestination()
+        #endif
         // System entries can arrive while restore/login UI is still mounted. Consume the
         // process-lifetime pending value when this authenticated shell appears.
         if let route = SystemEntryRouter.shared.pending {
@@ -80,6 +83,10 @@ private extension View {
     #if DEBUG
       if DebugUIFixtureCatalog.isBrowseEnabled {
         accessibilityIdentifier("labstream.fixture.browse.root")
+          #if os(iOS)
+            // Store screenshots: no clock/battery chrome, captured at the native size.
+            .statusBarHidden(DebugUITestLaunchConfiguration.hidesStatusBar)
+          #endif
       } else {
         self
       }

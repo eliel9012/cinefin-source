@@ -72,13 +72,13 @@ enum MetadataRepositoryError: Error, LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .noAuthenticatedSession: return "No server selected."
+        case .noAuthenticatedSession: return String(localized: "No server selected.")
         case .backendMismatch:
-            return "The metadata request does not match the authenticated backend."
+            return String(localized: "The metadata request does not match the authenticated backend.")
         case .authorityMismatch:
-            return "The metadata loader does not match the authenticated session."
+            return String(localized: "The metadata loader does not match the authenticated session.")
         case .authorityExpired:
-            return "The authenticated metadata session is no longer current."
+            return String(localized: "The authenticated metadata session is no longer current.")
         }
     }
 }

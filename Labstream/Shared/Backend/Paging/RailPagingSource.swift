@@ -105,5 +105,5 @@ private func mediaBrowserNextUpPage(appModel: AppModel, parentID: String?, start
 
 private enum RailPagingSourceError: LocalizedError {
     case missingSession
-    var errorDescription: String? { "The selected server session is no longer available." }
+    var errorDescription: String? { String(localized: "The selected server session is no longer available.") }
 }

@@ -156,6 +156,14 @@ final class TimelineReporter {
         }
     }
 
+    /// A restart after a reported `.stopped` (failure then Retry, or a quality change on the
+    /// failed screen) starts a new attempt in the same reporter; let it report again.
+    func reopenAfterStop() {
+        sendCoalescer.reopen()
+        lastTimelineState = nil
+        lastReportedSecond = -1
+    }
+
     /// Mark the item watched on PMS, exactly once per session (`didScrobble`).
     func scrobble() {
         guard !didScrobble else { return }

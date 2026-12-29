@@ -53,11 +53,11 @@ struct PlayerTransportStatusContent: Equatable {
             title = ""
             detail = nil
         case .buffering:
-            title = "Buffering…"
-            detail = "You can pause now and let the stream build buffer before playing."
+            title = String(localized: "Buffering…")
+            detail = String(localized: "You can pause now and let the stream build buffer before playing.")
         case .pausedBuffering:
-            title = "Paused — buffering…"
-            detail = "Playback will stay paused once the stream is ready."
+            title = String(localized: "Paused — buffering…")
+            detail = String(localized: "Playback will stay paused once the stream is ready.")
         case .preparingLocal(let isPaused, let hasObservedPlayback):
             title = isPaused ? String(localized: "Paused — preparing…") : String(localized: "Preparing…")
             if hasObservedPlayback {
@@ -70,10 +70,10 @@ struct PlayerTransportStatusContent: Equatable {
                     : String(localized: "Opening the downloaded video on this device.")
             }
         case .reconnecting:
-            title = "Reconnecting…"
+            title = String(localized: "Reconnecting…")
             detail = nil
         case .failed(let message):
-            title = "Playback failed"
+            title = String(localized: "Playback failed")
             detail = message?.isEmpty == false ? message : nil
         }
     }

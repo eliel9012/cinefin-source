@@ -3,7 +3,7 @@
 #
 # macOS has no simulator lane in this repo. This script treats macOS as the host
 # platform, never uses simctl/devicectl, and defaults to a per-worktree dev bundle
-# id so parallel worktrees do not all collide with org.labstream.Labstream state.
+# id so parallel worktrees do not all collide with fun.meulab.cinefin state.
 #
 # Usage:
 #   scripts/deploy-macos-to-host.sh                 # build + stage dev app
@@ -15,14 +15,14 @@
 #   scripts/deploy-macos-to-host.sh --use-production-bundle-id --launch
 #
 # Dev identity controls:
-#   --bundle-id-suffix SUFFIX            use org.labstream.Labstream.dev.SUFFIX
+#   --bundle-id-suffix SUFFIX            use fun.meulab.cinefin.dev.SUFFIX
 #   LABSTREAM_MAC_BUNDLE_ID_SUFFIX=...   env equivalent
-#   --use-production-bundle-id           use org.labstream.Labstream intentionally
+#   --use-production-bundle-id           use fun.meulab.cinefin intentionally
 #                                        (Apple Development signed for canonical Keychain access)
 #
 # Safety:
 #   - The staged app lives under this worktree's build/macos-host/<identity>/.
-#   - This script never deletes /Applications/Labstream.app.
+#   - This script never deletes /Applications/Cinelume.app.
 #   - --reset-container removes ~/Library/Containers/<effective bundle id> only.
 #   - Production container reset requires --allow-production-container-reset too.
 set -euo pipefail
@@ -30,9 +30,9 @@ set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO"
 
-APP_NAME="Labstream"
+APP_NAME="Cinelume"
 SCHEME="LabstreamMac"
-CANONICAL_BUNDLE_ID="org.labstream.Labstream"
+CANONICAL_BUNDLE_ID="fun.meulab.cinefin"
 BUILD=1
 LAUNCH=0
 DELETE=0
@@ -92,9 +92,9 @@ else
 fi
 
 if [ "$USE_PRODUCTION" -eq 1 ]; then
-  DISPLAY_NAME="Labstream"
+  DISPLAY_NAME="Cinelume"
 else
-  DISPLAY_NAME="Labstream Dev — $IDENTITY_SLUG"
+  DISPLAY_NAME="Cinelume Dev — $IDENTITY_SLUG"
 fi
 
 DERIVED_DATA="$REPO/build/DerivedData-macos"

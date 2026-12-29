@@ -10,7 +10,7 @@ enum DolbyVisionGuard {
     static let firstFrameTimeoutSeconds: TimeInterval = 20
 
     static let failureMessage =
-        "This title uses Dolby Vision Profile 5, which this server could not convert."
+        String(localized: "This title uses Dolby Vision Profile 5, which this server could not convert.")
 
     static var experimentalSignallingEnabled: Bool {
         UserDefaults.standard.bool(forKey: PlaybackPreferences.Keys.experimentalDVSignalling)

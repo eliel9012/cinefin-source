@@ -11,4 +11,8 @@ enum NowPlayingArtwork {
         let platformImage = image.platformImage
         return MPMediaItemArtwork(boundsSize: platformImage.size) { _ in platformImage }
     }
+
+    nonisolated static func make(platformImage: PlatformImage) -> MPMediaItemArtwork {
+        MPMediaItemArtwork(boundsSize: platformImage.size) { _ in platformImage }
+    }
 }

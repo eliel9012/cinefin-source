@@ -138,7 +138,7 @@ struct PlaylistDetailView: View {
 
     private func headerCover(fillWidth: Bool) -> some View {
         PosterImage(path: playlist.musicArtPath, width: coverSize, height: coverSize,
-                    cornerRadius: DS.Radius.poster)
+                    cornerRadius: DS.Radius.poster, placeholderSymbol: "music.note")
             .background(DS.posterShadow(RoundedRectangle(cornerRadius: DS.Radius.poster,
                                                          style: .continuous)))
             .frame(maxWidth: fillWidth ? .infinity : nil)
@@ -179,7 +179,7 @@ struct PlaylistDetailView: View {
             ? tracks.compactMap(\.duration).reduce(0, +)
             : playlist.duration
         var parts: [String] = []
-        if let count { parts.append(count == 1 ? "1 track" : "\(count) tracks") }
+        if let count { parts.append(count == 1 ? String(localized: "1 track") : String(localized: "\(count) tracks")) }
         if let totalMs, totalMs > 0 { parts.append(formatPlaylistDuration(milliseconds: totalMs)) }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
@@ -272,7 +272,7 @@ private struct PlaylistTrackRow: View {
     var body: some View {
         HStack(spacing: DS.Space.lg) {
             PosterImage(path: track.musicArtPath, width: 44, height: 44,
-                        cornerRadius: DS.Radius.chip)
+                        cornerRadius: DS.Radius.chip, placeholderSymbol: "music.note")
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(track.title)
@@ -328,5 +328,7 @@ func formatPlaylistDuration(milliseconds: Int) -> String {
     let totalMinutes = max(1, milliseconds / 60_000)
     let hours = totalMinutes / 60
     let minutes = totalMinutes % 60
-    return hours > 0 ? "\(hours) hr \(minutes) min" : "\(minutes) min"
+    return hours > 0
+        ? String(localized: "\(hours) hr \(minutes) min")
+        : String(localized: "\(minutes) min")
 }

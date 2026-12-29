@@ -13,11 +13,18 @@ struct PlatformRootShell: View {
   @State private var macSelectedMusicLibraryID: String?
   @State private var macSearchText = ""
   @State private var macSearchPresented = false
+  /// The user asked for Search with a command. AppKit also focuses the toolbar field on its own
+  /// when a window opens; that alone must not replace the current page with Search.
+  @State private var macSearchRequested = false
   @State private var macConfirmingSignOut = false
   @State private var macConfirmingSignOutAll = false
   @State private var macWasCompactWidth = false
   @State private var macColumnVisibility: NavigationSplitViewVisibility = .all
   @State private var macColumnVisibilityBeforePlayer: NavigationSplitViewVisibility = .all
+
+  #if DEBUG
+    @Environment(\.openSettings) private var openSettings
+  #endif
 
   private var appModel: AppModel { runtime.appModel }
   private var authManager: AuthManager { runtime.authManager }
@@ -66,7 +73,7 @@ struct PlatformRootShell: View {
     .environment(\.macPlayerPresentationStore, macPlayerPresenter)
     .animation(.easeInOut(duration: 0.16), value: macPlayerPresenter.isPresented)
     .onExitCommand {
-      if macSearchPresented {
+      if macShowsSearch || macSearchPresented {
         dismissMacSearch()
       } else {
         macNavigateBack()
@@ -82,6 +89,7 @@ struct PlatformRootShell: View {
     }
     .onChange(of: macSearchPresented) { _, isPresented in
       if !isPresented {
+        macSearchRequested = false
         macSearchText = ""
         navigation.searchPath = NavigationPath()
       }
@@ -113,6 +121,9 @@ struct PlatformRootShell: View {
       if let request = MacMainWindowController.shared.pendingCommands.first {
         handleMacWindowCommand(request)
       }
+      // Give up the toolbar field's automatic focus so shortcuts and arrows reach the page.
+      try? await Task.sleep(for: .milliseconds(300))
+      if macSearchPresented, !macShowsSearch { macSearchPresented = false }
     }
     .onAppear {
       let presenter = macPlayerPresenter
@@ -214,7 +225,7 @@ struct PlatformRootShell: View {
 
   private var macSidebar: some View {
     List(selection: $macSelection) {
-      macSidebarRow(.home, title: "Home", systemImage: "house")
+      macSidebarRow(.home, title: String(localized: "Home"), systemImage: "house")
         .accessibilityIdentifier("performance.mac.sidebar.home")
 
       if !macSidebarModel.catalog.libraries.isEmpty {
@@ -235,14 +246,14 @@ struct PlatformRootShell: View {
 
       Section { macOfflineSidebarRow }
     }
-    .navigationTitle("Labstream")
+    .navigationTitle(Text(verbatim: "Cinelume"))
     .frame(minWidth: 220)
     .navigationSplitViewColumnWidth(min: 200, ideal: 230, max: 280)
   }
 
   @ViewBuilder
   private var macDetail: some View {
-    if macSearchPresented {
+    if macShowsSearch {
       BrowseNavigationStack(
         path: $navigation.searchPath,
         sessionKey: appModel.activeBrowseSessionKey,
@@ -308,7 +319,33 @@ struct PlatformRootShell: View {
       macSelectedMusicLibraryID = catalog.musicLibraries.first?.id
     }
     MacSidebarSelectionStore().save(restored, for: catalog.serverIdentity)
+    #if DEBUG
+      applyDebugDestination(in: catalog)
+    #endif
   }
+
+  #if DEBUG
+    /// Fixture captures only: a store-sized window (1280x800 points) on the requested screen.
+    private func applyDebugDestination(in catalog: MacSidebarCatalog) {
+      guard let name = DebugUITestLaunchConfiguration.destinationName else { return }
+      NSApp.appearance = NSAppearance(named: .darkAqua)
+      if let window = NSApp.windows.first(where: { $0.isVisible && $0.canBecomeMain }) {
+        window.setFrame(NSRect(origin: window.frame.origin, size: NSSize(width: 1_280, height: 800)),
+                        display: true)
+      }
+      switch name {
+      case "libraries":
+        for route in catalog.validRouteIDs {
+          let destination = MacSidebarDestination.make(route: route)
+          if case .library = destination { macSelection = destination; break }
+        }
+      case "music": macSelection = .music(.home)
+      case "offline": macSelection = .offline
+      case "settings": openSettings()
+      default: macSelection = .home
+      }
+    }
+  #endif
 
   private func macSidebarSelectionChanged(
     from oldSelection: MacSidebarDestination,
@@ -336,7 +373,14 @@ struct PlatformRootShell: View {
     MacSidebarSelectionStore().save(route, for: macSidebarModel.catalog.serverIdentity)
   }
 
+  private var macShowsSearch: Bool {
+    macSearchPresented
+      && (macSearchRequested || !navigation.searchPath.isEmpty
+        || !macSearchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+  }
+
   private func dismissMacSearch() {
+    macSearchRequested = false
     macSearchPresented = false
     macSearchText = ""
     navigation.searchPath = NavigationPath()
@@ -344,7 +388,7 @@ struct PlatformRootShell: View {
 
   private var canMacNavigateBack: Bool {
     guard !macPlayerPresenter.isPresented else { return false }
-    guard !macSearchPresented else { return true }
+    guard !macShowsSearch else { return true }
     switch macSelection {
     case .home:
       return !navigation.homePath.isEmpty
@@ -358,7 +402,7 @@ struct PlatformRootShell: View {
   }
 
   private func macNavigateBack() {
-    if macSearchPresented {
+    if macShowsSearch {
       dismissMacSearch()
       return
     }
@@ -399,7 +443,9 @@ struct PlatformRootShell: View {
       case .playlists: "music.note.list"
       }
     return macSidebarRow(
-      .music(pivot), title: pivot == .home ? "Music Home" : pivot.rawValue,
+      .music(pivot), title: pivot == .home
+        ? String(localized: "Music Home")
+        : String(localized: String.LocalizationValue(pivot.rawValue)),
       systemImage: symbol)
   }
 
@@ -424,18 +470,18 @@ struct PlatformRootShell: View {
   private var macSignOutConfirmationMessage: String {
     switch appModel.activeBackend {
     case .plex:
-      "Signing back in requires authorizing this device with plex.tv again."
+      String(localized: "Signing back in requires authorizing this device with plex.tv again.")
     case .jellyfin:
-      "Signing back in requires connecting to your Jellyfin server again."
+      String(localized: "Signing back in requires connecting to your Jellyfin server again.")
     case .emby:
-      "Signing back in requires connecting to your Emby server again."
+      String(localized: "Signing back in requires connecting to your Emby server again.")
     }
   }
 
   private var macSignOutAllConfirmationMessage: String {
     let affected = MediaBackendSignOutAllPresentation.affectedBackendsDescription(
       authManager.savedAuthenticatedBackends)
-    return "This signs out of \(affected). Downloaded media will remain on this device and can be used again after signing back in."
+    return String(localized: "This signs out of \(affected). Downloaded media will remain on this device and can be used again after signing back in.")
   }
 
   private func handleMacSignOutAllConfirmation(
@@ -490,7 +536,7 @@ struct PlatformRootShell: View {
           allowedLibraryIDs: Set(macSidebarModel.catalog.musicLibraries.map(\.id)),
           catalogRepository: runtime.libraryCatalogRepository
         )
-        .navigationTitle(pivot == .home ? "Music" : pivot.rawValue)
+        .navigationTitle(LocalizedStringKey(pivot == .home ? "Music" : pivot.rawValue))
       }
     case .offline:
       NavigationStack {
@@ -502,6 +548,7 @@ struct PlatformRootShell: View {
 
   private func focusSearch(revealsSearchRoot: Bool = true) {
     guard !macPlayerPresenter.isPresented else { return }
+    macSearchRequested = true
     macSearchPresented = true
     if revealsSearchRoot {
       navigation.focusSearchFromCommand(selectsSearch: false)

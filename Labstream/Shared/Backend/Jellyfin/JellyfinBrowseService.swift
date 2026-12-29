@@ -13,9 +13,9 @@ struct JellyfinBrowseService: MediaBrowserBrowseFacade, Sendable {
 
         var errorDescription: String? {
             switch self {
-            case .notAuthenticated: return "No active Jellyfin session."
-            case .noPlayableItem: return "Jellyfin did not return a playable item."
-            case .http(let status): return "Jellyfin server error (HTTP \(status))."
+            case .notAuthenticated: return String(localized: "No active Jellyfin session.")
+            case .noPlayableItem: return String(localized: "Jellyfin did not return a playable item.")
+            case .http(let status): return String(localized: "Jellyfin server error (HTTP \(status)).")
             }
         }
     }

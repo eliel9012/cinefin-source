@@ -130,7 +130,7 @@ final class AuthManager {
     func selectBackend(_ backend: MediaBackendKind) -> Bool {
         cancelPendingLogin()
         guard keychain.saveSelectedBackend(backend) else {
-            state = .failed("Couldn’t securely save the selected backend.")
+            state = .failed(String(localized: "Couldn’t securely save the selected backend."))
             return false
         }
         appModel.activeBackend = backend
@@ -151,7 +151,7 @@ final class AuthManager {
 
         cancelPendingLogin()
         guard keychain.saveSelectedBackend(backend) else {
-            state = .failed("Couldn’t securely save the selected backend.")
+            state = .failed(String(localized: "Couldn’t securely save the selected backend."))
             return
         }
         appModel.activeBackend = backend
@@ -337,7 +337,7 @@ final class AuthManager {
                 var fields = restoreFields
                 fields.merge(authErrorFields(error)) { _, new in new }
                 recordAuthDiagnostic("auth.plex.restore.discovery_failed", fields: fields)
-                if updateState { state = .failed("Signed in, but server discovery failed.") }
+                if updateState { state = .failed(String(localized: "Signed in, but server discovery failed.")) }
                 return outcome
             }
             // Only wipe the Plex lane when it is the ACTIVE, user-facing backend. On the inactive
@@ -400,6 +400,8 @@ final class AuthManager {
                   updateState ? "true" : "false")
             onBackendWillSignOut?(.jellyfin)
             signOutJellyfin()
+            // A revoked session must not leave this user's titles in system search.
+            SpotlightIndexer.deleteAll()
             if updateState { state = .idle }
             return .invalidCredential
         } catch JellyfinAuthError.identityMismatch {
@@ -412,7 +414,7 @@ final class AuthManager {
             NSLog("[#93] restoreJellyfinSession preserving creds: probe user id mismatch (updateState=%@)",
                   updateState ? "true" : "false")
             clearRuntimeState(for: .jellyfin)
-            if updateState { state = .failed("Signed in, but the Jellyfin session could not be confirmed.") }
+            if updateState { state = .failed(String(localized: "Signed in, but the Jellyfin session could not be confirmed.")) }
             return .unconfirmedCredential
         } catch {
             guard isCurrentAuthAttempt(attemptID) else { return nil }
@@ -421,7 +423,7 @@ final class AuthManager {
             // ContentView/download/browse paths can act on a half-restored Jellyfin lane while the
             // user is trying to re-authenticate on a flaky network.
             clearRuntimeState(for: .jellyfin)
-            if updateState { state = .failed("Signed in, but the Jellyfin server could not be reached.") }
+            if updateState { state = .failed(String(localized: "Signed in, but the Jellyfin server could not be reached.")) }
             var status: Int?
             if case JellyfinAuthError.http(let code) = error { status = code }
             return .preservedFailure(httpStatus: status)
@@ -527,6 +529,7 @@ final class AuthManager {
             // Invalid/expired creds — drop the saved session and require re-login.
             onBackendWillSignOut?(.emby)
             signOutEmby()
+            SpotlightIndexer.deleteAll()
             if updateState { state = .idle }
             recordAuthDiagnostic("auth.emby.restore.unauthorized", fields: restoreFields)
             return .invalidCredential
@@ -536,7 +539,7 @@ final class AuthManager {
             // later launch with connectivity restores cleanly, but clear the runtime lane so
             // `isBrowseReady`/`backendSession(for:)` do not expose an unproven Emby session.
             clearRuntimeState(for: .emby)
-            if updateState { state = .failed("Signed in, but the Emby server could not be reached.") }
+            if updateState { state = .failed(String(localized: "Signed in, but the Emby server could not be reached.")) }
             var fields = restoreFields
             var httpStatus: Int?
             if case EmbyAuthError.http(let status) = error {
@@ -636,7 +639,7 @@ final class AuthManager {
               isCurrentAuthAttempt(attemptID) else { return }
         authorizationPolling.finish(ownerID: attemptID)
         finishAuthAttempt(attemptID)
-        state = .failed("Authorization timed out.")
+        state = .failed(String(localized: "Authorization timed out."))
     }
 
     /// Persist the token, update the model, and discover servers.
@@ -648,7 +651,7 @@ final class AuthManager {
         guard keychain.saveToken(token) else {
             authorizationPolling.finish(ownerID: attemptID)
             finishAuthAttempt(attemptID)
-            state = .failed("Couldn’t securely save the Plex session.")
+            state = .failed(String(localized: "Couldn’t securely save the Plex session."))
             return
         }
         appModel.token = token
@@ -667,7 +670,7 @@ final class AuthManager {
             guard isCurrentAuthAttempt(attemptID) else { return }
             authorizationPolling.finish(ownerID: attemptID)
             finishAuthAttempt(attemptID)
-            state = .failed("Signed in, but server discovery failed.")
+            state = .failed(String(localized: "Signed in, but server discovery failed."))
         }
     }
 
@@ -675,14 +678,13 @@ final class AuthManager {
     /// than the password (for example a disabled or locked-out user, or one not allowed remote
     /// access). A 401 keeps the "invalid username or password" message.
     static func forbiddenSignInMessage(backendName: String) -> String {
-        "This \(backendName) account isn’t allowed to sign in. Ask the server owner to check that "
-            + "it’s enabled and allows remote access."
+        String(localized: "This \(backendName) account isn’t allowed to sign in. Ask the server owner to check that it’s enabled and allows remote access.")
     }
 
     func loginToJellyfin(server: URL, username: String, password: String) async {
         cancelPendingLogin()
         guard keychain.saveSelectedBackend(.jellyfin) else {
-            state = .failed("Couldn’t securely save the selected backend.")
+            state = .failed(String(localized: "Couldn’t securely save the selected backend."))
             return
         }
         let attemptID = beginAuthAttempt(.jellyfinCredentials)
@@ -718,7 +720,7 @@ final class AuthManager {
         } catch JellyfinAuthError.unauthorized {
             guard isCurrentAuthAttempt(attemptID) else { return }
             finishAuthAttempt(attemptID)
-            state = .failed("Invalid Jellyfin username or password.")
+            state = .failed(String(localized: "Invalid Jellyfin username or password."))
         } catch JellyfinAuthError.forbidden {
             guard isCurrentAuthAttempt(attemptID) else { return }
             finishAuthAttempt(attemptID)
@@ -726,26 +728,26 @@ final class AuthManager {
         } catch JellyfinAuthError.http(let status) {
             guard isCurrentAuthAttempt(attemptID) else { return }
             finishAuthAttempt(attemptID)
-            state = .failed("Jellyfin sign-in failed (HTTP \(status)).")
+            state = .failed(String(localized: "Jellyfin sign-in failed (HTTP \(status))."))
         } catch JellyfinAuthError.missingCredentials {
             guard isCurrentAuthAttempt(attemptID) else { return }
             finishAuthAttempt(attemptID)
-            state = .failed("Jellyfin did not return a usable session.")
+            state = .failed(String(localized: "Jellyfin did not return a usable session."))
         } catch JellyfinAuthError.secureStorageFailed {
             guard isCurrentAuthAttempt(attemptID) else { return }
             finishAuthAttempt(attemptID)
-            state = .failed("Couldn’t securely save the Jellyfin session.")
+            state = .failed(String(localized: "Couldn’t securely save the Jellyfin session."))
         } catch {
             guard isCurrentAuthAttempt(attemptID) else { return }
             finishAuthAttempt(attemptID)
-            state = .failed("Couldn’t reach Jellyfin server.")
+            state = .failed(String(localized: "Couldn’t reach Jellyfin server."))
         }
     }
 
     func startJellyfinQuickConnect(server: URL) async {
         cancelPendingLogin()
         guard keychain.saveSelectedBackend(.jellyfin) else {
-            state = .failed("Couldn’t securely save the selected backend.")
+            state = .failed(String(localized: "Couldn’t securely save the selected backend."))
             return
         }
         let attemptID = beginAuthAttempt(.jellyfinQuickConnect)
@@ -757,7 +759,7 @@ final class AuthManager {
             if let enabled = try await jellyfinQuickConnectEnabled(server: server), enabled == false {
                 guard isCurrentAuthAttempt(attemptID) else { return }
                 finishAuthAttempt(attemptID)
-                state = .failed("Jellyfin Quick Connect is disabled on this server. Use username and password instead.")
+                state = .failed(String(localized: "Jellyfin Quick Connect is disabled on this server. Use username and password instead."))
                 return
             }
             guard isCurrentAuthAttempt(attemptID) else { return }
@@ -781,23 +783,23 @@ final class AuthManager {
         } catch JellyfinAuthError.quickConnectDisabled {
             guard isCurrentAuthAttempt(attemptID) else { return }
             finishAuthAttempt(attemptID)
-            state = .failed("Jellyfin Quick Connect is disabled on this server. Use username and password instead.")
+            state = .failed(String(localized: "Jellyfin Quick Connect is disabled on this server. Use username and password instead."))
         } catch JellyfinAuthError.unauthorized {
             guard isCurrentAuthAttempt(attemptID) else { return }
             finishAuthAttempt(attemptID)
-            state = .failed("Jellyfin Quick Connect is disabled on this server. Use username and password instead.")
+            state = .failed(String(localized: "Jellyfin Quick Connect is disabled on this server. Use username and password instead."))
         } catch JellyfinAuthError.http(let status) {
             guard isCurrentAuthAttempt(attemptID) else { return }
             finishAuthAttempt(attemptID)
-            state = .failed("Jellyfin Quick Connect failed (HTTP \(status)).")
+            state = .failed(String(localized: "Jellyfin Quick Connect failed (HTTP \(status))."))
         } catch JellyfinAuthError.missingCredentials {
             guard isCurrentAuthAttempt(attemptID) else { return }
             finishAuthAttempt(attemptID)
-            state = .failed("Jellyfin did not return a Quick Connect code. Use username and password instead.")
+            state = .failed(String(localized: "Jellyfin did not return a Quick Connect code. Use username and password instead."))
         } catch {
             guard isCurrentAuthAttempt(attemptID) else { return }
             finishAuthAttempt(attemptID)
-            state = .failed("Couldn’t reach Jellyfin server.")
+            state = .failed(String(localized: "Couldn’t reach Jellyfin server."))
         }
     }
 
@@ -834,29 +836,29 @@ final class AuthManager {
                     guard isCurrentAuthAttempt(attemptID) else { return }
                     finishAuthAttempt(attemptID)
                     authorizationPolling.finish(ownerID: attemptID)
-                    state = .failed("Jellyfin Quick Connect sign-in failed (HTTP \(status)). Use username and password instead.")
+                    state = .failed(String(localized: "Jellyfin Quick Connect sign-in failed (HTTP \(status)). Use username and password instead."))
                 } catch JellyfinAuthError.missingCredentials {
                     guard isCurrentAuthAttempt(attemptID) else { return }
                     finishAuthAttempt(attemptID)
                     authorizationPolling.finish(ownerID: attemptID)
-                    state = .failed("Jellyfin did not return a usable session. Use username and password instead.")
+                    state = .failed(String(localized: "Jellyfin did not return a usable session. Use username and password instead."))
                 } catch JellyfinAuthError.secureStorageFailed {
                     guard isCurrentAuthAttempt(attemptID) else { return }
                     finishAuthAttempt(attemptID)
                     authorizationPolling.finish(ownerID: attemptID)
-                    state = .failed("Couldn’t securely save the Jellyfin session.")
+                    state = .failed(String(localized: "Couldn’t securely save the Jellyfin session."))
                 } catch {
                     guard isCurrentAuthAttempt(attemptID) else { return }
                     finishAuthAttempt(attemptID)
                     authorizationPolling.finish(ownerID: attemptID)
-                    state = .failed("Jellyfin Quick Connect sign-in failed. Use username and password instead.")
+                    state = .failed(String(localized: "Jellyfin Quick Connect sign-in failed. Use username and password instead."))
                 }
                 return
             } catch JellyfinAuthError.http(404) {
                 guard isCurrentAuthAttempt(attemptID) else { return }
                 finishAuthAttempt(attemptID)
                 authorizationPolling.finish(ownerID: attemptID)
-                state = .failed("Jellyfin Quick Connect code expired or was cancelled. Try again or use username and password.")
+                state = .failed(String(localized: "Jellyfin Quick Connect code expired or was cancelled. Try again or use username and password."))
                 return
             } catch {
                 // Transient network/server errors can happen while the user is
@@ -868,7 +870,7 @@ final class AuthManager {
         guard isCurrentAuthAttempt(attemptID) else { return }
         finishAuthAttempt(attemptID)
         authorizationPolling.finish(ownerID: attemptID)
-        state = .failed("Jellyfin Quick Connect timed out. Try again or use username and password.")
+        state = .failed(String(localized: "Jellyfin Quick Connect timed out. Try again or use username and password."))
     }
 
     private func finishJellyfinQuickConnect(server: URL, secret: String, attemptID: UUID) async throws {
@@ -908,7 +910,7 @@ final class AuthManager {
     func loginToEmby(server: URL, username: String, password: String) async {
         cancelPendingLogin()
         guard keychain.saveSelectedBackend(.emby) else {
-            state = .failed("Couldn’t securely save the selected backend.")
+            state = .failed(String(localized: "Couldn’t securely save the selected backend."))
             return
         }
         let attemptID = beginAuthAttempt(.embyCredentials)
@@ -945,7 +947,7 @@ final class AuthManager {
             guard isCurrentAuthAttempt(attemptID) else { return }
             finishAuthAttempt(attemptID)
             recordAuthDiagnostic("auth.emby.login.unauthorized")
-            state = .failed("Invalid Emby username or password.")
+            state = .failed(String(localized: "Invalid Emby username or password."))
         } catch EmbyAuthError.forbidden {
             guard isCurrentAuthAttempt(attemptID) else { return }
             finishAuthAttempt(attemptID)
@@ -955,22 +957,22 @@ final class AuthManager {
             guard isCurrentAuthAttempt(attemptID) else { return }
             finishAuthAttempt(attemptID)
             recordAuthDiagnostic("auth.emby.login.http", fields: ["status": .int(status)])
-            state = .failed("Emby sign-in failed (HTTP \(status)).")
+            state = .failed(String(localized: "Emby sign-in failed (HTTP \(status))."))
         } catch EmbyAuthError.missingCredentials {
             guard isCurrentAuthAttempt(attemptID) else { return }
             finishAuthAttempt(attemptID)
             recordAuthDiagnostic("auth.emby.login.failed", fields: ["reason": .string("missing_credentials")])
-            state = .failed("Emby did not return a usable session.")
+            state = .failed(String(localized: "Emby did not return a usable session."))
         } catch EmbyAuthError.secureStorageFailed {
             guard isCurrentAuthAttempt(attemptID) else { return }
             finishAuthAttempt(attemptID)
             recordAuthDiagnostic("auth.emby.login.failed", fields: ["reason": .string("secure_storage")])
-            state = .failed("Couldn’t securely save the Emby session.")
+            state = .failed(String(localized: "Couldn’t securely save the Emby session."))
         } catch {
             guard isCurrentAuthAttempt(attemptID) else { return }
             finishAuthAttempt(attemptID)
             recordAuthDiagnostic("auth.emby.login.transport", fields: authErrorFields(error))
-            state = .failed("Couldn’t reach Emby server.")
+            state = .failed(String(localized: "Couldn’t reach Emby server."))
         }
     }
 
@@ -1006,7 +1008,7 @@ final class AuthManager {
     func startEmbyConnect() async {
         cancelPendingLogin()
         guard keychain.saveSelectedBackend(.emby) else {
-            state = .failed("Couldn’t securely save the selected backend.")
+            state = .failed(String(localized: "Couldn’t securely save the selected backend."))
             return
         }
         let attemptID = beginAuthAttempt(.embyConnect)
@@ -1026,17 +1028,17 @@ final class AuthManager {
             guard isCurrentAuthAttempt(attemptID) else { return }
             finishAuthAttempt(attemptID)
             recordAuthDiagnostic("auth.emby_connect.start_http", fields: ["status": .int(status)])
-            state = .failed("Emby Connect sign-in failed (HTTP \(status)).")
+            state = .failed(String(localized: "Emby Connect sign-in failed (HTTP \(status))."))
         } catch EmbyAuthError.missingCredentials {
             guard isCurrentAuthAttempt(attemptID) else { return }
             finishAuthAttempt(attemptID)
             recordAuthDiagnostic("auth.emby_connect.start_failed", fields: ["reason": .string("missing_pin")])
-            state = .failed("Emby Connect did not return a code. Use a server URL instead.")
+            state = .failed(String(localized: "Emby Connect did not return a code. Use a server URL instead."))
         } catch {
             guard isCurrentAuthAttempt(attemptID) else { return }
             finishAuthAttempt(attemptID)
             recordAuthDiagnostic("auth.emby_connect.start_transport", fields: authErrorFields(error))
-            state = .failed("Couldn’t reach Emby Connect.")
+            state = .failed(String(localized: "Couldn’t reach Emby Connect."))
         }
     }
 

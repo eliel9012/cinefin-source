@@ -64,7 +64,7 @@ enum LibraryPagingError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .missingPlexServer:
-            return "No server selected."
+            return String(localized: "No server selected.")
         }
     }
 

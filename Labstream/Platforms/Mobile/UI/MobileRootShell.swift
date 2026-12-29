@@ -72,6 +72,14 @@ struct PlatformRootShell: View {
         navigation.requestSearchFocus(selectsSearch: false)
       }
     }
+    #if DEBUG
+      .task {
+        if usesCompactTabSet, DebugUITestLaunchConfiguration.destinationName == "settings" {
+          navigation.selection = .home
+          showsSettingsSheet = true
+        }
+      }
+    #endif
     // A compact-width transition can remove the selected Settings tab. Atomically return to
     // Home and show the compact Settings sheet so selection is never stranded.
     .onChange(of: usesCompactTabSet) { _, isCompact in

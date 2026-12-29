@@ -79,7 +79,7 @@ struct PlaylistRewriter {
                                              injection: MediaSessionDolbyVisionInjection) -> String {
         guard text.contains("#EXT-X-STREAM-INF:") else { return text }
         return text
-            .split(separator: "\n", omittingEmptySubsequences: false)
+            .split(omittingEmptySubsequences: false, whereSeparator: \.isNewline)
             .map { line -> String in
                 var raw = String(line)
                 guard raw.hasPrefix("#EXT-X-STREAM-INF:") else { return raw }
@@ -108,7 +108,7 @@ struct PlaylistRewriter {
 
     private func stripQueryItems(inPlaylist text: String) -> String {
         text
-            .split(separator: "\n", omittingEmptySubsequences: false)
+            .split(omittingEmptySubsequences: false, whereSeparator: \.isNewline)
             .map { line -> String in
                 let raw = String(line)
                 guard !raw.hasPrefix("#"), raw.contains("?") else { return raw }

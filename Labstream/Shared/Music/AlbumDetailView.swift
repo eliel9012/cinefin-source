@@ -151,7 +151,7 @@ struct AlbumDetailView: View {
 
     private func headerCover(centered: Bool) -> some View {
         PosterImage(path: album.thumb, width: coverSize, height: coverSize,
-                    cornerRadius: DS.Radius.poster)
+                    cornerRadius: DS.Radius.poster, placeholderSymbol: "music.note")
             .background(DS.posterShadow(RoundedRectangle(cornerRadius: DS.Radius.poster,
                                                          style: .continuous)))
             .frame(maxWidth: centered ? .infinity : nil)

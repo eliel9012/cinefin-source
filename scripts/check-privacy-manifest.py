@@ -25,7 +25,7 @@ EXPECTED_ACCESSED = {
 }
 FUNCTIONALITY = 'NSPrivacyCollectedDataTypePurposeAppFunctionality'
 PERSONALIZATION = 'NSPrivacyCollectedDataTypePurposeProductPersonalization'
-# Cinefin sends nothing to its developer: sign-in, device and playback identifiers go only to the
+# Cinelume sends nothing to its developer: sign-in, device and playback identifiers go only to the
 # user's own Jellyfin server, and feedback reports leave the device only when the user shares
 # them. The App Store label is "Data Not Collected", so the manifest declares no collected types.
 # Add an entry here (with its purposes) only together with a matching manifest and label change.

@@ -31,27 +31,27 @@ struct PlaybackFailure: LocalizedError, Equatable, Sendable {
         let explanation: String
         switch code {
         case .backendUnsupported:
-            explanation = "The server does not support this playback request. Try another version or contact the server administrator."
+            explanation = String(localized: "The server does not support this playback request. Try another version or contact the server administrator.")
         case .serverHTTP:
             if httpStatus == 401 || httpStatus == 403 {
-                explanation = "The server denied access to this stream. Check your sign-in and library access, then try again."
+                explanation = String(localized: "The server denied access to this stream. Check your sign-in and library access, then try again.")
             } else {
-                explanation = "The server could not deliver this stream. Check the server, then tap Retry."
+                explanation = String(localized: "The server could not deliver this stream. Check the server, then tap Retry.")
             }
         case .mediaDeliveryTimeout:
-            explanation = "Media did not arrive in time. Check the server and network, then tap Retry."
+            explanation = String(localized: "Media did not arrive in time. Check the server and network, then tap Retry.")
         case .safetyBlocked:
-            explanation = "This video cannot be played safely through the server's current playback path. Try another version or contact the server administrator."
+            explanation = String(localized: "This video cannot be played safely through the server's current playback path. Try another version or contact the server administrator.")
         case .consentRequired:
-            explanation = "Original video could not be played. Video transcoding requires your permission."
+            explanation = String(localized: "Original video could not be played. Video transcoding requires your permission.")
         case .connectionUnavailable:
-            explanation = "The server could not be reached. Check the server and network, then tap Retry."
+            explanation = String(localized: "The server could not be reached. Check the server and network, then tap Retry.")
         case .authenticationRequired:
-            explanation = "Sign in to the server before trying playback again."
+            explanation = String(localized: "Sign in to the server before trying playback again.")
         case .priorSessionStopUnconfirmed:
-            explanation = "The previous Emby stream could not be confirmed stopped. Check the server, then tap Retry."
+            explanation = String(localized: "The previous Emby stream could not be confirmed stopped. Check the server, then tap Retry.")
         case .unknown:
-            explanation = "Playback failed for an unknown reason. Tap Retry; if it fails again, share this error code and app diagnostics."
+            explanation = String(localized: "Playback failed for an unknown reason. Tap Retry; if it fails again, share this error code and app diagnostics.")
         }
         let status = httpStatus.map { " · HTTP \($0)" } ?? ""
         return "\(explanation) [\(code.rawValue)\(status)]"

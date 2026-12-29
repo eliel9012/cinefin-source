@@ -1116,13 +1116,13 @@ public extension Stream {
         case .audio:
             switch audioRole {
             case .main: return nil
-            case .commentary: return "Commentary"
-            case .audioDescription: return "Audio Description"
+            case .commentary: return String(localized: "Commentary")
+            case .audioDescription: return String(localized: "Audio Description")
             }
         case .subtitle:
             switch subtitleRole {
-            case .full: return "Full"
-            case .forced: return "Forced"
+            case .full: return String(localized: "Full")
+            case .forced: return String(localized: "Forced")
             case .hearingImpaired: return "SDH/CC"
             }
         default: return nil
@@ -1134,14 +1134,14 @@ public extension Stream {
         let qualifier: String? = switch kind {
         case .audio:
             switch audioRole {
-            case .main: "Main"
-            case .commentary: "Commentary"
-            case .audioDescription: "Audio Description"
+            case .main: String(localized: "Main")
+            case .commentary: String(localized: "Commentary")
+            case .audioDescription: String(localized: "Audio Description")
             }
         case .subtitle:
             switch subtitleRole {
-            case .full: "Full"
-            case .forced: "Forced"
+            case .full: String(localized: "Full")
+            case .forced: String(localized: "Forced")
             case .hearingImpaired: "SDH/CC"
             }
         default: nil
@@ -1174,7 +1174,7 @@ public extension Stream {
                 ?? (codec.map(knownTextCodecs.contains) == true ? true
                     : codec.map(knownImageCodecs.contains) == true ? false : nil)
             if let isText {
-                let format = isText ? "Text" : "Image"
+                let format = isText ? String(localized: "Text") : String(localized: "Image")
                 if !label.lowercased().contains(format.lowercased()) {
                     label += " (\(format))"
                 }
