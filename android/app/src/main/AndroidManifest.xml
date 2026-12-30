@@ -61,5 +61,11 @@
             android:excludeFromRecents="true"
             android:exported="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- Brought in by the Android XR libraries. The app does not use ARCore, and Google Play
+             refuses a bundle that has this tag without an ARCore dependency type. -->
+        <meta-data
+            android:name="com.google.ar.core.min_apk_version"
+            tools:node="remove" />
     </application>
 </manifest>
