@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_cancel_download">Annuler le téléchargement</string>
+    <string name="offline_channel">Téléchargements</string>
+    <string name="offline_delete">Supprimer</string>
+    <string name="offline_delete_body">Les fichiers seront supprimés de cet appareil. Ils restent sur le serveur.</string>
+    <plurals name="offline_delete_title">
+        <item quantity="one">Supprimer %1$d téléchargement ?</item>
+        <item quantity="other">Supprimer %1$d téléchargements ?</item>
+    </plurals>
+    <string name="offline_downloading">Téléchargement · %1$s</string>
+    <string name="offline_empty">Téléchargez un film, un épisode ou un album pour regarder et écouter hors ligne.</string>
+    <string name="offline_failed">Échec du téléchargement</string>
+    <string name="offline_failed_network">La connexion a échoué à plusieurs reprises</string>
+    <string name="offline_failed_not_allowed">Le serveur n’autorise pas ce téléchargement</string>
+    <string name="offline_failed_not_found">Cet élément n’est plus sur le serveur</string>
+    <string name="offline_failed_server">Le serveur n’a pas pu fournir le fichier</string>
+    <string name="offline_failed_space">Espace libre insuffisant sur cet appareil</string>
+    <string name="offline_in_progress">En cours</string>
+    <string name="offline_missing">Le fichier téléchargé est introuvable</string>
+    <string name="offline_movies">Films</string>
+    <string name="offline_notification_title">Téléchargement en cours</string>
+    <string name="offline_progress">%1$s sur %2$s</string>
+    <string name="offline_select">Sélectionner</string>
+    <plurals name="offline_selected">
+        <item quantity="one">%1$d sélectionné</item>
+        <item quantity="other">%1$d sélectionnés</item>
+    </plurals>
+    <string name="offline_series">Séries</string>
+    <string name="offline_storage">%1$s utilisés · %2$s libres</string>
+    <string name="offline_waiting">En attente de téléchargement</string>
+</resources>

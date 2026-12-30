@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_change_server">Trocar de servidor</string>
+    <string name="login_cleartext_accept">Entendo o risco</string>
+    <string name="login_cleartext_body">Este servidor usa http. Qualquer pessoa na rede pode ler sua senha. Continue só em uma rede confiável ou use um endereço https.</string>
+    <string name="login_cleartext_note">Esta conexão não é criptografada (http).</string>
+    <string name="login_cleartext_send">Enviar senha</string>
+    <string name="login_cleartext_title">Enviar sua senha sem criptografia?</string>
+    <string name="login_code_label">Código do Quick Connect: %1$s</string>
+    <string name="login_connect">Conectar</string>
+    <string name="login_connecting">Conectando…</string>
+    <string name="login_error_address">Digite um endereço de servidor válido.</string>
+    <string name="login_error_not_jellyfin">Algo respondeu nesse endereço, mas não é um servidor Jellyfin.</string>
+    <string name="login_error_password">Usuário ou senha do Jellyfin inválidos.</string>
+    <string name="login_error_quick_expired">O código do Quick Connect expirou. Gere um novo.</string>
+    <string name="login_expired">Sua sessão expirou. Entre de novo.</string>
+    <string name="login_hide_password">Ocultar senha</string>
+    <string name="login_intro">O Cinelume reproduz os filmes, séries e músicas do seu próprio servidor Jellyfin.</string>
+    <string name="login_no_account">Você não precisa de uma conta com a gente. Precisa do seu próprio servidor Jellyfin.</string>
+    <string name="login_password">Senha</string>
+    <string name="login_quick_connect">Usar Quick Connect</string>
+    <string name="login_quick_instructions">Em um aparelho em que você já entrou, abra o Jellyfin, vá em Quick Connect e digite este código.</string>
+    <string name="login_quick_waiting">Aguardando aprovação…</string>
+    <string name="login_server_address">Endereço do servidor</string>
+    <string name="login_server_hint">Por exemplo, 192.168.1.10:8096 ou jellyfin.example.com</string>
+    <string name="login_show_password">Mostrar senha</string>
+    <string name="login_sign_in">Entrar</string>
+    <string name="login_signing_in">Entrando…</string>
+    <string name="login_username">Usuário</string>
+</resources>

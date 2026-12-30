@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_change_server">Changer de serveur</string>
+    <string name="login_cleartext_accept">Je comprends le risque</string>
+    <string name="login_cleartext_body">Ce serveur utilise http. Toute personne sur le réseau pourrait lire votre mot de passe. Continuez uniquement sur un réseau de confiance, ou utilisez une adresse https.</string>
+    <string name="login_cleartext_note">Cette connexion n’est pas chiffrée (http).</string>
+    <string name="login_cleartext_send">Envoyer le mot de passe</string>
+    <string name="login_cleartext_title">Envoyer votre mot de passe sans chiffrement ?</string>
+    <string name="login_code_label">Code Quick Connect : %1$s</string>
+    <string name="login_connect">Se connecter</string>
+    <string name="login_connecting">Connexion…</string>
+    <string name="login_error_address">Saisissez une adresse de serveur valide.</string>
+    <string name="login_error_not_jellyfin">Quelque chose répond à cette adresse, mais ce n’est pas un serveur Jellyfin.</string>
+    <string name="login_error_password">Nom d’utilisateur ou mot de passe Jellyfin incorrect.</string>
+    <string name="login_error_quick_expired">Le code Quick Connect a expiré. Demandez-en un nouveau.</string>
+    <string name="login_expired">Votre session a expiré. Veuillez vous reconnecter.</string>
+    <string name="login_hide_password">Masquer le mot de passe</string>
+    <string name="login_intro">Cinelume lit les films, séries et musiques de votre propre serveur Jellyfin.</string>
+    <string name="login_no_account">Aucun compte chez nous n’est nécessaire. Il vous faut votre propre serveur Jellyfin.</string>
+    <string name="login_password">Mot de passe</string>
+    <string name="login_quick_connect">Utiliser Quick Connect</string>
+    <string name="login_quick_instructions">Sur un appareil déjà connecté, ouvrez Jellyfin, allez dans Quick Connect et saisissez ce code.</string>
+    <string name="login_quick_waiting">En attente d’approbation…</string>
+    <string name="login_server_address">Adresse du serveur</string>
+    <string name="login_server_hint">Par exemple 192.168.1.10:8096 ou jellyfin.example.com</string>
+    <string name="login_show_password">Afficher le mot de passe</string>
+    <string name="login_sign_in">Se connecter</string>
+    <string name="login_signing_in">Connexion…</string>
+    <string name="login_username">Nom d’utilisateur</string>
+</resources>

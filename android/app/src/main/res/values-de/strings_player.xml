@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_audio">Audio</string>
+    <string name="player_brightness">Helligkeit %1$d %%</string>
+    <string name="player_cant_play">Wiedergabe nicht möglich</string>
+    <string name="player_chapter_number">Kapitel %1$d</string>
+    <string name="player_chapters">Kapitel</string>
+    <string name="player_fill">Bildschirmfüllend zoomen</string>
+    <string name="player_fit">An Bildschirm anpassen</string>
+    <string name="player_mbps">%1$s Mbit/s</string>
+    <string name="player_normal_speed">Normal (1×)</string>
+    <string name="player_off">Aus</string>
+    <string name="player_options">Audio, Untertitel und Qualität</string>
+    <string name="player_original_quality">Originalqualität</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_pip">Bild-in-Bild</string>
+    <string name="player_play_now">Jetzt abspielen</string>
+    <string name="player_position">Wiedergabeposition</string>
+    <string name="player_quality">Qualität</string>
+    <string name="player_seek_back">%1$d Sekunden zurück</string>
+    <string name="player_seek_forward">%1$d Sekunden vor</string>
+    <string name="player_show_controls">Wiedergabesteuerung anzeigen</string>
+    <string name="player_skip_credits">Abspann überspringen</string>
+    <string name="player_skip_intro">Intro überspringen</string>
+    <string name="player_skip_recap">Rückblick überspringen</string>
+    <string name="player_speed">Geschwindigkeit</string>
+    <string name="player_starts_in">Beginnt in %1$d s</string>
+    <string name="player_subtitles">Untertitel</string>
+    <string name="player_time_of">%1$s von %2$s</string>
+    <string name="player_track_number">Spur %1$d</string>
+    <string name="player_up_next">Als Nächstes</string>
+    <string name="player_volume">Lautstärke %1$d %%</string>
+</resources>

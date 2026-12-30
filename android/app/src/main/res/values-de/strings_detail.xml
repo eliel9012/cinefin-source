@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detail_action_failed">Das hat nicht geklappt. Versuche es erneut.</string>
+    <string name="detail_cancel_download">Download abbrechen</string>
+    <string name="detail_cast">Besetzung</string>
+    <string name="detail_chapters">Kapitel</string>
+    <string name="detail_delete">Löschen</string>
+    <string name="detail_delete_download">Download löschen</string>
+    <string name="detail_delete_download_body">Die Datei wird von diesem Gerät entfernt. Du kannst sie später erneut laden.</string>
+    <string name="detail_delete_download_title">Download löschen?</string>
+    <string name="detail_director">Regie</string>
+    <string name="detail_download">Laden</string>
+    <string name="detail_download_queued">Download wartet</string>
+    <string name="detail_download_retry">Download fehlgeschlagen. Erneut versuchen</string>
+    <string name="detail_download_running">Wird geladen %1$d%%</string>
+    <string name="detail_download_season">Staffel laden</string>
+    <string name="detail_downloaded">Geladen</string>
+    <string name="detail_downloading">Wird geladen …</string>
+    <string name="detail_episodes">Folgen</string>
+    <string name="detail_favorite_add">Zu Favoriten hinzufügen</string>
+    <string name="detail_favorite_remove">Aus Favoriten entfernen</string>
+    <string name="detail_mark_unwatched">Als ungesehen markieren</string>
+    <string name="detail_mark_watched">Als gesehen markieren</string>
+    <string name="detail_no_episodes">Keine Folgen</string>
+    <string name="detail_play_episode">%1$s abspielen</string>
+    <string name="detail_play_from_start">Von vorne abspielen</string>
+    <string name="detail_rating_label">Bewertung %1$s</string>
+    <string name="detail_resume_episode">%1$s fortsetzen</string>
+    <plurals name="detail_resume_left">
+        <item quantity="one">Fortsetzen · noch %1$d Min.</item>
+        <item quantity="other">Fortsetzen · noch %1$d Min.</item>
+    </plurals>
+    <string name="detail_season_all_downloaded">Diese Staffel ist bereits geladen oder in der Warteschlange.</string>
+    <plurals name="detail_season_confirm_body">
+        <item quantity="one">%1$d Folge wird zu deinen Downloads hinzugefügt.</item>
+        <item quantity="other">%1$d Folgen werden zu deinen Downloads hinzugefügt.</item>
+    </plurals>
+    <string name="detail_season_confirm_title">Diese Staffel laden?</string>
+    <string name="detail_season_number">Staffel %1$d</string>
+    <string name="detail_similar">Ähnliche Titel</string>
+    <string name="detail_studio">Studio</string>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detail_action_failed">That didn’t work. Try again.</string>
+    <string name="detail_cancel_download">Cancel Download</string>
+    <string name="detail_cast">Cast</string>
+    <string name="detail_chapters">Chapters</string>
+    <string name="detail_delete">Delete</string>
+    <string name="detail_delete_download">Delete Download</string>
+    <string name="detail_delete_download_body">The file is removed from this device. You can download it again later.</string>
+    <string name="detail_delete_download_title">Delete download?</string>
+    <string name="detail_director">Director</string>
+    <string name="detail_download">Download</string>
+    <string name="detail_download_queued">Waiting to download</string>
+    <string name="detail_download_retry">Download failed. Retry</string>
+    <string name="detail_download_running">Downloading %1$d%%</string>
+    <string name="detail_download_season">Download Season</string>
+    <string name="detail_downloaded">Downloaded</string>
+    <string name="detail_downloading">Downloading…</string>
+    <string name="detail_episodes">Episodes</string>
+    <string name="detail_favorite_add">Add to Favorites</string>
+    <string name="detail_favorite_remove">Remove from Favorites</string>
+    <string name="detail_mark_unwatched">Mark Unwatched</string>
+    <string name="detail_mark_watched">Mark Watched</string>
+    <string name="detail_no_episodes">No episodes</string>
+    <string name="detail_play_episode">Play %1$s</string>
+    <string name="detail_play_from_start">Play from Start</string>
+    <string name="detail_rating_label">Rating %1$s</string>
+    <string name="detail_resume_episode">Resume %1$s</string>
+    <plurals name="detail_resume_left">
+        <item quantity="one">Resume · %1$d min left</item>
+        <item quantity="other">Resume · %1$d min left</item>
+    </plurals>
+    <string name="detail_season_all_downloaded">This season is already downloaded or in the queue.</string>
+    <plurals name="detail_season_confirm_body">
+        <item quantity="one">%1$d episode will be added to your downloads.</item>
+        <item quantity="other">%1$d episodes will be added to your downloads.</item>
+    </plurals>
+    <string name="detail_season_confirm_title">Download this season?</string>
+    <string name="detail_season_number">Season %1$d</string>
+    <string name="detail_similar">More Like This</string>
+    <string name="detail_studio">Studio</string>
+</resources>

@@ -9,4 +9,6 @@ CC BY exige manter o crédito, que também aparece no app, nos ajustes do Cinema
 | Tecido das paredes, assado na sala: `cotton_jersey` | colormass, Rico Cilliers | CC0 | [Poly Haven](https://polyhaven.com/a/cotton_jersey) |
 | Carpete, assado na sala: `dirty_carpet` | Rohit Seervi | CC0 | [Poly Haven](https://polyhaven.com/a/dirty_carpet) |
 
+A versão Android XR (`android/app/src/main/assets/xr/cinema_room.glb`) é a mesma sala, convertida por `android/tools/build_cinema_glb.py`.
+
 Para recriar a sala, baixe esses arquivos e rode `scripts/cinefin-build-room.py`.

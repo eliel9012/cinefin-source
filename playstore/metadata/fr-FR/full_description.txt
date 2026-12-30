@@ -1,0 +1,16 @@
+Cinelume lit les films, séries et musiques de votre serveur Jellyfin, avec une interface pensée pour le téléphone et la tablette.
+
+• Connexion par nom d’utilisateur et mot de passe ou Quick Connect
+• Accueil avec Reprendre, À suivre et ajouts récents
+• Bibliothèques, recherche, saisons et épisodes
+• Lecteur avec sous-titres, pistes audio, chapitres, vitesse et qualité
+• Image dans l’image
+• Musique avec file d’attente, lecture aléatoire, répétition, paroles synchronisées et minuterie de veille
+• Téléchargements à regarder et écouter hors ligne
+• Barre latérale sur tablette
+
+Pas de compte chez le développeur, pas de publicité, pas de suivi. L’app ne communique qu’avec votre serveur.
+
+Cinelume est une app indépendante et non officielle. Elle n’est ni affiliée au projet Jellyfin, ni approuvée ou parrainée par lui. « Jellyfin » est une marque de son propriétaire, citée uniquement pour indiquer la compatibilité. Cinelume n’inclut, ne vend et n’héberge aucun contenu : il vous faut un serveur Jellyfin à vous, ou que vous avez le droit d’utiliser.
+
+Cinelume est un logiciel libre (GPL-3.0), basé sur Labstream. Code source : github.com/eliel9012/cinefin-source

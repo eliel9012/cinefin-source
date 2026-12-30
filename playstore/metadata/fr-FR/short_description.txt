@@ -1,0 +1,1 @@
+Lisez les films, séries et musiques de votre propre serveur Jellyfin.

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">About</string>
+    <string name="settings_account">Account</string>
+    <string name="settings_audio_language">Audio language</string>
+    <string name="settings_auto_intro">Skip intros automatically</string>
+    <string name="settings_auto_next">Play next episode automatically</string>
+    <string name="settings_credits">Based on Labstream by Jonathan Lipworth, GPL-3.0. Cinelume is not affiliated with Labstream or the Jellyfin project.</string>
+    <string name="settings_download_quality">Download quality</string>
+    <string name="settings_download_wifi">Download on Wi-Fi only</string>
+    <string name="settings_downloads">Downloads</string>
+    <string name="settings_language">App language</string>
+    <string name="settings_language_summary">Opens the system language settings</string>
+    <string name="settings_link_failed">No app can open this link.</string>
+    <string name="settings_mbps">%1$s Mbps</string>
+    <string name="settings_no_libraries">This server has no libraries.</string>
+    <string name="settings_notices">Open source notices</string>
+    <string name="settings_original">Original quality</string>
+    <string name="settings_playback">Playback</string>
+    <string name="settings_privacy">Privacy Policy</string>
+    <string name="settings_quality_mobile">Quality on mobile data</string>
+    <string name="settings_quality_wifi">Quality on Wi-Fi</string>
+    <string name="settings_server">Server</string>
+    <string name="settings_server_default">Server default</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_sign_out_body">All downloads on this device will be deleted.</string>
+    <string name="settings_sign_out_title">Sign out?</string>
+    <string name="settings_source">Source Code</string>
+    <string name="settings_subtitle_language">Subtitle language</string>
+    <string name="settings_subtitle_preview">This is how subtitles will look.</string>
+    <string name="settings_subtitle_size">Subtitle size</string>
+    <string name="settings_subtitles_on">Show subtitles</string>
+    <string name="settings_support">Support</string>
+    <string name="settings_user">User</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_visible_libraries">Visible libraries</string>
+    <string name="settings_website">Website</string>
+</resources>

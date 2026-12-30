@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_continue_watching">Reprendre la lecture</string>
+    <string name="home_next_up">À suivre</string>
+    <string name="home_nothing">Rien pour l’instant</string>
+    <string name="home_open_offline">Ouvrir les téléchargements</string>
+    <string name="home_partial">Certaines sections n’ont pas pu être chargées.</string>
+    <string name="home_recently_added">Ajouts récents : %1$s</string>
+</resources>

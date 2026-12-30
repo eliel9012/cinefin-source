@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xr_back_10">10 Sekunden zurück</string>
+    <string name="xr_cinema">Kino</string>
+    <string name="xr_credit">Kinosaal-Modell von Comicaroid, CC BY 4.0</string>
+    <string name="xr_exit_cinema">Kino verlassen</string>
+    <string name="xr_forward_10">10 Sekunden vor</string>
+    <string name="xr_front">Vorne</string>
+    <string name="xr_last_row">Letzte Reihe</string>
+    <string name="xr_middle">Mitte</string>
+    <string name="xr_pause">Pausieren</string>
+    <string name="xr_position">Wiedergabeposition</string>
+    <string name="xr_room_failed">Der Kinosaal konnte nicht geladen werden.</string>
+    <string name="xr_seat">Sitz</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_albums">Alben</string>
+    <string name="search_artists">Künstler</string>
+    <string name="search_clear">Suche löschen</string>
+    <string name="search_clear_recent">Löschen</string>
+    <string name="search_episodes">Folgen</string>
+    <string name="search_hint">Deinen Server durchsuchen</string>
+    <string name="search_movies">Filme</string>
+    <string name="search_none">Keine Ergebnisse für „%1$s“.</string>
+    <string name="search_placeholder">Filme, Serien, Musik …</string>
+    <string name="search_recent">Letzte Suchanfragen</string>
+    <string name="search_series">Serien</string>
+    <string name="search_songs">Titel</string>
+</resources>

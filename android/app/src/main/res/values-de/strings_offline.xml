@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_cancel_download">Download abbrechen</string>
+    <string name="offline_channel">Downloads</string>
+    <string name="offline_delete">Löschen</string>
+    <string name="offline_delete_body">Die Dateien werden von diesem Gerät entfernt. Auf dem Server bleiben sie erhalten.</string>
+    <plurals name="offline_delete_title">
+        <item quantity="one">%1$d Download löschen?</item>
+        <item quantity="other">%1$d Downloads löschen?</item>
+    </plurals>
+    <string name="offline_downloading">Wird geladen · %1$s</string>
+    <string name="offline_empty">Lade einen Film, eine Folge oder ein Album herunter, um offline zu schauen und zu hören.</string>
+    <string name="offline_failed">Download fehlgeschlagen</string>
+    <string name="offline_failed_network">Die Verbindung ist wiederholt abgebrochen</string>
+    <string name="offline_failed_not_allowed">Der Server erlaubt diesen Download nicht</string>
+    <string name="offline_failed_not_found">Dieses Element ist nicht mehr auf dem Server</string>
+    <string name="offline_failed_server">Der Server konnte die Datei nicht liefern</string>
+    <string name="offline_failed_space">Nicht genug freier Speicher auf diesem Gerät</string>
+    <string name="offline_in_progress">In Arbeit</string>
+    <string name="offline_missing">Die heruntergeladene Datei fehlt</string>
+    <string name="offline_movies">Filme</string>
+    <string name="offline_notification_title">Wird heruntergeladen</string>
+    <string name="offline_progress">%1$s von %2$s</string>
+    <string name="offline_select">Auswählen</string>
+    <plurals name="offline_selected">
+        <item quantity="one">%1$d ausgewählt</item>
+        <item quantity="other">%1$d ausgewählt</item>
+    </plurals>
+    <string name="offline_series">Serien</string>
+    <string name="offline_storage">%1$s belegt · %2$s frei</string>
+    <string name="offline_waiting">Wartet auf den Download</string>
+</resources>

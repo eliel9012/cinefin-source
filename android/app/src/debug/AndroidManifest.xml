@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Cinema on a test clip, without signing in. Debug builds only.
+             adb shell am start -n fun.meulab.cinelume.debug/meulab.cinelume.debug.CinemaDebugActivity -->
+        <activity
+            android:name="meulab.cinelume.debug.CinemaDebugActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode"
+            android:exported="true" />
+    </application>
+</manifest>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xr_back_10">Indietro di 10 secondi</string>
+    <string name="xr_cinema">Cinema</string>
+    <string name="xr_credit">Modello della sala di Comicaroid, CC BY 4.0</string>
+    <string name="xr_exit_cinema">Esci da Cinema</string>
+    <string name="xr_forward_10">Avanti di 10 secondi</string>
+    <string name="xr_front">Anteriore</string>
+    <string name="xr_last_row">Ultima fila</string>
+    <string name="xr_middle">Centro</string>
+    <string name="xr_pause">Pausa</string>
+    <string name="xr_position">Posizione di riproduzione</string>
+    <string name="xr_room_failed">Impossibile caricare la sala del cinema.</string>
+    <string name="xr_seat">Posto</string>
+</resources>

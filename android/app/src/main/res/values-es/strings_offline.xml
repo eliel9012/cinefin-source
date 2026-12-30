@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_cancel_download">Cancelar descarga</string>
+    <string name="offline_channel">Descargas</string>
+    <string name="offline_delete">Eliminar</string>
+    <string name="offline_delete_body">Los archivos se eliminarán de este dispositivo. Seguirán en el servidor.</string>
+    <plurals name="offline_delete_title">
+        <item quantity="one">¿Eliminar %1$d descarga?</item>
+        <item quantity="other">¿Eliminar %1$d descargas?</item>
+    </plurals>
+    <string name="offline_downloading">Descargando · %1$s</string>
+    <string name="offline_empty">Descarga una película, un episodio o un álbum para ver y escuchar sin conexión.</string>
+    <string name="offline_failed">Error de descarga</string>
+    <string name="offline_failed_network">La conexión falló repetidamente</string>
+    <string name="offline_failed_not_allowed">El servidor no permite esta descarga</string>
+    <string name="offline_failed_not_found">Este elemento ya no está en el servidor</string>
+    <string name="offline_failed_server">El servidor no pudo entregar el archivo</string>
+    <string name="offline_failed_space">No hay suficiente espacio libre en este dispositivo</string>
+    <string name="offline_in_progress">En curso</string>
+    <string name="offline_missing">Falta el archivo descargado</string>
+    <string name="offline_movies">Películas</string>
+    <string name="offline_notification_title">Descargando</string>
+    <string name="offline_progress">%1$s de %2$s</string>
+    <string name="offline_select">Seleccionar</string>
+    <plurals name="offline_selected">
+        <item quantity="one">%1$d seleccionado</item>
+        <item quantity="other">%1$d seleccionados</item>
+    </plurals>
+    <string name="offline_series">Series</string>
+    <string name="offline_storage">%1$s usados · %2$s libres</string>
+    <string name="offline_waiting">Esperando para descargar</string>
+</resources>

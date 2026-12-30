@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_add_to_queue">Ajouter à la file d’attente</string>
+    <string name="music_albums">Albums</string>
+    <string name="music_all_libraries">Tout</string>
+    <string name="music_artists">Artistes</string>
+    <string name="music_disc">Disque %1$d</string>
+    <string name="music_download">Télécharger</string>
+    <string name="music_download_album">Télécharger l’album</string>
+    <string name="music_downloaded">Téléchargé</string>
+    <string name="music_downloading">Téléchargement</string>
+    <string name="music_empty">Il n’y a encore rien ici.</string>
+    <string name="music_go_to_artist">Aller à l’artiste</string>
+    <string name="music_lyrics">Paroles</string>
+    <string name="music_more">Plus</string>
+    <string name="music_next">Morceau suivant</string>
+    <string name="music_no_library">Ce serveur n’a pas de bibliothèque musicale.</string>
+    <string name="music_no_lyrics">Aucune parole pour ce titre.</string>
+    <string name="music_now_playing">À l’écoute</string>
+    <string name="music_off">Désactivé</string>
+    <string name="music_pause">Pause</string>
+    <string name="music_playlists">Playlists</string>
+    <string name="music_position">Position de lecture</string>
+    <string name="music_previous">Titre précédent</string>
+    <string name="music_queue">File d’attente</string>
+    <string name="music_recently_added">Ajouts récents</string>
+    <string name="music_remove_from_queue">Retirer de la file d’attente</string>
+    <string name="music_repeat">Répéter</string>
+    <string name="music_repeat_all">Tout répéter</string>
+    <string name="music_repeat_one">Répéter un titre</string>
+    <string name="music_shuffle">Aléatoire</string>
+    <string name="music_shuffle_all">Tout lire aléatoirement</string>
+    <string name="music_sleep_end_of_track">Fin du titre</string>
+    <string name="music_sleep_timer">Minuterie d’arrêt</string>
+    <plurals name="music_song_count">
+        <item quantity="one">%1$d titre</item>
+        <item quantity="other">%1$d titres</item>
+    </plurals>
+    <string name="music_song_failed">Impossible de lire ce titre.</string>
+    <string name="music_songs">Titres</string>
+    <string name="music_top_songs">Les plus écoutés</string>
+</resources>

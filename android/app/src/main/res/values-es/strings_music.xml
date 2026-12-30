@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_add_to_queue">Añadir a la cola</string>
+    <string name="music_albums">Álbumes</string>
+    <string name="music_all_libraries">Todo</string>
+    <string name="music_artists">Artistas</string>
+    <string name="music_disc">Disco %1$d</string>
+    <string name="music_download">Descargar</string>
+    <string name="music_download_album">Descargar álbum</string>
+    <string name="music_downloaded">Descargado</string>
+    <string name="music_downloading">Descargando</string>
+    <string name="music_empty">Aún no hay nada aquí.</string>
+    <string name="music_go_to_artist">Ir al artista</string>
+    <string name="music_lyrics">Letra</string>
+    <string name="music_more">Más</string>
+    <string name="music_next">Pista siguiente</string>
+    <string name="music_no_library">Este servidor no tiene una biblioteca de música.</string>
+    <string name="music_no_lyrics">No hay letra para esta canción.</string>
+    <string name="music_now_playing">Reproduciendo</string>
+    <string name="music_off">Desactivado</string>
+    <string name="music_pause">Pausar</string>
+    <string name="music_playlists">Playlists</string>
+    <string name="music_position">Posición de reproducción</string>
+    <string name="music_previous">Pista anterior</string>
+    <string name="music_queue">Cola</string>
+    <string name="music_recently_added">Añadidos recientemente</string>
+    <string name="music_remove_from_queue">Quitar de la cola</string>
+    <string name="music_repeat">Repetir</string>
+    <string name="music_repeat_all">Repetir todo</string>
+    <string name="music_repeat_one">Repetir una</string>
+    <string name="music_shuffle">Aleatorio</string>
+    <string name="music_shuffle_all">Reproducir todo al azar</string>
+    <string name="music_sleep_end_of_track">Fin de la canción</string>
+    <string name="music_sleep_timer">Temporizador de apagado</string>
+    <plurals name="music_song_count">
+        <item quantity="one">%1$d canción</item>
+        <item quantity="other">%1$d canciones</item>
+    </plurals>
+    <string name="music_song_failed">No se pudo reproducir esta canción.</string>
+    <string name="music_songs">Canciones</string>
+    <string name="music_top_songs">Más escuchadas</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_continue_watching">Weiterschauen</string>
+    <string name="home_next_up">Als Nächstes</string>
+    <string name="home_nothing">Noch nichts hier</string>
+    <string name="home_open_offline">Downloads öffnen</string>
+    <string name="home_partial">Einige Bereiche konnten nicht geladen werden.</string>
+    <string name="home_recently_added">Kürzlich hinzugefügt: %1$s</string>
+</resources>

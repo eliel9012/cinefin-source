@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_ascending">Crescente</string>
+    <plurals name="library_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d itens</item>
+    </plurals>
+    <string name="library_descending">Decrescente</string>
+    <string name="library_empty">Nenhum item encontrado</string>
+    <string name="library_favorite_add">Adicionar aos favoritos</string>
+    <string name="library_favorite_remove">Remover dos favoritos</string>
+    <string name="library_filter_all">Tudo</string>
+    <string name="library_filter_favorites">Favoritos</string>
+    <string name="library_filter_unwatched">Não assistidos</string>
+    <string name="library_filter_watched">Assistidos</string>
+    <string name="library_genre">Gênero</string>
+    <string name="library_genre_all">Todos os gêneros</string>
+    <string name="library_letter">Ir para a letra %1$s</string>
+    <string name="library_letters">A–Z</string>
+    <string name="library_mark_unwatched">Marcar não visto</string>
+    <string name="library_mark_watched">Marcar como visto</string>
+    <string name="library_none">Nenhuma biblioteca</string>
+    <string name="library_options">Mais opções</string>
+    <string name="library_sort">Ordenar</string>
+    <string name="library_sort_added">Data de adição</string>
+    <string name="library_sort_default">Ordem padrão</string>
+    <string name="library_sort_name">Nome</string>
+    <string name="library_sort_rating">Avaliação</string>
+    <string name="library_sort_release">Data de lançamento</string>
+</resources>

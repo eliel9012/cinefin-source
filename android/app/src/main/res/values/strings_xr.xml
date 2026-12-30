@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xr_back_10">Skip back 10 seconds</string>
+    <string name="xr_cinema">Cinema</string>
+    <string name="xr_credit">Theater model by Comicaroid, CC BY 4.0</string>
+    <string name="xr_exit_cinema">Exit Cinema</string>
+    <string name="xr_forward_10">Skip forward 10 seconds</string>
+    <string name="xr_front">Front</string>
+    <string name="xr_last_row">Last Row</string>
+    <string name="xr_middle">Middle</string>
+    <string name="xr_pause">Pause</string>
+    <string name="xr_position">Playback position</string>
+    <string name="xr_room_failed">The theater room couldn’t be loaded.</string>
+    <string name="xr_seat">Seat</string>
+</resources>

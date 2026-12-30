@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Retour</string>
+    <string name="common_cancel">Annuler</string>
+    <string name="common_close">Fermer</string>
+    <string name="common_episode_code">S%1$dE%2$d</string>
+    <string name="common_error_generic">Un problème est survenu. Réessayez.</string>
+    <string name="common_error_server">Le serveur a répondu avec une erreur (%1$d).</string>
+    <string name="common_error_unreachable">Impossible de joindre le serveur. Vérifiez votre connexion et l\'adresse du serveur.</string>
+    <string name="common_home">Accueil</string>
+    <string name="common_libraries">Bibliothèques</string>
+    <string name="common_loading">Chargement</string>
+    <string name="common_minutes">%1$d min</string>
+    <string name="common_music">Musique</string>
+    <string name="common_offline">Hors ligne</string>
+    <string name="common_play">Lire</string>
+    <string name="common_retry">Réessayer</string>
+    <string name="common_search">Rechercher</string>
+    <string name="common_settings">Réglages</string>
+    <string name="common_try_again">Réessayer</string>
+    <string name="common_watched">Vu</string>
+</resources>

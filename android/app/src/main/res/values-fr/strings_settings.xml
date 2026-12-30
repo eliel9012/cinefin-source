@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">À propos</string>
+    <string name="settings_account">Compte</string>
+    <string name="settings_audio_language">Langue audio</string>
+    <string name="settings_auto_intro">Passer les génériques d’intro automatiquement</string>
+    <string name="settings_auto_next">Lire automatiquement l’épisode suivant</string>
+    <string name="settings_credits">Basé sur Labstream de Jonathan Lipworth, GPL-3.0. Cinelume n’est affilié ni à Labstream ni au projet Jellyfin.</string>
+    <string name="settings_download_quality">Qualité des téléchargements</string>
+    <string name="settings_download_wifi">Télécharger en Wi-Fi uniquement</string>
+    <string name="settings_downloads">Téléchargements</string>
+    <string name="settings_language">Langue de l’application</string>
+    <string name="settings_language_summary">Ouvre les réglages de langue du système</string>
+    <string name="settings_link_failed">Aucune application ne peut ouvrir ce lien.</string>
+    <string name="settings_mbps">%1$s Mbit/s</string>
+    <string name="settings_no_libraries">Ce serveur n’a aucune bibliothèque.</string>
+    <string name="settings_notices">Mentions open source</string>
+    <string name="settings_original">Qualité d’origine</string>
+    <string name="settings_playback">Lecture</string>
+    <string name="settings_privacy">Politique de confidentialité</string>
+    <string name="settings_quality_mobile">Qualité en données mobiles</string>
+    <string name="settings_quality_wifi">Qualité en Wi-Fi</string>
+    <string name="settings_server">Serveur</string>
+    <string name="settings_server_default">Valeur du serveur</string>
+    <string name="settings_sign_out">Se déconnecter</string>
+    <string name="settings_sign_out_body">Tous les téléchargements sur cet appareil seront supprimés.</string>
+    <string name="settings_sign_out_title">Se déconnecter ?</string>
+    <string name="settings_source">Code source</string>
+    <string name="settings_subtitle_language">Langue des sous-titres</string>
+    <string name="settings_subtitle_preview">Voici à quoi ressembleront les sous-titres.</string>
+    <string name="settings_subtitle_size">Taille des sous-titres</string>
+    <string name="settings_subtitles_on">Afficher les sous-titres</string>
+    <string name="settings_support">Assistance</string>
+    <string name="settings_user">Utilisateur</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_visible_libraries">Bibliothèques visibles</string>
+    <string name="settings_website">Site web</string>
+</resources>

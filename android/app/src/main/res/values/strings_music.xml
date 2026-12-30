@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_add_to_queue">Add to Queue</string>
+    <string name="music_albums">Albums</string>
+    <string name="music_all_libraries">All</string>
+    <string name="music_artists">Artists</string>
+    <string name="music_disc">Disc %1$d</string>
+    <string name="music_download">Download</string>
+    <string name="music_download_album">Download album</string>
+    <string name="music_downloaded">Downloaded</string>
+    <string name="music_downloading">Downloading</string>
+    <string name="music_empty">Nothing here yet.</string>
+    <string name="music_go_to_artist">Go to Artist</string>
+    <string name="music_lyrics">Lyrics</string>
+    <string name="music_more">More</string>
+    <string name="music_next">Next track</string>
+    <string name="music_no_library">This server has no music library.</string>
+    <string name="music_no_lyrics">No lyrics for this song.</string>
+    <string name="music_now_playing">Now Playing</string>
+    <string name="music_off">Off</string>
+    <string name="music_pause">Pause</string>
+    <string name="music_playlists">Playlists</string>
+    <string name="music_position">Playback position</string>
+    <string name="music_previous">Previous track</string>
+    <string name="music_queue">Queue</string>
+    <string name="music_recently_added">Recently Added</string>
+    <string name="music_remove_from_queue">Remove from Queue</string>
+    <string name="music_repeat">Repeat</string>
+    <string name="music_repeat_all">Repeat All</string>
+    <string name="music_repeat_one">Repeat One</string>
+    <string name="music_shuffle">Shuffle</string>
+    <string name="music_shuffle_all">Shuffle all</string>
+    <string name="music_sleep_end_of_track">End of track</string>
+    <string name="music_sleep_timer">Sleep timer</string>
+    <plurals name="music_song_count">
+        <item quantity="one">%1$d song</item>
+        <item quantity="other">%1$d songs</item>
+    </plurals>
+    <string name="music_song_failed">Couldn’t play this song.</string>
+    <string name="music_songs">Songs</string>
+    <string name="music_top_songs">Top songs</string>
+</resources>

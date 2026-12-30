@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_audio">Audio</string>
+    <string name="player_brightness">Luminosité %1$d %%</string>
+    <string name="player_cant_play">Lecture impossible</string>
+    <string name="player_chapter_number">Chapitre %1$d</string>
+    <string name="player_chapters">Chapitres</string>
+    <string name="player_fill">Zoomer pour remplir</string>
+    <string name="player_fit">Ajuster à l’écran</string>
+    <string name="player_mbps">%1$s Mbit/s</string>
+    <string name="player_normal_speed">Normale (1×)</string>
+    <string name="player_off">Désactivé</string>
+    <string name="player_options">Audio, sous-titres et qualité</string>
+    <string name="player_original_quality">Qualité d’origine</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_pip">Image dans l’image</string>
+    <string name="player_play_now">Lire maintenant</string>
+    <string name="player_position">Position de lecture</string>
+    <string name="player_quality">Qualité</string>
+    <string name="player_seek_back">Reculer de %1$d secondes</string>
+    <string name="player_seek_forward">Avancer de %1$d secondes</string>
+    <string name="player_show_controls">Afficher les commandes de lecture</string>
+    <string name="player_skip_credits">Passer le générique</string>
+    <string name="player_skip_intro">Passer l’intro</string>
+    <string name="player_skip_recap">Passer le résumé</string>
+    <string name="player_speed">Vitesse</string>
+    <string name="player_starts_in">Commence dans %1$d s</string>
+    <string name="player_subtitles">Sous-titres</string>
+    <string name="player_time_of">%1$s sur %2$s</string>
+    <string name="player_track_number">Piste %1$d</string>
+    <string name="player_up_next">À suivre</string>
+    <string name="player_volume">Volume %1$d %%</string>
+</resources>
